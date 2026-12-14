@@ -38,8 +38,8 @@
     "id": "00013",
     "title": "Cue folder import",
     "path": "tools/00013-cue-folder",
-    "status": "ready_to_publish",
-    "release": null
+    "status": "published",
+    "release": "7c0cdf53159d521ea0474cd00a9cbb184befe690"
   },
   {
     "id": "00012",
@@ -52,21 +52,21 @@
     "id": "00025",
     "title": "WikiTree extension inventory",
     "path": "tools/00025-ged-inventory",
-    "status": "ready_to_publish",
-    "release": null
+    "status": "published",
+    "release": "7c0cdf53159d521ea0474cd00a9cbb184befe690"
   },
   {
     "id": "00008",
     "title": "Warp capacity",
     "path": "tools/00008-warp-capacity",
-    "status": "ready_to_publish",
-    "release": null
+    "status": "published",
+    "release": "7c0cdf53159d521ea0474cd00a9cbb184befe690"
   },
   {
     "id": "00003",
     "title": "Gauge drift",
     "path": "tools/00003-gauge-drift",
-    "status": "ready_to_publish",
-    "release": null
+    "status": "published",
+    "release": "7c0cdf53159d521ea0474cd00a9cbb184befe690"
   }
 ]
