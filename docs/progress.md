@@ -1,26 +1,26 @@
 # Mission Control
 
-**3 / 10,000** published · 30 candidates · 30 verified
+**6 / 10,000** published · 30 candidates · 30 verified
 
-discovered 9 · validated 15 · ready_to_publish 3 · published 3
+discovered 8 · validated 12 · ready_to_publish 4 · published 6
 
 | Score | ID | Problem & evidence | Stage | Tool |
 |---:|---|---|---|---|
 | 97 | 00001 | [Sleeve Rows](https://www.reddit.com/r/knittinghelp/comments/1yj7kx8/help_with_sleeve_decrease_math/) | published | [sleeve-rows](../tools/00001-sleeve-rows/) |
 | 94 | 00011 | [Label Clock](https://forum.audacityteam.org/t/feature-request-more-flexible-formats-for-import-labels/104961) | published | [label-clock](../tools/00011-label-clock/) |
 | 92 | 00021 | [Header Watch](https://www.reddit.com/r/dataengineering/comments/1pojhd1/) | published | [header-watch](../tools/00021-header-watch/) |
-| 85 | 00002 | [Scrap binding join losses](https://www.reddit.com/r/quilting/comments/1wv4xit/piecing_binding_strips/) | ready_to_publish | [binding-mix](../tools/00002-binding-mix/) |
-| 85 | 00009 | [Hoop fit before cutting](https://www.reddit.com/r/CrossStitch/comments/1x4mggr/chat_deciding_on_hoop_size_and_fabric_size/) | ready_to_publish | [hoop-fit](../tools/00009-hoop-fit/) |
-| 81 | 00013 | [Cue folder import](https://www.reddit.com/r/audacity/comments/1wcxr75/labels_interface_in_40_is_a_serious_step_backwards/) | validated |  |
+| 85 | 00002 | [Scrap binding join losses](https://www.reddit.com/r/quilting/comments/1wv4xit/piecing_binding_strips/) | published | [binding-mix](../tools/00002-binding-mix/) |
+| 85 | 00009 | [Hoop fit before cutting](https://www.reddit.com/r/CrossStitch/comments/1x4mggr/chat_deciding_on_hoop_size_and_fabric_size/) | published | [hoop-fit](../tools/00009-hoop-fit/) |
+| 81 | 00013 | [Cue folder import](https://www.reddit.com/r/audacity/comments/1wcxr75/labels_interface_in_40_is_a_serious_step_backwards/) | ready_to_publish | [cue-folder](../tools/00013-cue-folder/) |
 | 80 | 00005 | [V-neck start depth](https://www.reddit.com/r/knittinghelp/comments/1sbxdww/need_help_calculating_decreases/) | validated |  |
-| 80 | 00012 | [Transcript review sheet](https://forum.audacityteam.org/t/feature-request-for-label-export-to-include-hhss/132417) | ready_to_publish | [review-sheet](../tools/00012-review-sheet/) |
-| 80 | 00025 | [WikiTree extension inventory](https://www.reddit.com/r/gramps/comments/1isksp9/) | discovered |  |
+| 80 | 00012 | [Transcript review sheet](https://forum.audacityteam.org/t/feature-request-for-label-export-to-include-hhss/132417) | published | [review-sheet](../tools/00012-review-sheet/) |
+| 80 | 00025 | [WikiTree extension inventory](https://www.reddit.com/r/gramps/comments/1isksp9/) | ready_to_publish | [ged-inventory](../tools/00025-ged-inventory/) |
 | 79 | 00023 | [Duplicate media review](https://www.reddit.com/r/FamilyTreeMaker/comments/1km4eeh/) | discovered |  |
 | 77 | 00004 | [Armhole pickup deficit](https://www.reddit.com/r/knittinghelp/comments/1yjakmj/picking_up_stitches_for_sleeve_help_needed_not/) | validated |  |
 | 77 | 00007 | [Backing and batting allowance](https://www.reddit.com/r/quilting/comments/1xu1tvs/help_with_measurements/) | validated |  |
-| 77 | 00008 | [Warp capacity](https://www.reddit.com/r/weaving/comments/1tabm9z/what_is_your_default_warp_length/) | validated |  |
+| 77 | 00008 | [Warp capacity](https://www.reddit.com/r/weaving/comments/1tabm9z/what_is_your_default_warp_length/) | ready_to_publish | [warp-capacity](../tools/00008-warp-capacity/) |
 | 77 | 00018 | [Race day batches](https://www.reddit.com/r/Lightroom/comments/1xlpf9j/batch_exporting/) | validated |  |
-| 75 | 00003 | [Gauge drift](https://www.reddit.com/r/knittinghelp/comments/1yijjtb/gauge_always_way_off/) | validated |  |
+| 75 | 00003 | [Gauge drift](https://www.reddit.com/r/knittinghelp/comments/1yijjtb/gauge_always_way_off/) | ready_to_publish | [gauge-drift](../tools/00003-gauge-drift/) |
 | 75 | 00019 | [Export metadata audit](https://www.reddit.com/r/Lightroom/comments/1xveb1z/lightroom_classic_desktop_export_presets_exif/) | validated |  |
 | 75 | 00028 | [Repeated surname prefix](https://www.reddit.com/r/gramps/comments/1h56ij5/) | discovered |  |
 | 74 | 00024 | [Repeated family events](https://www.reddit.com/r/gramps/comments/101rpyz/) | discovered |  |

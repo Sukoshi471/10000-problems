@@ -10,4 +10,6 @@ From the root run `python mission-control/control.py` followed by one of these a
 - `check` verifies generated files and runs unittest suites with a 60 second limit per folder. Run only reviewed code, in a sandbox. Tests are separate processes and not a security boundary.
 - After checking public main, use `move ID published --note COMMIT_SHA` with the full 40-character release commit. The CLI checks format and tests. The coordinator verifies the GitHub commit and access.
 
+Run `git fetch origin main` before publishing or auditing. The `audit` command checks the configured remote, commit ancestry and presence of Python tools and instructions in the release and on origin/main. A ZIP download supports tests but lacks Git history for audits.
+
 Place STOP at repository root to suspend transitions and signal the coordinator. This does not terminate an active process. Scheduling is external to this repository. No daemon, paid APIs or always-on cloud runner required.

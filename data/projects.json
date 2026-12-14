@@ -24,13 +24,20 @@
     "id": "00002",
     "title": "Scrap binding join losses",
     "path": "tools/00002-binding-mix",
-    "status": "ready_to_publish",
-    "release": null
+    "status": "published",
+    "release": "c28ca8b70e7f24e9dfb76a1d70caa458e9cc496f"
   },
   {
     "id": "00009",
     "title": "Hoop fit before cutting",
     "path": "tools/00009-hoop-fit",
+    "status": "published",
+    "release": "c28ca8b70e7f24e9dfb76a1d70caa458e9cc496f"
+  },
+  {
+    "id": "00013",
+    "title": "Cue folder import",
+    "path": "tools/00013-cue-folder",
     "status": "ready_to_publish",
     "release": null
   },
@@ -38,6 +45,27 @@
     "id": "00012",
     "title": "Transcript review sheet",
     "path": "tools/00012-review-sheet",
+    "status": "published",
+    "release": "c28ca8b70e7f24e9dfb76a1d70caa458e9cc496f"
+  },
+  {
+    "id": "00025",
+    "title": "WikiTree extension inventory",
+    "path": "tools/00025-ged-inventory",
+    "status": "ready_to_publish",
+    "release": null
+  },
+  {
+    "id": "00008",
+    "title": "Warp capacity",
+    "path": "tools/00008-warp-capacity",
+    "status": "ready_to_publish",
+    "release": null
+  },
+  {
+    "id": "00003",
+    "title": "Gauge drift",
+    "path": "tools/00003-gauge-drift",
     "status": "ready_to_publish",
     "release": null
   }

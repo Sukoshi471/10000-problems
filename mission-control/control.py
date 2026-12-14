@@ -95,15 +95,44 @@ def test():
                        check=True, timeout=60)
 
 
+def audit(rows):
+    """Check release commits against a freshly fetched origin/main."""
+    def git(*args):
+        return subprocess.check_output(["git", *args], cwd=ROOT, timeout=30).decode().strip()
+
+    if git("remote", "get-url", "origin").removesuffix(".git") not in (
+            "https://github.com/Sukoshi471/10000-problems",
+            "git@github.com:Sukoshi471/10000-problems"):
+        raise ValueError("Check origin URL")
+    checked = set()
+    for row in rows:
+        if row["development_status"] != "published":
+            continue
+        sha = row["release"]
+        if sha not in checked:
+            git("merge-base", "--is-ancestor", sha, "origin/main")
+            checked.add(sha)
+        folder, = (ROOT/"tools").glob(row["id"]+"-*")
+        for rev in (sha, "origin/main"):
+            names = git("ls-tree", "--name-only", rev + ":tools/" + folder.name).splitlines()
+            if "README.md" not in names or not any(
+                    n.endswith(".py") and not n.startswith("test_") for n in names):
+                raise ValueError("Missing release files: " + row["id"])
+        print(row["id"], sha)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["check", "report", "next", "move"])
+    parser.add_argument("action", choices=["check", "report", "next", "move", "audit"])
     parser.add_argument("id", nargs="?")
     parser.add_argument("stage", nargs="?", choices=STATUS)
     parser.add_argument("--note")
     args = parser.parse_args()
     groups = load()
     rows = rank([r for group in groups.values() for r in group])
+    if args.action == "audit":
+        audit(rows)
+        return
     if args.action == "next":
         print(next((r for r in rows if r["development_status"] in ["validated","queued"]), None))
         return
@@ -122,8 +151,12 @@ def main():
             parser.error("Advance one stage at a time")
         if new == "published":
             row["release"] = args.note
+            if not args.note:
+                parser.error("Supply the public commit with --note")
         row["development_status"] = new
         rank(rows)
+        if new == "published":
+            audit([row])
         if new in ("ready_to_publish", "published"):
             test()
     outputs = render(rows)

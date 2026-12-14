@@ -11,3 +11,9 @@ Next review binding stock limits, embroidery hoop clearance and transcript times
 ## 2026-12-14 · Second batch
 
 Verified all 25 public files at [1ccd1bb](https://github.com/Sukoshi471/10000-problems/commit/1ccd1bb526b2adbab7f3a4f9b462f59d240e4876) against local content after newline normalization. Three releases counted. Binding Mix, Hoop Fit and Review Sheet passed 8, 5 and 7 tests respectively. Reviewed exact arithmetic, HTML escaping and no-overwrite handling. Physical cutting and printing not tested. Next investigate batch cue conversion, fixed warp capacity and genealogy exports.
+
+## 2026-12-14 · Third batch
+
+Verified all 34 files at [c28ca8b](https://github.com/Sukoshi471/10000-problems/commit/c28ca8b70e7f24e9dfb76a1d70caa458e9cc496f) against the tested workspace. The six published IDs passed the Git ancestry audit.
+
+Gauge Drift 7, Warp Capacity 7, Cue Folder 6 and GED Inventory 6 tests passed. Reviewed numeric constraints, CUE path isolation, exclusive file creation and suppression of personal name values. Added a workflow test from Unicode notes to two HTML review sections. Full run passed 66 tool tests and four infrastructure and integration tests. No physical swatch tests or GUI imports performed.
