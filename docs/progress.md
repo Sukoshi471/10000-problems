@@ -1,19 +1,19 @@
 # Mission Control
 
-**0 / 10,000** published · 30 candidates · 30 verified
+**3 / 10,000** published · 30 candidates · 30 verified
 
-discovered 9 · validated 18 · ready_to_publish 3
+discovered 9 · validated 15 · ready_to_publish 3 · published 3
 
 | Score | ID | Problem & evidence | Stage | Tool |
 |---:|---|---|---|---|
-| 97 | 00001 | [Sleeve Rows](https://www.reddit.com/r/knittinghelp/comments/1yj7kx8/help_with_sleeve_decrease_math/) | ready_to_publish | [sleeve-rows](../tools/00001-sleeve-rows/) |
-| 94 | 00011 | [Label Clock](https://forum.audacityteam.org/t/feature-request-more-flexible-formats-for-import-labels/104961) | ready_to_publish | [label-clock](../tools/00011-label-clock/) |
-| 92 | 00021 | [Header Watch](https://www.reddit.com/r/dataengineering/comments/1pojhd1/) | ready_to_publish | [header-watch](../tools/00021-header-watch/) |
-| 85 | 00002 | [Scrap binding join losses](https://www.reddit.com/r/quilting/comments/1wv4xit/piecing_binding_strips/) | validated |  |
-| 85 | 00009 | [Hoop fit before cutting](https://www.reddit.com/r/CrossStitch/comments/1ydnqb0/chat_i_hope_this_is_correct_i_couldnt_find_the/) | validated |  |
+| 97 | 00001 | [Sleeve Rows](https://www.reddit.com/r/knittinghelp/comments/1yj7kx8/help_with_sleeve_decrease_math/) | published | [sleeve-rows](../tools/00001-sleeve-rows/) |
+| 94 | 00011 | [Label Clock](https://forum.audacityteam.org/t/feature-request-more-flexible-formats-for-import-labels/104961) | published | [label-clock](../tools/00011-label-clock/) |
+| 92 | 00021 | [Header Watch](https://www.reddit.com/r/dataengineering/comments/1pojhd1/) | published | [header-watch](../tools/00021-header-watch/) |
+| 85 | 00002 | [Scrap binding join losses](https://www.reddit.com/r/quilting/comments/1wv4xit/piecing_binding_strips/) | ready_to_publish | [binding-mix](../tools/00002-binding-mix/) |
+| 85 | 00009 | [Hoop fit before cutting](https://www.reddit.com/r/CrossStitch/comments/1x4mggr/chat_deciding_on_hoop_size_and_fabric_size/) | ready_to_publish | [hoop-fit](../tools/00009-hoop-fit/) |
 | 81 | 00013 | [Cue folder import](https://www.reddit.com/r/audacity/comments/1wcxr75/labels_interface_in_40_is_a_serious_step_backwards/) | validated |  |
 | 80 | 00005 | [V-neck start depth](https://www.reddit.com/r/knittinghelp/comments/1sbxdww/need_help_calculating_decreases/) | validated |  |
-| 80 | 00012 | [Transcript review sheet](https://forum.audacityteam.org/t/feature-request-for-label-export-to-include-hhss/132417) | validated |  |
+| 80 | 00012 | [Transcript review sheet](https://forum.audacityteam.org/t/feature-request-for-label-export-to-include-hhss/132417) | ready_to_publish | [review-sheet](../tools/00012-review-sheet/) |
 | 80 | 00025 | [WikiTree extension inventory](https://www.reddit.com/r/gramps/comments/1isksp9/) | discovered |  |
 | 79 | 00023 | [Duplicate media review](https://www.reddit.com/r/FamilyTreeMaker/comments/1km4eeh/) | discovered |  |
 | 77 | 00004 | [Armhole pickup deficit](https://www.reddit.com/r/knittinghelp/comments/1yjakmj/picking_up_stitches_for_sleeve_help_needed_not/) | validated |  |

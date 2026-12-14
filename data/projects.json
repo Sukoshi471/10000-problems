@@ -3,20 +3,41 @@
     "id": "00001",
     "title": "Sleeve Rows",
     "path": "tools/00001-sleeve-rows",
-    "status": "ready_to_publish",
-    "release": null
+    "status": "published",
+    "release": "1ccd1bb526b2adbab7f3a4f9b462f59d240e4876"
   },
   {
     "id": "00011",
     "title": "Label Clock",
     "path": "tools/00011-label-clock",
-    "status": "ready_to_publish",
-    "release": null
+    "status": "published",
+    "release": "1ccd1bb526b2adbab7f3a4f9b462f59d240e4876"
   },
   {
     "id": "00021",
     "title": "Header Watch",
     "path": "tools/00021-header-watch",
+    "status": "published",
+    "release": "1ccd1bb526b2adbab7f3a4f9b462f59d240e4876"
+  },
+  {
+    "id": "00002",
+    "title": "Scrap binding join losses",
+    "path": "tools/00002-binding-mix",
+    "status": "ready_to_publish",
+    "release": null
+  },
+  {
+    "id": "00009",
+    "title": "Hoop fit before cutting",
+    "path": "tools/00009-hoop-fit",
+    "status": "ready_to_publish",
+    "release": null
+  },
+  {
+    "id": "00012",
+    "title": "Transcript review sheet",
+    "path": "tools/00012-review-sheet",
     "status": "ready_to_publish",
     "release": null
   }
