@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="description" content="在线整理音频章节、核对表格、计算针织和拼布尺寸。文件只在你的浏览器中处理。">
+<title>随手工具箱 · 一万个难题</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f8fc;color:#142440;font:17px/1.65 system-ui,"Microsoft YaHei",sans-serif;--blue:#254fd2;--muted:#4a5c76;--line:#dbe2ee}
+header{background:white;border-bottom:1px solid var(--line)}
+nav,main,footer{width:min(1140px,92%);margin:auto}
+nav,.row,.brand,.actions,button,.share{display:flex;align-items:center;gap:12px}
+nav{justify-content:space-between;height:76px}
+a{text-decoration:none;color:inherit}
+.brand{font-size:21px;font-weight:800;letter-spacing:1px}
+.logo{background:var(--blue);color:white;display:grid;place-items:center;width:40px;height:40px;border-radius:12px}
+button,input,textarea,select,.share{font:inherit;color:inherit;border:1px solid #bac8db;border-radius:11px;background:white;padding:10px 15px;min-height:48px;min-width:0}
+button,.share{cursor:pointer;justify-content:center;font-weight:600;font-size:16px;gap:8px}
+button:hover,.share:hover{border-color:var(--blue);color:var(--blue)}
+button:disabled{opacity:.6}button.primary,button[aria-pressed=true],a.primary{background:var(--blue);color:white;border-color:var(--blue)}
+.primary:hover{background:#163eb6}button.plain{border:none;background:transparent;color:var(--blue);padding:8px}
+:focus-visible{outline:3px solid #789bff;outline-offset:3px}
+svg{display:block;flex:none}
+h1,h2,p,h3{margin:0}h1{font-size:clamp(30px,4vw,44px);line-height:1.3;letter-spacing:-1px}
+h2{font-size:22px}p,small,footer{color:var(--muted)}small,footer{font-size:15px}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:46px 0 32px}
+.hero p,.intro p{margin-top:10px}
+.search{display:flex;align-items:center;gap:10px;padding:0 16px;width:min(350px,100%);background:white;border:1px solid #b4c2d8;border-radius:14px;color:var(--muted)}
+.search input{border:none;width:100%;padding:12px 0}
+.actions{flex-wrap:wrap;gap:10px}
+#tabs button{border-radius:30px;padding:7px 20px;min-height:44px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}
+.card,.panel{background:white;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 3px 6px #19336904;min-width:0}
+.card{display:flex;flex-direction:column;gap:8px;transition:transform .15s,border-color .15s}
+.card:hover{border-color:#7092f6;transform:translateY(-3px);box-shadow:0 8px 20px #17396c0d}
+.card .row{justify-content:space-between;margin-bottom:7px}
+.card p{font-size:16px;flex:1}.open{font-weight:650;color:var(--blue);margin-top:9px;font-size:16px}
+.symbol{display:grid;place-items:center;border-radius:16px;width:58px;height:58px;background:#e8eeff;color:#2955ce;flex:none}
+.cat1{background:#fff1dc;color:#98500a}.cat2{background:#daf5ec;color:#087359}
+.intro{margin:22px 0 26px;gap:18px}.intro h1{font-size:32px}
+.work{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.panel .row{justify-content:space-between;flex-wrap:wrap}
+label{display:block;font-weight:650;margin-top:19px}
+.field small{display:block;margin:3px 0 8px}
+.field input,.field textarea,.field select{width:100%}
+textarea{line-height:1.7;resize:vertical;tab-size:5;min-height:145px;white-space:pre}
+select{appearance:none;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Cpath d='M3 6L9 12L15 6' stroke='%23375272' fill='none' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 16px center}
+.pick{border:1px dashed #86a2e6;background:#f4f7ff;color:#2149bb;width:100%;margin:0 0 10px;overflow-wrap:anywhere}
+.run{width:100%;font-size:18px;margin-top:22px;padding:13px}
+#result{position:sticky;top:16px;overflow-wrap:anywhere}
+#result h2{margin-bottom:15px}
+.answer{background:#e7f7f2;color:#085944;font-weight:650;border-radius:13px;padding:17px;margin-bottom:18px}
+.error{background:#fff0eb;color:#9a311a}.preview{overflow:auto;max-height:47vh;border-radius:12px;border:1px solid var(--line);margin-bottom:16px}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:16px}
+th,td{padding:12px;min-width:80px;border-bottom:1px solid var(--line);white-space:pre-wrap}
+th{background:#f0f4fa;position:sticky;top:0;white-space:nowrap}
+tr:last-child td{border:none}
+.notice{padding:12px 16px;background:#eef3ff;border-radius:11px;color:#284793;margin:15px 0}
+footer{padding:26px 0 40px;display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap}
+footer a,main a.link{color:var(--blue);text-decoration:underline}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#172943;color:white;border-radius:12px;padding:12px 24px;max-width:90%;width:max-content;z-index:5}
+[hidden]{display:none!important}
+@media(max-width:940px){.cards{grid-template-columns:repeat(2,1fr)}.work{grid-template-columns:1fr}#result{position:static}.hero{align-items:start;flex-direction:column}.search{width:100%}}
+@media(max-width:620px){nav{height:68px}.brand{font-size:18px;gap:7px}.logo{width:34px;height:34px}.cards{grid-template-columns:1fr;gap:12px;margin-top:16px}.card,.panel{padding:18px}.hero{padding:26px 0 18px;gap:18px}.card{display:grid;grid-template-columns:48px 1fr;gap:4px 14px}.card .row{grid-row:1/3;align-self:start}.card small,.card .open{display:none}.card h2{font-size:19px}.symbol{width:48px;height:48px}.intro{align-items:start;margin:16px 0}.intro h1{font-size:24px}.intro p{font-size:16px}#tabs{gap:6px}#tabs button{padding:6px 11px;font-size:15px}nav button{padding:6px 10px;font-size:15px}.work{gap:14px}.panel h2{font-size:20px}}
+@media print{header,footer,#back,form,#result .actions,#toast,.notice{display:none}.work{display:block}.preview{max-height:none;overflow:visible}#result{position:static}}
+@media(max-width:620px){
+ .stack,.stack tbody,.stack tr{display:block}
+ .stack thead{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+ .stack tr+tr{border-top:5px solid #eef3fa}
+ .stack td{display:grid;grid-template-columns:36% 1fr;gap:8px;padding:8px 12px;border:none}
+ .stack td:before{content:attr(data-label);font-weight:600;color:#4a5c76}
+}
+</style>
+<header><nav><a class="brand" href="#home"><span class="logo"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="3"/><path d="M8 7V4h8v3M2 13h20M8 11v4m8-4v4"/></svg></span>随手工具箱</a><button id="share">分享工具箱</button></nav></header>
+<main id="app"></main>
+<footer><span>文件只在当前浏览器处理，不会上传。</span><a href="https://github.com/Sukoshi471/10000-problems" target="_blank" rel="noopener">一万个难题 · 开源项目</a></footer>
+<div id="toast" role="status" hidden></div>
+<script>/*BUNDLE*/</script></html>

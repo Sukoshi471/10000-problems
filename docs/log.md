@@ -1,5 +1,9 @@
 # Run log
 
+## Browser edition
+
+All ten tools now run locally in a single HTML page. Public links use only a tool ID. Verified the notes-to-review workflow with Chinese text and 83-second timestamp. 21 browser logic tests passed. The browser version handles one CUE at a time. No additional projects counted.
+
 ## Chinese launcher
 
 Added a loopback browser interface for all ten tools. The 71-test suite includes a smoke test for all ten sample datasets. This interface adds no new project to the release count.

@@ -1,5 +1,7 @@
 # GED Inventory
 
+**[直接打开这个工具](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/#25)**　无需安装。先看示例，再输入自己的数据。
+
 ## Problem
 A middle name recorded separately under `_MIDN` may disappear from view when a genealogy program reads only `GIVN`. Thousands of import messages make these cases hard to locate.
 

@@ -1,0 +1,822 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="description" content="在线整理音频章节、核对表格、计算针织和拼布尺寸。文件只在你的浏览器中处理。">
+<title>随手工具箱 · 一万个难题</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f8fc;color:#142440;font:17px/1.65 system-ui,"Microsoft YaHei",sans-serif;--blue:#254fd2;--muted:#4a5c76;--line:#dbe2ee}
+header{background:white;border-bottom:1px solid var(--line)}
+nav,main,footer{width:min(1140px,92%);margin:auto}
+nav,.row,.brand,.actions,button,.share{display:flex;align-items:center;gap:12px}
+nav{justify-content:space-between;height:76px}
+a{text-decoration:none;color:inherit}
+.brand{font-size:21px;font-weight:800;letter-spacing:1px}
+.logo{background:var(--blue);color:white;display:grid;place-items:center;width:40px;height:40px;border-radius:12px}
+button,input,textarea,select,.share{font:inherit;color:inherit;border:1px solid #bac8db;border-radius:11px;background:white;padding:10px 15px;min-height:48px;min-width:0}
+button,.share{cursor:pointer;justify-content:center;font-weight:600;font-size:16px;gap:8px}
+button:hover,.share:hover{border-color:var(--blue);color:var(--blue)}
+button:disabled{opacity:.6}button.primary,button[aria-pressed=true],a.primary{background:var(--blue);color:white;border-color:var(--blue)}
+.primary:hover{background:#163eb6}button.plain{border:none;background:transparent;color:var(--blue);padding:8px}
+:focus-visible{outline:3px solid #789bff;outline-offset:3px}
+svg{display:block;flex:none}
+h1,h2,p,h3{margin:0}h1{font-size:clamp(30px,4vw,44px);line-height:1.3;letter-spacing:-1px}
+h2{font-size:22px}p,small,footer{color:var(--muted)}small,footer{font-size:15px}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:46px 0 32px}
+.hero p,.intro p{margin-top:10px}
+.search{display:flex;align-items:center;gap:10px;padding:0 16px;width:min(350px,100%);background:white;border:1px solid #b4c2d8;border-radius:14px;color:var(--muted)}
+.search input{border:none;width:100%;padding:12px 0}
+.actions{flex-wrap:wrap;gap:10px}
+#tabs button{border-radius:30px;padding:7px 20px;min-height:44px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}
+.card,.panel{background:white;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 3px 6px #19336904;min-width:0}
+.card{display:flex;flex-direction:column;gap:8px;transition:transform .15s,border-color .15s}
+.card:hover{border-color:#7092f6;transform:translateY(-3px);box-shadow:0 8px 20px #17396c0d}
+.card .row{justify-content:space-between;margin-bottom:7px}
+.card p{font-size:16px;flex:1}.open{font-weight:650;color:var(--blue);margin-top:9px;font-size:16px}
+.symbol{display:grid;place-items:center;border-radius:16px;width:58px;height:58px;background:#e8eeff;color:#2955ce;flex:none}
+.cat1{background:#fff1dc;color:#98500a}.cat2{background:#daf5ec;color:#087359}
+.intro{margin:22px 0 26px;gap:18px}.intro h1{font-size:32px}
+.work{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.panel .row{justify-content:space-between;flex-wrap:wrap}
+label{display:block;font-weight:650;margin-top:19px}
+.field small{display:block;margin:3px 0 8px}
+.field input,.field textarea,.field select{width:100%}
+textarea{line-height:1.7;resize:vertical;tab-size:5;min-height:145px;white-space:pre}
+select{appearance:none;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Cpath d='M3 6L9 12L15 6' stroke='%23375272' fill='none' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 16px center}
+.pick{border:1px dashed #86a2e6;background:#f4f7ff;color:#2149bb;width:100%;margin:0 0 10px;overflow-wrap:anywhere}
+.run{width:100%;font-size:18px;margin-top:22px;padding:13px}
+#result{position:sticky;top:16px;overflow-wrap:anywhere}
+#result h2{margin-bottom:15px}
+.answer{background:#e7f7f2;color:#085944;font-weight:650;border-radius:13px;padding:17px;margin-bottom:18px}
+.error{background:#fff0eb;color:#9a311a}.preview{overflow:auto;max-height:47vh;border-radius:12px;border:1px solid var(--line);margin-bottom:16px}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:16px}
+th,td{padding:12px;min-width:80px;border-bottom:1px solid var(--line);white-space:pre-wrap}
+th{background:#f0f4fa;position:sticky;top:0;white-space:nowrap}
+tr:last-child td{border:none}
+.notice{padding:12px 16px;background:#eef3ff;border-radius:11px;color:#284793;margin:15px 0}
+footer{padding:26px 0 40px;display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap}
+footer a,main a.link{color:var(--blue);text-decoration:underline}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#172943;color:white;border-radius:12px;padding:12px 24px;max-width:90%;width:max-content;z-index:5}
+[hidden]{display:none!important}
+@media(max-width:940px){.cards{grid-template-columns:repeat(2,1fr)}.work{grid-template-columns:1fr}#result{position:static}.hero{align-items:start;flex-direction:column}.search{width:100%}}
+@media(max-width:620px){nav{height:68px}.brand{font-size:18px;gap:7px}.logo{width:34px;height:34px}.cards{grid-template-columns:1fr;gap:12px;margin-top:16px}.card,.panel{padding:18px}.hero{padding:26px 0 18px;gap:18px}.card{display:grid;grid-template-columns:48px 1fr;gap:4px 14px}.card .row{grid-row:1/3;align-self:start}.card small,.card .open{display:none}.card h2{font-size:19px}.symbol{width:48px;height:48px}.intro{align-items:start;margin:16px 0}.intro h1{font-size:24px}.intro p{font-size:16px}#tabs{gap:6px}#tabs button{padding:6px 11px;font-size:15px}nav button{padding:6px 10px;font-size:15px}.work{gap:14px}.panel h2{font-size:20px}}
+@media print{header,footer,#back,form,#result .actions,#toast,.notice{display:none}.work{display:block}.preview{max-height:none;overflow:visible}#result{position:static}}
+@media(max-width:620px){
+ .stack,.stack tbody,.stack tr{display:block}
+ .stack thead{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+ .stack tr+tr{border-top:5px solid #eef3fa}
+ .stack td{display:grid;grid-template-columns:36% 1fr;gap:8px;padding:8px 12px;border:none}
+ .stack td:before{content:attr(data-label);font-weight:600;color:#4a5c76}
+}
+</style>
+<header><nav><a class="brand" href="#home"><span class="logo"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="3"/><path d="M8 7V4h8v3M2 13h20M8 11v4m8-4v4"/></svg></span>随手工具箱</a><button id="share">分享工具箱</button></nav></header>
+<main id="app"></main>
+<footer><span>文件只在当前浏览器处理，不会上传。</span><a href="https://github.com/Sukoshi471/10000-problems" target="_blank" rel="noopener">一万个难题 · 开源项目</a></footer>
+<div id="toast" role="status" hidden></div>
+<script>/* Five offline craft calculators. Numbers in the public result are ordinary
+   numbers or text. Exact comparisons use integer millionths internally. */
+(function () {
+  "use strict";
+  const scale = 1000000n;
+  function check(ok, message) {
+    if (!ok) throw new Error(message);
+  }
+  function positiveInt(value, name, max = 100000) {
+    const s = value.trim();
+    check(/^\d+$/.test(s) && Number(s) > 0 && Number(s) <= max,
+      name + "请填 1 到 " + max + " 之间的整数。");
+    return Number(s);
+  }
+  function fixed(value, name, mode = "positive", digits = 6, places = 6) {
+    const s = value.trim();
+    const parts = s.replace(/^-/, "").split(".");
+    check(s.length <= digits + places + 2 && /^-?\d*\.?\d+$/.test(s) && parts[0].length <= digits && (parts[1] || "").length <= places,
+      name + "请填数字，整数最多 " + digits + " 位，小数最多 " + places + " 位，请勿加单位。");
+    const n = BigInt(parts[0]) * scale + BigInt((parts[1] || "").padEnd(6, "0"));
+    const signed = s.startsWith("-") ? -n : n;
+    if (mode === "positive") check(signed > 0n, name + "必须大于零。");
+    if (mode === "zero") check(signed >= 0n, name + "不能小于零。");
+    return signed;
+  }
+  function list(value, name) {
+    const parts = value.trim().split(/[\s,，、;；]+/);
+    check(parts.every(Boolean) && parts.length <= 10000, name + "请填 1 至 10000 个数，用空格分隔。");
+    return parts;
+  }
+  function fmt(n, places) {
+    return Number(n).toFixed(places).replace(/\.?0+$/, "");
+  }
+  function plain(n) { return fmt(Number(n) / 1e6, 6); }
+  function sleeves([a,b,c,d,e,f]) {
+    const start = positiveInt(a, "起始针数");
+    const target = positiveInt(b, "目标针数");
+    const total = positiveInt(c, "总行数");
+    const step = positiveInt(d.trim() || "2", "每次变化的针数");
+    const side = e.trim() || "全部";
+    check(["全部", "奇数", "偶数"].includes(side), "可调整的行请填“全部”、“奇数”或“偶数”。");
+    const skip = new Set(f.trim() ? list(f, "保留行").map(s => positiveInt(s, "保留行号", total)) : []);
+    const count = Math.abs(target - start) / step;
+    check(Number.isInteger(count), "总针数差不能被每次变化的针数整除，请调整目标针数或每次变化量。");
+    const slots = [];
+    for (let i = 1; i <= total; i++) {
+      if (!skip.has(i) && (side === "全部" || i % 2 === (side === "奇数" ? 1 : 0))) slots.push(i);
+    }
+    check(count <= slots.length, "需要调整 " + count + " 行，可用行只有 " + slots.length + " 行。请增加总行数或减少限制。");
+    const rows = [];
+    const delta = target > start ? step : -step;
+    const action = (delta > 0 ? "加 " : "减 ") + step + " 针";
+    let j = 0;
+    for (let k = 1; k <= count; k++) {
+      const last = slots.length - count + k - 1;
+      const distance = i => Math.abs(slots[i] * count - k * total);
+      while (j < last && distance(j + 1) <= distance(j)) j++;
+      rows.push([slots[j++], action, start + delta * k]);
+    }
+    return {
+      summary: "共织 " + total + " 行，" + (count ? "在下表的 " + count + " 行各" + action + "，其余行照常织。" : "无需加减针。") + "最后有 " + target + " 针。",
+      columns: ["第几行", "操作", "织完后针数"], rows
+    };
+  }
+
+  function eighths(s, name) {
+    const fraction = /^(\d{1,6})\/([1248])$/.exec(s.trim());
+    if (fraction) return Number(fraction[1]) * 8 / Number(fraction[2]);
+    const n = fixed(s, name, "zero", 6, 3);
+    check(n % 125000n === 0n, name + "请填 1/8 英寸的整数倍，例如 2.125。");
+    return Number(n / 125000n);
+  }
+  function binding([a,b,c,d]) {
+    const perimeter = eighths(a,"周长");
+    const width = eighths(b,"布条宽度");
+    const extra = eighths(c.trim() || "0","余量");
+    check(width && perimeter, "请填写大于零的周长和布条宽度。");
+    const caps = [];
+    for (const item of list(d,"布料长度")) {
+      const pair = /^(?:(\d+)[xX×*])?(.+)$/.exec(item);
+      const count = positiveInt(pair[1] || "1", "花色数量", 5000);
+      check(count + caps.length <= 5000, "一次最多计算 5000 种花色。");
+      const length = eighths(pair[2], "第 " + (caps.length+1) + " 块布料长度");
+      check(length >= width * 2, "第 " + (caps.length+1) + " 块布料过短。为两端留出斜接空间，至少需要 " + width/4 + " 英寸。");
+      for (let i = 0; i < count; i++) caps.push(length);
+    }
+    const loss = width * (caps.length - 1);
+    const needed = perimeter + extra + loss;
+    const shortage = needed - caps.reduce((sum, n) => sum + n, 0);
+    check(shortage <= 0, "现有布料还差 " + shortage/8 + " 英寸。请换用更长的布料。");
+    const cuts = [];
+    const full = Math.max(needed, 2 * width * caps.length);
+    let left = full;
+    caps.map((_,i) => i).sort((i,j) => caps[i]-caps[j]).forEach((i,n) => {
+      cuts[i] = Math.min(caps[i], Math.floor(left / (caps.length - n)));
+      left -= cuts[i];
+    });
+    return {
+      summary: "共裁 " + full/8 + " 英寸，斜接损耗 " + loss/8 + " 英寸，接好后长 " + (full-loss)/8 + " 英寸。含余量需 " + (perimeter+extra)/8 + " 英寸。收尾前请先试围。",
+      columns: ["第几块", "现有长度（英寸）", "裁剪长度（英寸）"],
+      rows: cuts.map((cut,i) => [i+1,caps[i]/8,cut/8])
+    };
+  }
+
+  function gauge([a,b,c,d,e,f,g]) {
+    const read = (s,name,mode) => fixed(s,name,mode,5,4);
+    const body = read(a,"身体围度");
+    const pattern = read(b,"图解针密");
+    const low = read(c,"最小松量","signed");
+    const high = read(d,"最大松量","signed");
+    const sizes = list(e,"成衣围度").map(s => read(s,"成衣围度"));
+    const gauges = list(f,"样片针密").map(s => read(s,"样片针密"));
+    const error = read(g.trim() || "0","测量误差","zero");
+    check(low <= high, "最小松量不能大于最大松量，请交换两个数。");
+    check(sizes.length * gauges.length <= 10000, "尺码与样片组合超过 10000 组，请分批比较。");
+    let fits = 0;
+    const rows = [];
+    for (const swatch of gauges) {
+      check(swatch > error, "测量误差应小于每个样片的针密，请核对输入。");
+      for (const size of sizes) {
+        const n = size * pattern;
+        const minDen = swatch + error, maxDen = swatch - error;
+        const floor = body + low, ceiling = body + high;
+        let status;
+        if (n >= floor * minDen && n <= ceiling * maxDen) {
+          status = "符合";
+          fits++;
+        } else if (n < floor * maxDen) status = "偏紧";
+        else if (n > ceiling * minDen) status = "偏松";
+        else status = "临界";
+        const ratio = (den, subtract) => fmt(Number(n - den * subtract) / Number(den * scale),4);
+        rows.push([plain(size),plain(swatch),ratio(swatch,0n),ratio(swatch,body),
+          ratio(minDen,body),ratio(maxDen,body),status]);
+      }
+    }
+    return {
+      summary: rows.length + " 组中有 " + fits + " 组在误差范围内都符合目标松量。临界表示只有部分范围符合。请另查肩宽和行密。",
+      columns: ["图解围度","样片针密","预计围度","松量","最小松量","最大松量","判断"], rows
+    };
+  }
+
+  function warp([a,b,c,d,e,f,g,h]) {
+    const read = (s,n) => fixed(s.trim() || "0",n,"zero",9);
+    const length = fixed(a,"可用经线长度","positive",9);
+    const size = fixed(b,"成品长度","positive",9);
+    const waste = read(c,"总损耗"), gap = read(d,"间隔"), hem = read(e,"折边");
+    const shrink = read(f,"缩水率"), takeup = read(g,"织缩加量");
+    const goal = h.trim() ? BigInt(positiveInt(h,"目标件数",1000000000)) : null;
+    check(shrink < 100n * scale, "缩水率必须小于 100，请按百分数填写。");
+    check(waste <= length, "总损耗超过经线长度，请核对单位和预留量。");
+    const den = 100n * scale - shrink, num = 100n * scale + takeup;
+    const piece = (size + 2n * hem) * num;
+    const usable = (length - waste) * den;
+    const space = gap * den;
+    const count = (usable + space) / (piece + space);
+    const spare = usable - count * piece - (count ? count-1n : 0n) * space;
+    const short = piece + (count ? space : 0n) - spare;
+    function format(n,d,up = false) {
+      const divisor = d * 1000n;
+      const ticks = (n + (up ? divisor - 1n : 0n)) / divisor;
+      return String(ticks / 1000n) + "." + String(ticks % 1000n).padStart(3,"0");
+    }
+    const rows = [["剩余经线",format(spare,den)],["再织一件还差",format(short,den,true)]];
+    if (goal) {
+      const available = usable - (goal - 1n) * space - 2n * hem * num * goal;
+      rows.push(["织 " + goal + " 件时每件最长", format(available > 0n ? available : 0n, num * goal)]);
+    }
+    return {
+      summary: "按每件长 " + plain(size) + " 计算，最多织 " + count + " 件。长度沿用你的输入单位，按每根经线计算。",
+      columns: ["项目","长度"], rows
+    };
+  }
+
+  function hoop([a,b,c,d,e,f,g,h,i]) {
+    const w = BigInt(positiveInt(a,"图案宽度",999999));
+    const height = BigInt(positiveInt(b,"图案高度",999999));
+    const count = fixed(c,"布目");
+    const hoops = [...new Set(list(d,"绣绷内径").map(s => fixed(s,"绣绷内径")))].sort((a,b) => a < b ? -1 : 1);
+    const fw = fixed(e,"布宽"), fh = fixed(f,"布高");
+    const gap = fixed(g,"留白","zero"), grip = fixed(h,"夹布余量","zero");
+    const unit = i.trim().toLowerCase();
+    check(["英寸","厘米","in","cm"].includes(unit), "长度单位请填“厘米”或“英寸”。");
+    const metric = unit === "厘米" || unit === "cm";
+    const label = metric ? "厘米" : "英寸";
+    const diagonal = (w*w + height*height) * (metric ? 254n : 100n)**2n * scale**4n;
+    let best;
+    const rows = hoops.map(diameter => {
+      const opening = diameter - 2n * gap;
+      const cut = diameter + 2n * grip;
+      const issues = [];
+      if (opening <= 0n || (opening * count * 100n)**2n < diagonal) issues.push("图案四角离边太近");
+      if (fw < cut || fh < cut) issues.push("布料不够大");
+      if (!issues.length && !best) best = diameter;
+      return [plain(diameter), plain(cut), issues.join("、") || "合适"];
+    });
+    return {
+      summary: best ? "最小合适的绣绷内径是 " + plain(best) + " " + label + "。" : "没有同时满足图案留白和夹布余量的绣绷。请按下表检查。",
+      columns: ["内径（" + label + "）","所需方布边长（" + label + "）","判断"], rows
+    };
+  }
+
+  globalThis.craft = {
+    1: {run:sleeves, fields:[
+      ["起始针数","60","开始调整袖子时的针数。"],
+      ["目标针数","54","织到袖口前要留下的针数。"],
+      ["总行数","8","从第 1 行起算，不含袖口罗纹。"],
+      ["每次变化针数（可选）","2","默认 2。两侧各减 1 针，合计填 2。"],
+      ["可调整的行（可选）","全部","填全部、奇数或偶数。圈织一般选全部。"],
+      ["保留行号（可选）","","要避开的花样行，用空格分隔，例如 2 5。"]
+    ]},
+    2: {run:binding, fields:[
+      ["被面周长（英寸）","320","长加宽，再乘以 2。"],
+      ["布条宽度（英寸）","2","折叠前的裁剪宽度。按 1/8 英寸递增。"],
+      ["额外余量（英寸，可选）","12","为转角、修剪和最后收口预留的总长度，留空按 0。"],
+      ["每种花色可用长度（英寸）","6 47x10","每种花色裁一条。6 47x10 表示一条 6 英寸，另有 47 条各 10 英寸。"]
+    ]},
+    3: {run:gauge, fields:[
+      ["身体围度","90","例如实际胸围。围度和松量统一用厘米或英寸。"],
+      ["图解针密","20","图解要求的针数，例如每 10 厘米 20 针就填 20。"],
+      ["最小松量","5","成衣围度减身体围度。想贴身可填负数。"],
+      ["最大松量","10","可接受的最大围度差。"],
+      ["各尺码成衣围度","90 98","按图解列出整圈尺寸，用空格分隔。"],
+      ["各样片针密","18 20","洗后晾干，按与图解相同的长度数针，用空格分隔。"],
+      ["测量误差（可选）","0.25","针数上下可能相差多少，留空按 0。"]
+    ]},
+    8: {run:warp, fields:[
+      ["每根可用经线长度","144","所有长度统一使用同一种单位，例如英寸。"],
+      ["每件成品长度","25","不含折边的完成尺寸。"],
+      ["总损耗（可选）","24","上机、打样和两端流苏预留总长，留空按 0。"],
+      ["相邻两件间隔（可选）","2","两件之间预留的经线长度，留空按 0。"],
+      ["每端折边（可选）","1","每件单端所需的成品布长度，留空按 0。"],
+      ["缩水率（%，可选）","0","从机上布长到整理后缩短的百分比，例如 10。"],
+      ["织缩加量（%，可选）","0","经线比机上布长多用的百分比，例如 5。"],
+      ["目标件数（可选）","5","填入后会反算每件最多可织多长。"]
+    ]},
+    9: {run:hoop, fields:[
+      ["图案宽度（针）","42","图纸上横向的针数。"],
+      ["图案高度（针）","56","图纸上纵向的针数。"],
+      ["每英寸实际针数","14","即使长度用厘米，也按每英寸算。28 目跨两格绣一针填 14。"],
+      ["候选绣绷内径","5 6 7","量内圈直径，用空格分隔。"],
+      ["布宽","8","可用布料的宽度。"],
+      ["布高","9","可用布料的高度。"],
+      ["图案到边缘的留白","0.5","图案四角到绣绷内缘至少留多少。"],
+      ["每侧夹布余量","1","绣绷外每侧额外留多少布。"],
+      ["长度单位","英寸","填英寸或厘米。布料、绣绷和余量须用同一单位。"]
+    ]}
+  };
+})();
+
+
+;
+(() => {
+  "use strict";
+  function fail(message) { throw new Error(message); }
+  function bad(n, message) { fail("第 " + n + " 行：" + message); }
+  function lines(text) {
+    const list = String(text || "").replace(/^\uFEFF/, "").split(/\r\n?|\n/)
+      .map((line, i) => [line, i + 1]).filter(([line]) => line.trim());
+    if (!list.length) fail("请粘贴内容，或选择一个 UTF-8 文本文件。");
+    return list;
+  }
+  function seconds(value, n, decimalOnly = false) {
+    const input = value.trim();
+    const match = /^(\d{1,9})(?::([0-5]\d)(?::([0-5]\d))?)?(?:[.,](\d{1,6}))?$/.exec(input);
+    if (!match || (decimalOnly && /[:,]/.test(input))) {
+      bad(n, decimalOnly ? "请使用秒数，例如 65.25。" : "时间请写成 1:05、01:02:03 或秒数，小数最多 6 位。");
+    }
+    let whole = Number(match[1]);
+    if (match[2]) whole = whole * 60 + Number(match[2]);
+    if (match[3]) whole = whole * 60 + Number(match[3]);
+    if (whole > 999999999) bad(n, "时间过长，请检查小时数。");
+    return whole * 1000000 + Number((match[4] || "").padEnd(6, "0"));
+  }
+  const stamp = us => Math.floor(us / 1000000) + "." + String(us % 1000000).padStart(6, "0");
+  function title(text, n) {
+    if (!text.trim() || /[\u0000-\u001f\u007f-\u009f\u2028\u2029]/.test(text))
+      bad(n, "请填写单行标题，去掉制表符和控制字符。");
+    return text.trim();
+  }
+  function labels(rows) {
+    return {
+      summary: "已生成 " + rows.length + " 条标签。下载后，在 Audacity 中打开对应音频，再导入标签文件。",
+      columns: ["开始（秒）", "结束（秒）", "标题"], rows,
+      download: rows.map(row => row.join("\t") + "\n").join(""), filename: "标签.txt"
+    };
+  }
+
+  function splitRow(line, delimiter, n) {
+    const fields = [];
+    let field = "", quoted = false, closed = false;
+    for (let i = 0; i < line.length; i++) {
+      const ch = line[i];
+      if (quoted) {
+        if (ch !== '"') field += ch;
+        else if (line[i + 1] === '"') { field += '"'; i++; }
+        else { quoted = false; closed = true; }
+      } else if (ch === delimiter) {
+        fields.push(field); field = ""; closed = false;
+      } else if (closed || (ch === '"' && field)) bad(n, "引号位置不正确，请检查表格。");
+      else if (ch === '"') quoted = true;
+      else field += ch;
+    }
+    if (quoted) bad(n, "引号未闭合，请把每条记录放在一行。");
+    fields.push(field);
+    return fields;
+  }
+
+  function chapters([text]) {
+    const list = lines(text);
+    let header, separator;
+    if (/^"?(start|end|title)"?\s*[,;\t]/i.test(list[0][0])) {
+      const [first, n] = list.shift();
+      separator = first.match(/[,;\t]/)[0];
+      header = splitRow(first, separator, n).map(x => x.trim().toLowerCase());
+      if (!["start,title", "end,start,title"].includes([...header].sort().join(",")))
+        bad(n, "表头请用 start,title 或 start,end,title。");
+      if (!list.length) fail("请在表头下填写至少一行数据。");
+    }
+    let last = -1;
+    return labels(list.map(([line, n]) => {
+      let begin, finish, name;
+      if (header) {
+        const fields = splitRow(line, separator, n);
+        if (fields.length !== header.length) bad(n, "列数与表头不一致，请检查分隔符。");
+        begin = fields[header.indexOf("start")];
+        finish = fields[header.indexOf("end")];
+        name = fields[header.indexOf("title")];
+      } else {
+        const match = /^(\S+)\s+[-–—]\s+(.+)$/.exec(line.trim());
+        if (!match) bad(n, "请按“00:15 - 开场”填写，短横线两边留空格。");
+        begin = match[1]; name = match[2];
+      }
+      const start = seconds(begin, n);
+      const end = finish && finish.trim() ? seconds(finish, n) : start;
+      if (end < start) bad(n, "结束时间不能早于开始时间。");
+      if (start < last) bad(n, "请按开始时间从早到晚排列。");
+      last = start;
+      return [stamp(start), stamp(end), title(name, n)];
+    }));
+  }
+
+  function clock(us) {
+    const s = Math.floor(us / 1000000);
+    return [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60]
+      .map(x => String(x).padStart(2, "0")).join(":");
+  }
+  function escape(text) {
+    return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function review([text, count = "1"]) {
+    const data = lines(text).map(([line, n]) => {
+      const parts = line.split("\t");
+      if (parts.length < 2) bad(n, "请从 Audacity 导出标准标签 TXT，起止秒数之间用制表符分隔。");
+      const start = seconds(parts[0], n, true), end = seconds(parts[1], n, true);
+      if (start > end) bad(n, "结束时间不能早于开始时间。");
+      const body = parts.slice(2).join(" ");
+      return [String(n), clock(start), clock(end), body.trim() ? title(body, n) : ""];
+    });
+    const people = Number(count);
+    if (!Number.isInteger(people) || people < 1 || people > data.length)
+      fail("校对人数应为 1 到 " + data.length + " 之间的整数，不能超过标签条数。");
+    const rows = [];
+    const weights = data.map(row => Math.max(1, Array.from(row[3]).length));
+    let remaining = weights.reduce((a, b) => a + b, 0), i = 0;
+    let html = '<!doctype html><html lang="zh-CN"><meta charset="utf-8">' +
+      '<meta name="viewport" content="width=device-width,initial-scale=1">' +
+      '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'">' +
+      '<title>录音校对表</title><style>body{max-width:60rem;margin:2rem auto;padding:0 1rem;font:1rem/1.6 system-ui;color:#163744}' +
+      'p{overflow-wrap:anywhere;border-bottom:1px solid #abb;padding:.6rem 0}small{color:#075c56}' +
+      '@media print{section+section{break-before:page}p{break-inside:avoid;padding-bottom:1.5rem}h2{break-after:avoid}}</style><body>';
+    for (let left = people; left > 0; left--) {
+      const group = String(people - left + 1);
+      const begin = i;
+      let size = weights[i++];
+      while (i <= data.length - left) {
+        if (left > 1 && Math.abs((size + weights[i]) * left - remaining) >= Math.abs(size * left - remaining)) break;
+        size += weights[i++];
+      }
+      remaining -= size;
+      html += "<section><h2>校对任务 " + group + " / " + people + " · " + (i - begin) + " 条</h2>";
+      for (const row of data.slice(begin, i)) {
+        rows.push([group, ...row]);
+        html += "<p>□ <small>原文第 " + row[0] + " 行　" + row[1] + " – " + row[2] +
+          "</small> <bdi>" + escape(row[3]) + "</bdi></p>";
+      }
+      html += "</section>";
+    }
+    return {
+      summary: "已按文字量把 " + data.length + " 条标签分成 " + people +
+        " 份。时间向下取整到秒。下载后用浏览器打开并打印，每份另起一页。",
+      columns: ["分组", "原文行号", "开始", "结束", "内容"], rows,
+      download: html + "</body></html>", filename: "录音校对表.html"
+    };
+  }
+
+  function cue([text]) {
+    const rows = [];
+    let file = false, track = 0, index = -1, last = -1, name = "";
+    for (const [line, n] of lines(text)) {
+      const [, cmd, value = ""] = /^(\S+)(?:\s+(.+))?$/s.exec(line.trim());
+      const key = cmd.toUpperCase();
+      if (["REM", "PERFORMER", "SONGWRITER", "ISRC", "CATALOG", "FLAGS", "CDTEXTFILE"].includes(key)) continue;
+      if (key === "FILE") {
+        if (file) bad(n, "发现多个 FILE。只支持整张专辑共用一个音频文件的 CUE。");
+        if (!/^(?:"[^"]+"|[^"\s]+)\s+[a-z0-9]+$/i.test(value)) bad(n, "请检查 FILE 声明，例如 FILE \"disc.flac\" WAVE。");
+        file = true;
+      } else if (key === "TRACK") {
+        if (!file) bad(n, "请先声明 FILE。");
+        if (track && index !== 1) bad(n, "上一曲缺少 INDEX 01。");
+        const match = /^(\d{2})\s+AUDIO$/i.exec(value);
+        if (!match || +match[1] <= track) bad(n, "曲号应递增，例如 TRACK 01 AUDIO。");
+        track = +match[1]; index = -1; name = "";
+      } else if (key === "TITLE") {
+        if (!track) continue;
+        if (index >= 0 || name) bad(n, "每曲只写一个 TITLE，放在 INDEX 前。");
+        name = title(value.replace(/^"(.*)"$/, "$1"), n);
+        if (name.includes('"')) bad(n, "请检查曲名的双引号。");
+      } else if (key === "INDEX") {
+        const match = /^(0[01])\s+(\d{2,5}):([0-5]\d):(\d{2})$/.exec(value);
+        if (!track || !match || +match[4] >= 75)
+          bad(n, "请在 TRACK 后填写 INDEX 00 或 01，格式为 分:秒:帧，帧数为 00 至 74。");
+        const position = (+match[2] * 60 + +match[3]) * 75 + +match[4];
+        if (position <= last || +match[1] <= index) bad(n, "索引或时间重复、倒序，请检查。");
+        last = position; index = +match[1];
+        if (index === 1) {
+          const time = stamp(Math.round(position * 1000000 / 75));
+          rows.push([time, time, name || "Track " + String(track).padStart(2, "0")]);
+        }
+      } else bad(n, "不支持这条指令，请使用标准单文件音频 CUE。");
+    }
+    if (!track || index !== 1) fail("请确认有音轨，并且最后一曲包含 INDEX 01。");
+    return {...labels(rows), filename: "曲目标记.txt"};
+  }
+
+  globalThis.audio = {
+    11: {fields: [["章节笔记或表格", "00:00 - 开场\n01:05.25 - 嘉宾介绍\n12:30 - 听众提问",
+      "每行写“时间 - 标题”。也可用表头为 start,end,title 的 CSV 或制表符表格。结束时间留空可生成单点标签。", "text"]], run: chapters},
+    12: {fields: [["Audacity 标签文本", "0.000000\t12.500000\t欢迎收听\n12.500000\t46.000000\t今天聊聊声音的采集\n46.000000\t62.000000\t设备演示",
+      "选择 Audacity 导出的标准 TXT。每行依次为开始秒数、结束秒数和文字，列间用制表符分隔。", "text"],
+      ["校对人数", "2", "自己校对填 1。每位校对者分到连续的一段。"]], run: review},
+    13: {fields: [["单个 CUE 曲目表", 'FILE "album.flac" WAVE\n  TRACK 01 AUDIO\n    TITLE "序曲"\n    INDEX 01 00:00:00\n  TRACK 02 AUDIO\n    TITLE "远行"\n    INDEX 01 03:10:15',
+      "选择 UTF-8 编码的 .cue 文件。一次处理一张共用同一音频文件的专辑，无需选择音频。批量处理可用命令行版。", "text"]], run: cue}
+  };
+})();
+
+;
+(() => {
+  "use strict";
+
+  // Parse just one logical CSV record, including embedded newlines and doubled quotes.
+  function header(input, label, separator) {
+    const text = (input || "").replace(/^\uFEFF/, "");
+    if (!text || /^[\r\n]/.test(text)) {
+      throw new Error(label + "第一行为空。请先去掉空行和说明文字，再放入表头。");
+    }
+    const names = [];
+    let value = "", quoted = false, closed = false;
+    const detect = !separator;
+    for (let i = 0; i <= text.length; i++) {
+      const ch = text[i];
+      if (quoted) {
+        if (ch === undefined) throw new Error(label + "有双引号未闭合，请检查第一条记录。");
+        if (ch !== '"') value += ch;
+        else if (text[i + 1] === '"') { value += '"'; i++; }
+        else { quoted = false; closed = true; }
+        continue;
+      }
+      if (ch === undefined || ch === "\r" || ch === "\n") {
+        names.push(value);
+        break;
+      }
+      if (detect && ",;\t|".includes(ch)) {
+        if (separator && separator !== ch) {
+          throw new Error("标准表头含多种分隔符，请给含分隔符的列名加英文双引号。");
+        }
+        separator = ch;
+      }
+      if (ch === separator) {
+        names.push(value);
+        value = "";
+        closed = false;
+      } else if (closed) {
+        throw new Error(label + "的结束引号后应紧跟分隔符或换行，请检查两份表格的分隔符。");
+      } else if (ch === '"') {
+        if (value) throw new Error(label + "的引号位置不正确，请用英文双引号包住整个列名。");
+        quoted = true;
+      } else value += ch;
+    }
+    return { names, separator: separator || "," };
+  }
+
+  function normalized(value) {
+    return value.trim().replace(/\s+/gu, " ").toLowerCase().replace(/ß/g, "ss").replace(/ς/g, "σ");
+  }
+
+  function issues(names) {
+    const seen = new Map();
+    const result = [];
+    names.forEach((name, i) => {
+      const key = normalized(name);
+      if (!key) result.push(["空列名", "第 " + (i + 1) + " 列", "填写列名"]);
+      else if (seen.has(key)) {
+        result.push(["列名重复或过于相似", "第 " + seen.get(key) + "、" + (i + 1) + " 列", "改用不同名称"]);
+      } else seen.set(key, i + 1);
+    });
+    return result;
+  }
+
+  function compare([template, file]) {
+    const { names: expected, separator } = header(template, "标准表头");
+    const problem = issues(expected)[0];
+    if (problem) throw new Error("标准表头" + problem[1] + problem[0] + "，请先" + problem[2] + "。");
+    const { names: actual } = header(file, "待查表头", separator);
+    const rows = issues(actual);
+    const reference = new Set(expected), incoming = new Set(actual);
+    const shared = expected.filter(name => incoming.has(name));
+    const positions = new Map(expected.map((name, i) => [name, i + 1]));
+    for (const name of expected) {
+      if (!incoming.has(name)) rows.push(["缺少", JSON.stringify(name), "核对标准表第 " + positions.get(name) + " 列"]);
+    }
+    let index = 0;
+    for (const name of incoming) {
+      if (!reference.has(name)) {
+        if (name.trim()) rows.push(["多出", JSON.stringify(name), "确认是否需要保留"]);
+      } else if (name !== shared[index++]) {
+        rows.push(["顺序变化", JSON.stringify(name), "标准表中位于第 " + positions.get(name) + " 列"]);
+      }
+    }
+    const summary = rows.length
+      ? "发现 " + rows.length + " 项差异，请核对列名和顺序后再导入。"
+      : "两份表头的 " + expected.length + " 列名称和顺序一致。数据行未检查。";
+    if (!rows.length) rows.push(["一致", expected.length + " 列", "无需调整表头"]);
+    return { summary, columns: ["检查结果", "列名或位置", "建议"], rows };
+  }
+
+  function inventory(text, label) {
+    const counts = new Map(), flagged = [], stack = [];
+    let given = [], middle = [], nameLine;
+    function finishName() {
+      if (middle.some(m => !given.some(g => g.includes(" " + m + " ")))) flagged.push(nameLine);
+      given = [];
+      middle = [];
+    }
+    const lines = (text || "").replace(/^\uFEFF/, "").split(/\r\n?|\n/);
+    lines.forEach((line, i) => {
+      if (!line.trim()) return;
+      const match = /^([0-9]{1,3}) +(?:@[^@ \t]+@ +)?([A-Za-z0-9_]{1,64})(?: +(.*))?$/u.exec(line);
+      if (!match) throw new Error(label + "第 " + (i + 1) + " 行格式异常，请使用 UTF-8 编码的 GEDCOM 文本。");
+      const level = Number(match[1]), tag = match[2].toUpperCase();
+      if (level > stack.length || level > 99) {
+        throw new Error(label + "第 " + (i + 1) + " 行层级异常。请从第 0 层开始，不要跳级。");
+      }
+      if (level <= 1) finishName();
+      stack.length = level;
+      stack.push(tag);
+      if (tag.startsWith("_")) {
+        const path = stack.join("/");
+        counts.set(path, (counts.get(path) || 0) + 1);
+      }
+      if (stack[0] === "INDI" && stack[1] === "NAME") {
+        if (level === 1) nameLine = i + 1;
+        if (level === 2 && match[3]?.trim()) {
+          if (tag === "GIVN") given.push(" " + normalized(match[3]) + " ");
+          if (tag === "_MIDN") middle.push(normalized(match[3]));
+        }
+      }
+    });
+    if (!stack.length) throw new Error("请先粘贴" + label + "或选择 .ged 文件。");
+    finishName();
+    return { counts, flagged };
+  }
+
+  function inspect([source, target]) {
+    const before = inventory(source, "原始家谱");
+    const after = target?.trim() ? inventory(target, "导出家谱") : null;
+    const paths = new Set([...before.counts.keys(), ...(after ? after.counts.keys() : [])]);
+    const rows = [];
+    for (const path of [...paths].sort()) {
+      const a = before.counts.get(path) || 0, b = after?.counts.get(path) || 0;
+      rows.push(after ? [path, String(a), String(b), (b > a ? "+" : "") + (b - a)] : [path, String(a)]);
+    }
+    const review = report => report.flagged.length ? report.flagged.join("、") : "无";
+    rows.push(after ? ["需核对的 NAME 行号", review(before), review(after), "—"]
+                    : ["需核对的 NAME 行号", review(before)]);
+    const summary = "找到 " + paths.size + " 种自定义标签路径。原始家谱中有 " + before.flagged.length +
+      " 处中间名（_MIDN）未完整出现在名字（GIVN）中。" +
+      (after ? "导出后有 " + after.flagged.length + " 处。标签数量的变化不能证明姓名是否保留。" : "") +
+      "请按行号核对原文。";
+    return { summary, columns: after ? ["项目", "原始家谱", "导出家谱", "数量变化"] : ["项目", "原始家谱"], rows };
+  }
+
+  globalThis.dataTools = {
+    21: {
+      fields: [
+        ["标准表头", "订单号,商品,数量,单价", "粘贴正确的第一行。自动识别英文逗号、分号、制表符或竖线，单列默认用英文逗号。", "text"],
+        ["待查表头", "订单号,数量,商品,备注", "使用相同的分隔符。只检查第一条记录，表头前的说明请先删除。", "text"]
+      ],
+      run: compare
+    },
+    25: {
+      fields: [
+        ["原始家谱", "0 HEAD\n0 @I1@ INDI\n1 NAME Jo Ray /Example/\n2 GIVN Jo\n2 _MIDN Ray\n0 TRLR",
+          "粘贴 UTF-8 格式的 GEDCOM 文本，保留层级数字。结果只列标签路径、数量和行号。", "text"],
+        ["再次导出的家谱（可选）", "", "导入新软件后再导出一份 .ged 来比较标签数量。留空只检查原始家谱。", "text"]
+      ],
+      run: inspect
+    }
+  };
+})();
+
+;
+(()=>{
+'use strict';
+const tools={...globalThis.audio,...globalThis.craft,...globalThis.dataTools};
+const groups=['音频整理','手工计算','文件检查'];
+const items=[
+ [11,0,'把章节笔记转成音频标签','粘贴时间和标题，生成 Audacity 能导入的 TXT 文件。','生成标签','M3 10v4m4-9v14m5-16v18m5-15v12m4-8v4'],
+ [12,0,'给录音校对分工','按文字量把标签分给多人，生成带时间的可打印校对表。','生成校对表','M9 5H5v16h14V5h-4M9 3h6v4H9zM8 12l2 2 5-4M9 18h6'],
+ [21,2,'检查表格有没有错列','比较两份 CSV 表头，找出漏掉、新增或调换顺序的列。','比较表头','M3 4h18v16H3zM3 9h18M9 9v11m6-11v11M3 14h18'],
+ [1,1,'毛衣袖子哪几行要收针？','输入起始和目标针数，列出每次加减针的行号。','生成逐行清单','M8 3l-6 5 3 5 2-1v9h10v-9l2 1 3-5-6-5c-1 4-7 4-8 0ZM7 18h10'],
+ [9,1,'绣绷选多大？','对照十字绣图案和手头的布料，找出能装下的最小绣绷。','找合适的绣绷','M21 13a9 9 0 1 1-18 0 9 9 0 1 1 18 0M9 4V2h6v2M8 9l8 8m-8 0 8-8'],
+ [2,1,'拼布包边要裁多长？','填入被面周长和余布长度，算出每种花色要裁多少。','生成裁剪清单','M3 3h18v18H3zM12 3v18M3 12h18M3 3l9 9 9-9M3 21l9-9 9 9'],
+ [13,0,'从 CUE 提取曲目时间','选择一张专辑的曲目表，生成每首歌的起点标签。','提取曲目','M9 17V5l12-2v12M9 17a3 3 0 1 1-6 0 3 3 0 1 1 6 0m12-2a3 3 0 1 1-6 0 3 3 0 1 1 6 0M9 9l12-2'],
+ [25,2,'检查家谱迁移遗漏','对比 GEDCOM 导出文件，检查中间名和自定义字段。','检查家谱','M9 2h6v5H9zM12 7v5M5 16v-4h14v4M2 16h6v6H2zM16 16h6v6h-6z'],
+ [3,1,'毛衣织出来会合身吗？','用洗后样片的针密比较不同尺码，看看穿起来有多宽松。','比较尺码','M3 7h18v10H3zM7 7v5m5-5v3m5-3v5'],
+ [8,1,'这些经线能织几件？','扣除损耗和折边，估算能织几件毛巾或围巾。','计算件数','M5 3v18m7-18v18m7-18v18M2 6h20M2 12h20M2 18h20']
+];
+const $=s=>document.querySelector(s),app=$('#app'),share=$('#share');
+const icon=(d,size=26)=>'<svg aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>';
+const symbol=([,g,,,,d])=>'<span class="symbol cat'+g+'">'+icon(d,29)+'</span>';
+const el=(tag,text,cls)=>{let e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e};
+let timer,objectURL,category=-1,query='';
+const drafts={};
+function notify(s){let t=$('#toast');clearTimeout(timer);t.textContent=s;t.hidden=false;timer=setTimeout(()=>t.hidden=true,3000)}
+async function copy(s){try{await navigator.clipboard.writeText(s);notify('已复制，可以粘贴了')}catch{prompt('请选中后复制',s)}}
+function home(){
+ app.innerHTML='<div class="hero"><div><h1>今天想解决什么问题？</h1><p>选一个工具，先看示例，再换成自己的数据。</p></div><div class="search">'+icon('M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0m-2 6 6 6',22)+'<input type="search" placeholder="搜工具，比如「音频」" aria-label="搜索工具"></div></div><div id="tabs" class="actions"></div><div class="cards"></div>';
+ const input=$('input');input.value=query;
+ function show(){
+  const list=$('.cards');list.replaceChildren();
+  for(const it of items){
+   const [id,g,name,desc]=it;
+   if((category!==-1&&category!==g)||!(name+desc+groups[g]).toLowerCase().includes(query.trim().toLowerCase()))continue;
+   let link=el('a','','card');link.href='#'+id;
+   link.innerHTML='<div class="row">'+symbol(it)+'<small>'+groups[g]+'</small></div><h2>'+name+'</h2><p>'+desc+'</p><span class="open">打开工具</span>';
+   list.append(link)
+  }
+  if(!list.children.length){let reset=el('button','没找到，显示全部工具');reset.onclick=()=>{category=-1;query='';home()};list.append(reset)}
+ }
+ input.oninput=()=>{query=input.value;show()};
+ ['全部',...groups].forEach((name,i)=>{
+  let b=el('button',name);b.setAttribute('aria-pressed',category===i-1);
+  b.onclick=()=>{category=i-1;for(let t of $('#tabs').children)t.setAttribute('aria-pressed',t===b);show()};$('#tabs').append(b)
+ });
+ show()
+}
+function detail(it){
+ const [id,,name,desc,action]=it,tool=tools[id],demo=tool.fields.map(f=>f[1]);
+ let state=drafts[id]??={values:demo.slice(),sample:true,dirty:false};
+ app.innerHTML='<a class="link" id="back" href="#home">全部工具</a><div class="intro row">'+symbol(it)+'<div><h1>'+name+'</h1><p>'+desc+'</p></div></div><div class="work"><form class="panel"><div class="row"><h2>填写资料</h2><button type="button" class="plain" id="demo">载入示例</button></div><div class="notice" id="mode"></div><div id="fields"></div><button class="run primary">'+action+'</button></form><section class="panel" id="result" tabindex="-1" aria-live="polite"></section></div>';
+ const result=$('#result'),mode=$('#mode'),inputs=[],picks=[];
+ function status(){
+  mode.replaceChildren();
+  if(state.sample){mode.append('正在展示示例。');const start=el('button','清空并开始填写','plain');start.type='button';start.onclick=()=>{blank();inputs[0].focus()};mode.append(start)}
+  else{mode.hidden=true}
+ }
+ function invalidate(){
+  state.sample=false;state.dirty=true;status();
+  result.replaceChildren(el('h2','查看结果'),el('p','填好后点击「'+action+'」。'))
+ }
+ function blank(){
+  inputs.forEach((v,i)=>{v.value=state.values[i]=v.tagName==='SELECT'?demo[i]:id===12&&i===1?'1':''});
+  picks.forEach(b=>b.textContent='选择本机文件');invalidate()
+ }
+ function error(s){result.replaceChildren(el('h2','还需要检查一下'),el('p',s,'answer error'));result.focus()}
+ $('#demo').onclick=()=>{if(state.sample||!state.values.some(Boolean)||confirm('用示例替换当前输入？')){delete drafts[id];detail(it)}};
+ tool.fields.forEach(([label,example,hint,type],i)=>{
+  let wrap=el('div','','field'),title=el('label',label),help=el('small',hint);
+  const options=example==='全部'?['全部','奇数','偶数']:example==='英寸'?['英寸','厘米']:null;
+  let v=document.createElement(options?'select':type==='text'?'textarea':'input');
+  if(options)options.forEach(x=>v.add(new Option(x,x)));
+  v.id=title.htmlFor='entry'+i;help.id='hint'+i;v.setAttribute('aria-describedby',help.id);v.spellcheck=false;
+  v.value=state.values[i];v.placeholder=example?'例如 '+example:'可留空';inputs.push(v);
+  wrap.append(title,help);
+  if(type==='text'){
+   let picker=el('button','选择本机文件','pick'),file=document.createElement('input');
+   file.type='file';file.hidden=true;file.accept=({11:'.txt,.csv,.tsv',12:'.txt',13:'.cue',21:'.csv,.tsv,.txt',25:'.ged,.txt'})[id];
+   picker.type='button';picker.onclick=()=>file.click();picks.push(picker);
+   async function read(f){
+    if(!f)return;
+    if(f.size>5000000)return error('文件超过 5 MB。请剪取需要的内容后粘贴。');
+    try{
+     const raw=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer());
+     if(!wrap.isConnected)return;
+     if(state.sample)blank();
+     v.value=state.values[i]=raw;invalidate();picker.textContent='已选 '+f.name+' · 更换'
+    }catch{error('无法读取文件。请另存为 UTF-8 文本，或直接粘贴文字。')}
+   }
+   file.onchange=()=>{read(file.files[0]);file.value=''};
+   wrap.ondragover=e=>e.preventDefault();wrap.ondrop=e=>{e.preventDefault();read(e.dataTransfer.files[0])};
+   wrap.append(picker,file);
+   v.addEventListener('focus',()=>{if(state.sample)v.select()});
+   v.addEventListener('input',()=>{if(state.sample){let content=v.value;blank();v.value=content}picker.textContent='选择本机文件'})
+  }
+  v.oninput=()=>{state.values[i]=v.value;invalidate()};
+  wrap.append(v);$('#fields').append(wrap)
+ });
+ function render(){
+  if(objectURL)URL.revokeObjectURL(objectURL);
+  try{
+   const r=tool.run(state.values.slice());
+   state.dirty=false;
+   result.replaceChildren(el('h2',state.sample?'示例结果':'你的结果'),el('p',r.summary,'answer'));
+   const box=el('div','','preview'),table=document.createElement('table'),head=table.createTHead().insertRow();
+   r.columns.forEach(c=>head.append(el('th',c)));
+   const body=table.createTBody();
+   if(r.columns.length>2)table.className='stack';
+   for(const row of r.rows.slice(0,300)){let tr=body.insertRow();row.forEach((c,i)=>{const td=el('td',String(c));td.dataset.label=r.columns[i];tr.append(td)})}
+   box.append(table);result.append(box);
+   if(r.rows.length>300)result.append(el('p','预览前 300 行，下载可获取全部结果。'));
+   const plain=[r.summary,r.columns.join('　'),...r.rows.map(row=>row.join('　'))].join('\n');
+   const a=el('a',id===12?'下载可打印校对表':r.download?'下载标签文件':'保存结果','share primary');
+   objectURL=URL.createObjectURL(new Blob([r.download??plain],{type:id===12?'text/html;charset=utf-8':'text/plain;charset=utf-8'}));
+   a.download=r.filename??name.replace('？','')+'.txt';a.href=objectURL;
+   let buttons=el('div','','actions'),c=el('button','复制文字');c.onclick=()=>copy(id===12?plain:r.download??plain);
+   buttons.append(a,c);result.append(buttons);
+   if(id===11||id===13){
+    let next=el('button','用这些标签生成校对表','plain');
+    next.onclick=()=>{if(drafts[12]&&!drafts[12].sample&&!confirm('替换校对表中的内容？'))return;drafts[12]={sample:state.sample,dirty:false,values:[r.download,'1']};location.hash='12'};
+    result.append(next)
+   }
+   if(id===12){let link=el('a','只有时间和标题？先生成标签','link');link.href='#11';result.append(document.createElement('br'),link)}
+  }catch(e){error(e.message)}
+ }
+ $('form').onsubmit=e=>{e.preventDefault();render();result.focus();result.scrollIntoView({block:'nearest'})};
+ status();if(!state.dirty)render();else invalidate()
+}
+function route(){
+ const it=items.find(x=>'#'+x[0]===location.hash);
+ document.title=(it?it[2]+' · ':'')+'随手工具箱';
+ share.innerHTML=icon('M9 8l3-3a5 5 0 0 1 7 7l-3 3M8 9l-3 3a5 5 0 0 0 7 7l3-3M8 16l8-8',20)+(it?'分享这个工具':'分享工具箱');
+ share.onclick=()=>copy('https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/'+(it?'#'+it[0]:''));
+ if(it)detail(it);else home();scrollTo(0,0)
+}
+window.addEventListener('hashchange',route);route();
+})();
+</script></html>

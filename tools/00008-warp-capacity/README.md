@@ -1,5 +1,7 @@
 # Warp Capacity
 
+**[直接打开这个工具](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/#8)**　无需安装。先看示例，再输入自己的数据。
+
 ## Problem
 
 A weaver has a fixed length of warp. How many towels will fit? How much shorter would each need to be to fit one more?

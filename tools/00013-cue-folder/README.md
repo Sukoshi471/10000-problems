@@ -1,5 +1,7 @@
 # Cue Folder · 批量生成 Audacity 曲目标记
 
+**[直接打开这个工具](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/#13)**　无需安装。先看示例，再输入自己的数据。
+
 ## Problem
 
 Splitting album-length recordings in Audacity can mean copying each CUE sheet through a converter and saving a new TXT file by hand.

@@ -1,5 +1,7 @@
 # Sleeve Rows
 
+**[直接打开这个工具](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/#1)**　无需安装。先看示例，再输入自己的数据。
+
 ## Problem
 
 A sleeve that needs shaping every 2.66 rounds has no literal knitting instructions. Repeating a rounded gap can leave stitches unworked at the cuff.

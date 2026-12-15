@@ -1,5 +1,7 @@
 # Gauge Drift
 
+**[直接打开这个工具](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/#3)**　无需安装。先看示例，再输入自己的数据。
+
 ## Problem
 
 Several swatches feel good, but their stitch counts differ from the pattern. Which swatch and size combinations give the desired room at the chest?

@@ -1,5 +1,7 @@
 # Label Clock · 章节笔记转 Audacity 标签
 
+**[直接打开这个工具](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/#11)**　无需安装。先看示例，再输入自己的数据。
+
 ## Problem
 
 An editor has already marked every chapter in clock time. Importing those notes as an Audacity label track can mean retyping timestamps in seconds and adding tab separators.

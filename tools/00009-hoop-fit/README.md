@@ -1,5 +1,7 @@
 # Hoop Fit
 
+**[直接打开这个工具](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/#9)**　无需安装。先看示例，再输入自己的数据。
+
 ## Problem
 A hoop can crop the corners of a rectangular chart. A larger hoop may leave too little fabric to mount the piece.
 

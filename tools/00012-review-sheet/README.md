@@ -1,6 +1,6 @@
 # Transcript Review Sheet · 讲座转录校对表
 
-Windows 用户可按[中文启动说明](../../README.md)打开工具箱，默认就是本工具。点「运行工具」试用。替换示例时请选择 Audacity 导出的标签 TXT，或先用「章节笔记转音频标签」生成。这里不读取音频文件。
+**[直接打开这个工具](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/#12)**　无需安装。先看示例，再输入自己的数据。
 
 ## Problem
 

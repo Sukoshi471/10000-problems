@@ -3,13 +3,23 @@
 
 ## 我解决了一万个难题 · PROJECT 10,000
 
-### Windows 中文工具箱
+## [打开随手工具箱](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/)
 
-1. [下载整个项目](https://github.com/Sukoshi471/10000-problems/archive/refs/heads/main.zip)，右键选择「全部解压」。
-2. 打开解压后的文件夹，双击 **启动工具箱.cmd**。需要 Python 3.9 或更新版本。请保留启动窗口。
-3. 浏览器打开后点击「运行工具」，即可预览示例。用顶部菜单切换工具。更换自己的数据后重新运行，点击「保存结果」。
+**不用安装，手机和电脑都能用。** 选择一件想做的事，先看示例，再换成自己的数据。点击「分享这个工具」即可复制单项链接。链接不包含你填写的内容。
 
-网页仅连接本机，关闭启动窗口即可停止。文件输入支持 UTF-8 文本，每个文件最大 1.5 MB。部分结果和报错为英文。批量处理和高级参数请参阅各工具说明。
+| 音频整理 | 手工计算 | 文件检查 |
+|---|---|---|
+| [笔记转音频标签](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/#11) | [袖子收放针](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/#1) | [检查 CSV 表头](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/#21) |
+| [录音校对分工](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/#12) | [拼布包边](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/#2) | [检查家谱迁移](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/#25) |
+| [CUE 曲目提取](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/#13) | [毛衣尺码](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/#3) | |
+| | [经线用量](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/#8) | |
+| | [绣绷匹配](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/#9) | |
+
+**离线使用**　[下载单个网页](https://raw.githubusercontent.com/Sukoshi471/10000-problems/main/工具箱.html)并保存为 HTML，再用浏览器打开。也可以下载项目 ZIP，解压后双击「工具箱.html」。文件输入支持 UTF-8，每个文件最多 5 MB。CUE 网页版每次处理一个文件。
+
+### Developer notes
+
+Edit files in web/, then run `python web/build.py` and `node --test web/*.test.cjs`. The standalone page embeds all source scripts. The older Python launcher remains available via `python toolbox.py`. Advanced CLI options follow.
 
 [Progress and ranked evidence](docs/progress.md) · [Project index](data/projects.json) · [Run log](docs/log.md) · [Contributing](AGENTS.md)
 

@@ -1,5 +1,7 @@
 # Binding Mix
 
+**[直接打开这个工具](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/#2)**　无需安装。先看示例，再输入自己的数据。
+
 ## Problem
 
 How long should you cut each scrap when you want every print in a quilt binding and a diagonal seam consumes part of each strip?
