@@ -1,5 +1,11 @@
 # Run log
 
+## 2026-12-15 · Media Links
+
+Released [00023](https://github.com/Sukoshi471/10000-problems/commit/4a27d465d5de0136778ad1f8e6478d7dfcc2628c) after rechecking the [original report](https://www.reddit.com/r/FamilyTreeMaker/comments/1km4eeh/) and Family Historian's import checks. The same pointer twice within one citation is flagged. Sharing it across citations alone is allowed. No media access or writes. This cannot see duplication confined to a proprietary application.
+
+11 releases from 30 candidates. 96 Node and 74 Python tests passed, 11 Git audits passed. Verified the public catalog and standalone page respond and the downloaded ZIP matches the tested package. No interactive browser test this run. No paid services. Next evaluate 00005 for overlap with Sleeve Rows.
+
 ## Multilingual browser tools
 
 Shipped five locales and ten individual offline packages. All ten published ZIP files matched the tested files byte for byte. Verified cross-language search, preserved Chinese input in German, and the Japanese quilt example in the browser. Ran 91 Node and 71 Python tests. Traditional Chinese UI uses a local conversion table. Full technical documentation is still in English. Existing project count unchanged.

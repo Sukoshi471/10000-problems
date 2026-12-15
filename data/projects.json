@@ -14,6 +14,13 @@
     "release": "1ccd1bb526b2adbab7f3a4f9b462f59d240e4876"
   },
   {
+    "id": "00023",
+    "title": "Repeated GEDCOM media links",
+    "path": "tools/00023-media-links",
+    "status": "published",
+    "release": "4a27d465d5de0136778ad1f8e6478d7dfcc2628c"
+  },
+  {
     "id": "00021",
     "title": "Header Watch",
     "path": "tools/00021-header-watch",
