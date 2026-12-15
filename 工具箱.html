@@ -166,6 +166,7 @@ optional:['可选','Optional','任意','Optional']
 };
 const w=k=>T(...words[k]);
 const entries={
+23:['Repeated media links|Find repeated links within a single GEDCOM entry.|Check links','家系図の重複添付|同じ項目内の重複したメディア参照を探します。|参照を確認','Doppelte Medienverweise|Mehrfache Anhänge im selben GEDCOM-Eintrag finden.|Verweise prüfen','media links genealogy duplicate 家谱 附件 照片 GEDCOM FTM OBJE'],
 11:['Audio labels|Turn chapter times and titles into an Audacity label file.|Create labels','音声の章ラベルを作る|時刻とタイトルから Audacity 用のラベルを作成します。|ラベルを作る','Kapitelmarken erstellen|Aus Zeiten und Titeln Textmarken für Audacity erstellen.|Textmarken erstellen','label clock podcast chapters 字幕 播客 章节 时间轴 音轨 音声 播客剪辑 時間軸 ポッドキャスト Kapitelliste TXT TSV CSV'],
 12:['Split transcript review|Divide a transcript into printable sections for your team.|Create sheet','文字起こしの校正を分担|文字量で分けた時刻付きの校正シートを作ります。|校正シートを作る','Transkript aufteilen|Verteile Text nach Länge auf druckbare Prüfbögen.|Prüfbogen erstellen','review sheet transcript audacity 校对 分组 文字起こし 校對 Korrektur TXT HTML'],
 13:['Extract CUE tracks|Create Audacity labels from one album cue sheet.|Extract tracks','CUE から曲を抽出|アルバムの曲の開始時刻をラベルに変換します。|曲を抽出','CUE-Titel auslesen|Die Startzeiten eines Albums als Textmarken speichern.|Titel auslesen','cue folder album tracks 曲目 音轨 アルバム FLAC'],
@@ -180,6 +181,7 @@ const entries={
 
 ;
 const cards=[
+ [23,2,'家谱附件重复了吗？','找出同一条引用里重复出现的媒体链接。','检查附件','M8 8h12v13H8zM4 17V3h12v2'],
  [11,0,'把章节笔记转成音频标签','粘贴时间和标题，生成 Audacity 能导入的 TXT 文件。','生成标签','M3 10v4m4-9v14m5-16v18m5-15v12m4-8v4'],
  [12,0,'给录音校对分工','按文字量把标签分给多人，生成带时间的可打印校对表。','生成校对表','M9 5H5v16h14V5h-4M9 3h6v4H9zM8 12l2 2 5-4M9 18h6'],
  [21,2,'检查表格有没有错列','比较两份 CSV 表头，找出漏掉、新增或调换顺序的列。','比较表头','M3 4h18v16H3zM3 9h18M9 9v11m6-11v11M3 14h18'],
@@ -932,6 +934,40 @@ function installTools(){
 })();
 
 ;
+(()=>{
+ const t=T;
+ const sample="0 HEAD\n0 @I1@ INDI\n1 RESI\n2 SOUR @S1@\n3 OBJE @M1@\n3 OBJE @M1@\n2 SOUR @S2@\n3 OBJE @M1@\n0 TRLR";
+ function run([input]){
+  const stack=[],groups=new Map();
+  let count=0,links=0;
+  for(const raw of input.replace(/^\uFEFF/,'').split(/\r\n?|\n/)){
+   count++;
+   if(!raw.trim())continue;
+   const m=/^(\d{1,2}) +(?:@[^@\s]+@ +)?([A-Za-z0-9_]+)(?: +(.*))?$/.exec(raw);
+   if(!m||+m[1]>stack.length)throw Error(t("检查 GEDCOM 格式和层级，行号 ","Check GEDCOM syntax and nesting at line ","形式と階層を確認してください。行番号 ","GEDCOM-Format und Ebene prüfen, Zeile ")+count);
+   const level=+m[1],tag=m[2].toUpperCase(),value=(m[3]||'').trim();
+   stack.length=level;
+   if(level&&tag==='OBJE'&&/^@[^@\s]+@$/.test(value)){
+    links++;
+    const parent=stack[level-1],key=parent+':'+value;
+    if(!groups.has(key))groups.set(key,{parent,lines:[]});
+    groups.get(key).lines.push(count)
+   }
+   stack.push(count)
+  }
+  if(!links)throw Error(t("没有可检查的 OBJE 指针。请导出含媒体链接的家谱。","No OBJE pointers found. Export your tree with media links.","OBJE 参照がありません。メディア参照を含めて書き出してください。","Keine OBJE-Verweise gefunden. Mit Medienverweisen exportieren."));
+  const rows=[];
+  for(const {parent,lines} of groups.values())if(lines.length>1)rows.push([parent,lines.length,lines.join(', ')]);
+  return {
+   summary:t("检查链接数 / 待核对组数","Links checked / groups to review","確認した参照数 / 要確認グループ数","Geprüfte Verweise / auffällige Gruppen")+' · '+links+' / '+rows.length+'. '+
+    t("只检查同一父项内的相同指针。请按行号核对，不要直接删除。","Only identical pointers under one parent are flagged. Inspect the lines before making changes.","同じ親の下の同一参照だけを検出します。変更前に該当行をご確認ください。","Nur gleiche Verweise im selben übergeordneten Eintrag werden markiert. Vor Änderungen die Zeilen prüfen."),
+   columns:[t("父项行号","Parent line","親の行","Übergeordnete Zeile"),t("次数","Occurrences","回数","Anzahl"),t("附件行号","Link lines","参照行","Verweiszeilen")],rows
+  }
+ }
+ globalThis.dataTools={...globalThis.dataTools,23:{fields:[[t("家谱文件","Family tree","家系図","Stammbaum"),sample,t("选择导出的 UTF-8 .ged 文件，无需照片。","Choose an exported UTF-8 .ged file. No photos needed.","UTF-8 の .ged ファイルを選択。写真は不要です。","Exportierte UTF-8-Datei (.ged) auswählen. Fotos sind nicht nötig."),"text"]],run}}
+})();
+
+;
 }
 ;
 const $=s=>document.querySelector(s),app=$('#app'),share=$('#share'),language=$('#language');
@@ -1048,7 +1084,7 @@ function detail(it){
   wrap.append(help);
   if(type==='text'){
    const file=el('input'),picker=btn(w('file'),()=>file.click(),'pick');
-   file.type='file';file.hidden=true;file.accept=({11:'.txt,.csv,.tsv',12:'.txt',13:'.cue',21:'.csv,.tsv,.txt',25:'.ged,.txt'})[id];
+   file.type='file';file.hidden=true;file.accept=({11:'.txt,.csv,.tsv',12:'.txt',13:'.cue',21:'.csv,.tsv,.txt',23:'.ged,.txt',25:'.ged,.txt'})[id];
    async function read(f){
     if(!f)return;
     if(f.size>5000000)return error(w('size'));

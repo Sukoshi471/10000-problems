@@ -13,6 +13,7 @@ Search by name, task, format or ID. Each tool runs in your browser. For offline 
 
 | ID | 在线使用 · Open | 单独下载 · Offline | 项目页 · GitHub |
 |---|---|---|---|
+| 00023 | [家谱重复附件 · Media Links](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/tools/23/) | [ZIP](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/downloads/23.zip) | [media-links](tools/00023-media-links/) |
 | 00001 | [袖子收放针 · Sleeve Rows](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/tools/1/) | [ZIP](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/downloads/1.zip) | [sleeve-rows](tools/00001-sleeve-rows/) |
 | 00002 | [拼布包边 · Binding Mix](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/tools/2/) | [ZIP](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/downloads/2.zip) | [binding-mix](tools/00002-binding-mix/) |
 | 00003 | [毛衣尺码 · Gauge Drift](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/tools/3/) | [ZIP](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/downloads/3.zip) | [gauge-drift](tools/00003-gauge-drift/) |

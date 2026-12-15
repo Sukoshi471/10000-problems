@@ -112,7 +112,7 @@ function detail(it){
   wrap.append(help);
   if(type==='text'){
    const file=el('input'),picker=btn(w('file'),()=>file.click(),'pick');
-   file.type='file';file.hidden=true;file.accept=({11:'.txt,.csv,.tsv',12:'.txt',13:'.cue',21:'.csv,.tsv,.txt',25:'.ged,.txt'})[id];
+   file.type='file';file.hidden=true;file.accept=({11:'.txt,.csv,.tsv',12:'.txt',13:'.cue',21:'.csv,.tsv,.txt',23:'.ged,.txt',25:'.ged,.txt'})[id];
    async function read(f){
     if(!f)return;
     if(f.size>5000000)return error(w('size'));

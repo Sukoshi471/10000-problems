@@ -71,6 +71,7 @@ optional:['可选','Optional','任意','Optional']
 };
 const w=k=>T(...words[k]);
 const entries={
+23:['Repeated media links|Find repeated links within a single GEDCOM entry.|Check links','家系図の重複添付|同じ項目内の重複したメディア参照を探します。|参照を確認','Doppelte Medienverweise|Mehrfache Anhänge im selben GEDCOM-Eintrag finden.|Verweise prüfen','media links genealogy duplicate 家谱 附件 照片 GEDCOM FTM OBJE'],
 11:['Audio labels|Turn chapter times and titles into an Audacity label file.|Create labels','音声の章ラベルを作る|時刻とタイトルから Audacity 用のラベルを作成します。|ラベルを作る','Kapitelmarken erstellen|Aus Zeiten und Titeln Textmarken für Audacity erstellen.|Textmarken erstellen','label clock podcast chapters 字幕 播客 章节 时间轴 音轨 音声 播客剪辑 時間軸 ポッドキャスト Kapitelliste TXT TSV CSV'],
 12:['Split transcript review|Divide a transcript into printable sections for your team.|Create sheet','文字起こしの校正を分担|文字量で分けた時刻付きの校正シートを作ります。|校正シートを作る','Transkript aufteilen|Verteile Text nach Länge auf druckbare Prüfbögen.|Prüfbogen erstellen','review sheet transcript audacity 校对 分组 文字起こし 校對 Korrektur TXT HTML'],
 13:['Extract CUE tracks|Create Audacity labels from one album cue sheet.|Extract tracks','CUE から曲を抽出|アルバムの曲の開始時刻をラベルに変換します。|曲を抽出','CUE-Titel auslesen|Die Startzeiten eines Albums als Textmarken speichern.|Titel auslesen','cue folder album tracks 曲目 音轨 アルバム FLAC'],
