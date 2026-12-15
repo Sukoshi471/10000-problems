@@ -1,5 +1,7 @@
 # PROJECT 10,000 · 我解决了一万个难题
 
+For browser tools ship zh, tw, en, ja and de together. Keep task search, plain-language errors, example data and a separate downloadable offline package. Put direct use and single ZIP links at the top of each README. Never translate user data. Build with python web/build.py before running node --test web/*.test.cjs, which also checks standalone bundles.
+
 Find real problems. Build useful things. Ship relentlessly.
 
 Design for non-programmers. Prefer a shareable browser page with a working example, plain Chinese instructions and results, actionable errors, mobile layout and offline processing. Preserve existing single-tool links. Test web changes with node --test web/*.test.cjs and regenerate the standalone page with python web/build.py. Update the public Site from share-site/dist when the interface changes. Never include visitor data in shared URLs.

@@ -1,6 +1,14 @@
 # Transcript Review Sheet · 讲座转录校对表
 
-**[直接打开这个工具](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/#12)**　无需安装。先看示例，再输入自己的数据。
+**[在线使用 · Open in browser](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/tools/12/)**　·　**[只下载这个工具 · Download ZIP](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/downloads/12.zip)**
+
+[简体中文](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/tools/12/?lang=zh) · [繁體中文](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/tools/12/?lang=tw) · [English](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/tools/12/?lang=en) · [日本語](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/tools/12/?lang=ja) · [Deutsch](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/tools/12/?lang=de)
+
+- 简体中文　打开后点「载入示例」。离线使用请解压 ZIP，双击 `index.html`。
+- 繁體中文　開啟後點「載入示例」。離線使用請解壓縮 ZIP，開啟 `index.html`。
+- English　Choose “Try example”. To use offline, unzip and open `index.html`.
+- 日本語　「入力例を試す」を選択。オフラインでは ZIP を解凍し、`index.html` を開きます。
+- Deutsch　„Beispiel laden“ wählen. Für die Offline-Nutzung ZIP entpacken und `index.html` öffnen.
 
 ## Problem
 

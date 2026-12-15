@@ -38,11 +38,47 @@ test("连续分组无遗漏", () => {
 const head = 'FILE "../../private file.wav" WAVE\nTRACK 01 AUDIO\n';
 test("帧换算与隐藏路径", () => {
   const result = run(13, head + "INDEX 00 00:00:00\nINDEX 01 00:00:74");
-  assert.equal(result.download, "0.986667\t0.986667\tTrack 01\n");
-  assert.equal(run(12, result.download, "1").rows[0][4], "Track 01");
+  assert.equal(result.download, "0.986667\t0.986667\t曲目 01\n");
+  assert.equal(run(12, result.download, "1").rows[0][4], "曲目 01");
 });
 test("拒绝多文件、错误帧、重复或缺失索引", () => {
   for (const suffix of ["", "INDEX 01 00:00:75", "INDEX 01 00:00:00\nfile b.wav WAVE",
     "INDEX 01 00:00:00\nINDEX 01 00:00:01", "TRACK 02 AUDIO", "PREGAP 00:02:00"])
     assert.throws(() => run(13, head + suffix), /行|最后/);
 });
+test("时间与标题可用空白、短横线或长横线分隔", () => {
+  for (const sep of [" ", "  ", "\t", "-", " – ", "—", " - "]) {
+    assert.equal(run(11, "0:07" + sep + "A - B").rows[0][2], "A - B");
+  }
+  for (const value of ["0:07", "00:07 - ", "-3 item", "0:60 Intro"]) {
+    assert.throws(() => run(11, value), /行/);
+  }
+});
+const source = require("node:fs").readFileSync(require.resolve("./audio.js"), "utf8");
+for (const [L, tag, first, error] of [
+  ["zh", "zh-CN", "章节", "第 1 行"],
+  ["tw", "zh-TW", "章節", "第 1 行"],
+  ["en", "en", "Chapter", "Line 1"],
+  ["ja", "ja", "章の", "1 行目"],
+  ["de", "de", "Kapitel", "Zeile 1"]
+]) {
+  test("本地化与原文隔离 " + L, () => {
+    const context = { L, trad: s => s.replaceAll("节", "節").replaceAll("签", "簽") };
+    require("node:vm").runInNewContext(source, context);
+    const local = context.audio;
+    assert.ok(local[11].fields[0][0].startsWith(first));
+    for (const tool of Object.values(local)) {
+      const result = tool.run(tool.fields.map(f => f[1]));
+      assert.doesNotMatch(JSON.stringify(result), /undefined|\{\d\}/);
+      if (L === "en" || L === "de") {
+        assert.doesNotMatch(JSON.stringify([tool.fields, result]), /\p{Script=Han}/u);
+      }
+      assert.throws(() => tool.run(["???"]), e => e.message.includes(error));
+    }
+    const raw = "章节签名";
+    const labels = local[11].run(["01:02 " + raw]).download;
+    const html = local[12].run([labels, "1"]).download;
+    assert.ok(html.includes('lang="' + tag + '"') && html.includes(raw));
+    assert.ok(local[13].run([head + "TITLE " + raw + "\nINDEX 01 00:00:01"]).download.includes(raw));
+  });
+}

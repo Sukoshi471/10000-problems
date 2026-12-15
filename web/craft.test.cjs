@@ -55,3 +55,47 @@ test("hoop compares squared dimensions in both units without rounding", () => {
   assert.match(run(9,["42","56","14","12.7","14.7","15","0","1","厘米"]).summary,/12.7 厘米/);
   assert.match(run(9,["42","56","14","4.999999","10","10","0","0","in"]).summary,/没有/);
 });
+
+const vm = require("node:vm");
+const localizedSource = require("node:fs").readFileSync(require.resolve("./craft.js"), "utf8");
+function localize(lang) {
+  const context = {L: lang, trad: s => s.replaceAll("针","針").replaceAll("图","圖").replaceAll("织","織")};
+  vm.runInNewContext(localizedSource, context);
+  context.L = "zh";
+  return context.craft;
+}
+
+for (const [lang,first,action,fit] of [
+  ["en","Initial stitches","decrease 2 sts","Fits"],
+  ["de","Maschen zu Beginn","2 M abnehmen","Passt"],
+  ["ja","開始目数","2目減らす","適合"],
+  ["tw","起始針数","减 2 針","合适"]
+]) {
+  test(lang + " translates labels, results and input errors while preserving dropdown values", () => {
+    const local = localize(lang);
+    assert.equal(local[1].fields[0][0],first);
+    assert.equal(local[1].run(example(1)).rows[0][1],action);
+    assert.equal(local[9].run(example(9)).rows[1][2],fit);
+    for (const [id,tool] of Object.entries(local)) {
+      const values = example(id);
+      const result = tool.run(values);
+      assert.equal(result.rows.length,run(id).rows.length);
+      const verify = text => {
+        assert.ok(text.length && !text.includes("undefined"));
+        if (lang === "en" || lang === "de") assert.doesNotMatch(text,/[\u3400-\u9fff]/);
+      };
+      verify(JSON.stringify(result));
+      for (const [i,[label,value,hint]] of tool.fields.entries()) {
+        assert.equal(value,values[i]);
+        verify(label);
+        verify(hint);
+        const invalid = values.slice();
+        invalid[i] = "nan";
+        assert.throws(() => tool.run(invalid), error => {
+          verify(error.message);
+          return true;
+        });
+      }
+    }
+  });
+}

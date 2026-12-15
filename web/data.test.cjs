@@ -56,3 +56,37 @@ test("GEDCOM errors identify location without echoing user data", () => {
   assert.throws(() => ged.run(["0 INDI", "0 HEAD\n2 NAME"]), /导出家谱第 2 行层级异常/);
   assert.throws(() => ged.run(["0 HEAD\nbad Secret"]), e => e.message.includes("第 2 行") && !e.message.includes("Secret"));
 });
+
+const vm = require("node:vm");
+const script = require("node:fs").readFileSync(require.resolve("./data.js"), "utf8");
+for (const [L, label, optional, review] of [
+  ["zh", "标准表头", "可选", "需核对的 NAME 行号"],
+  ["tw", "標準表頭", "可選", "需核對的 NAME 行號"],
+  ["en", "Reference header", "optional", "NAME lines to review"],
+  ["ja", "基準の見出し行", "任意", "要確認の NAME 行番号"],
+  ["de", "Referenzkopfzeile", "optional", "Zu prüfende NAME-Zeilen"]
+]) {
+  test("localized examples, errors, results and unchanged user data in " + L, () => {
+    const context = { L, trad(s) {
+      assert.equal(L, "tw");
+      assert.ok(!s.includes("用户数据"));
+      return s.replace(/标准表头/g, "標準表頭").replace(/选/g, "選").replace(/对/g, "對").replace(/号/g, "號");
+    }};
+    vm.runInNewContext(script, context);
+    const {21: c, 25: g} = context.dataTools;
+    assert.equal(c.fields[0][0], label);
+    assert.ok(g.fields[1][0].includes(optional));
+    assert.throws(() => c.run(["", "x"]), e => e.message.includes(label));
+    assert.throws(() => g.run(["0 HEAD\n2 NAME"]), e => e.message.includes(g.fields[0][0]));
+    assert.ok(c.run(["用户数据,名字", "名字"]).rows[0][1].includes("用户数据"));
+    const checks = [c.run(c.fields.map(f => f[1])), c.run(["a,b", "a,b"]),
+      c.run(["a,b", "a,a,"]), g.run([g.fields[0][1], "0 HEAD"])];
+    assert.equal(checks[3].rows.at(-1)[0], review);
+    assert.equal(checks[3].rows.at(-1)[1], "3");
+    assert.doesNotMatch(JSON.stringify(checks), /\{[01]\}/);
+    if (L === "en" || L === "de") {
+      assert.doesNotMatch(JSON.stringify([checks, c.fields, g.fields]), /[\u4e00-\u9fff]/u);
+      assert.throws(() => c.run(["a,b;c", "x"]), e => !/[\u4e00-\u9fff]/u.test(e.message));
+    }
+  });
+}

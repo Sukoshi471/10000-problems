@@ -1,6 +1,14 @@
 # GED Inventory
 
-**[直接打开这个工具](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/#25)**　无需安装。先看示例，再输入自己的数据。
+**[在线使用 · Open in browser](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/tools/25/)**　·　**[只下载这个工具 · Download ZIP](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/downloads/25.zip)**
+
+[简体中文](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/tools/25/?lang=zh) · [繁體中文](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/tools/25/?lang=tw) · [English](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/tools/25/?lang=en) · [日本語](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/tools/25/?lang=ja) · [Deutsch](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/tools/25/?lang=de)
+
+- 简体中文　打开后点「载入示例」。离线使用请解压 ZIP，双击 `index.html`。
+- 繁體中文　開啟後點「載入示例」。離線使用請解壓縮 ZIP，開啟 `index.html`。
+- English　Choose “Try example”. To use offline, unzip and open `index.html`.
+- 日本語　「入力例を試す」を選択。オフラインでは ZIP を解凍し、`index.html` を開きます。
+- Deutsch　„Beispiel laden“ wählen. Für die Offline-Nutzung ZIP entpacken und `index.html` öffnen.
 
 ## Problem
 A middle name recorded separately under `_MIDN` may disappear from view when a genealogy program reads only `GIVN`. Thousands of import messages make these cases hard to locate.

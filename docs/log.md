@@ -1,5 +1,9 @@
 # Run log
 
+## Multilingual browser tools
+
+Shipped five locales and ten individual offline packages. All ten published ZIP files matched the tested files byte for byte. Verified cross-language search, preserved Chinese input in German, and the Japanese quilt example in the browser. Ran 91 Node and 71 Python tests. Traditional Chinese UI uses a local conversion table. Full technical documentation is still in English. Existing project count unchanged.
+
 ## Browser edition
 
 All ten tools now run locally in a single HTML page. Public links use only a tool ID. Verified the notes-to-review workflow with Chinese text and 83-second timestamp. 21 browser logic tests passed. The browser version handles one CUE at a time. No additional projects counted.

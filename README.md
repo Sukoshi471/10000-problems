@@ -5,17 +5,26 @@
 
 ## [打开随手工具箱](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/)
 
-**不用安装，手机和电脑都能用。** 选择一件想做的事，先看示例，再换成自己的数据。点击「分享这个工具」即可复制单项链接。链接不包含你填写的内容。
+[简体中文](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/?lang=zh) · [繁體中文](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/?lang=tw) · [English](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/?lang=en) · [日本語](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/?lang=ja) · [Deutsch](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/?lang=de)
 
-| 音频整理 | 手工计算 | 文件检查 |
-|---|---|---|
-| [笔记转音频标签](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/#11) | [袖子收放针](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/#1) | [检查 CSV 表头](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/#21) |
-| [录音校对分工](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/#12) | [拼布包边](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/#2) | [检查家谱迁移](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/#25) |
-| [CUE 曲目提取](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/#13) | [毛衣尺码](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/#3) | |
-| | [经线用量](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/#8) | |
-| | [绣绷匹配](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/#9) | |
+**输入用途、文件格式或编号就能找到工具。** 填好后自动显示结果。分享链接只包含工具编号和语言。每个项目都能独立下载，解压 ZIP 后双击 `index.html`。
 
-**离线使用**　[下载单个网页](https://raw.githubusercontent.com/Sukoshi471/10000-problems/main/工具箱.html)并保存为 HTML，再用浏览器打开。也可以下载项目 ZIP，解压后双击「工具箱.html」。文件输入支持 UTF-8，每个文件最多 5 MB。CUE 网页版每次处理一个文件。
+Search by name, task, format or ID. Each tool runs in your browser. For offline use, extract its ZIP and open `index.html`.
+
+| ID | 在线使用 · Open | 单独下载 · Offline | 项目页 · GitHub |
+|---|---|---|---|
+| 00001 | [袖子收放针 · Sleeve Rows](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/tools/1/) | [ZIP](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/downloads/1.zip) | [sleeve-rows](tools/00001-sleeve-rows/) |
+| 00002 | [拼布包边 · Binding Mix](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/tools/2/) | [ZIP](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/downloads/2.zip) | [binding-mix](tools/00002-binding-mix/) |
+| 00003 | [毛衣尺码 · Gauge Drift](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/tools/3/) | [ZIP](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/downloads/3.zip) | [gauge-drift](tools/00003-gauge-drift/) |
+| 00008 | [经线用量 · Warp Capacity](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/tools/8/) | [ZIP](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/downloads/8.zip) | [warp-capacity](tools/00008-warp-capacity/) |
+| 00009 | [绣绷匹配 · Hoop Fit](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/tools/9/) | [ZIP](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/downloads/9.zip) | [hoop-fit](tools/00009-hoop-fit/) |
+| 00011 | [章节笔记转音频标签 · Label Clock](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/tools/11/) | [ZIP](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/downloads/11.zip) | [label-clock](tools/00011-label-clock/) |
+| 00012 | [录音校对分工 · Review Sheet](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/tools/12/) | [ZIP](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/downloads/12.zip) | [review-sheet](tools/00012-review-sheet/) |
+| 00013 | [CUE 曲目提取 · Cue Folder](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/tools/13/) | [ZIP](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/downloads/13.zip) | [cue-folder](tools/00013-cue-folder/) |
+| 00021 | [表头比较 · Header Watch](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/tools/21/) | [ZIP](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/downloads/21.zip) | [header-watch](tools/00021-header-watch/) |
+| 00025 | [家谱检查 · GED Inventory](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/tools/25/) | [ZIP](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/downloads/25.zip) | [ged-inventory](tools/00025-ged-inventory/) |
+
+**完整工具箱离线使用**　[下载单个网页](https://raw.githubusercontent.com/Sukoshi471/10000-problems/main/工具箱.html)并保存为 HTML，再用浏览器打开。也可以下载项目 ZIP，解压后双击「工具箱.html」。文件输入支持 UTF-8，每个文件最多 5 MB。CUE 网页版每次处理一个文件。
 
 ### Developer notes
 
