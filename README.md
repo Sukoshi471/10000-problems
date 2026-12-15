@@ -3,6 +3,14 @@
 
 ## 我解决了一万个难题 · PROJECT 10,000
 
+### Windows 中文工具箱
+
+1. [下载整个项目](https://github.com/Sukoshi471/10000-problems/archive/refs/heads/main.zip)，右键选择「全部解压」。
+2. 打开解压后的文件夹，双击 **启动工具箱.cmd**。需要 Python 3.9 或更新版本。请保留启动窗口。
+3. 浏览器打开后点击「运行工具」，即可预览示例。用顶部菜单切换工具。更换自己的数据后重新运行，点击「保存结果」。
+
+网页仅连接本机，关闭启动窗口即可停止。文件输入支持 UTF-8 文本，每个文件最大 1.5 MB。部分结果和报错为英文。批量处理和高级参数请参阅各工具说明。
+
 [Progress and ranked evidence](docs/progress.md) · [Project index](data/projects.json) · [Run log](docs/log.md) · [Contributing](AGENTS.md)
 
 Download the [ZIP](https://github.com/Sukoshi471/10000-problems/archive/refs/heads/main.zip), extract it and open a terminal at the repository root. The tools below run offline with Python 3.9+ and no additional packages.

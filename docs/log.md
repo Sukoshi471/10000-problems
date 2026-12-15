@@ -1,5 +1,9 @@
 # Run log
 
+## Chinese launcher
+
+Added a loopback browser interface for all ten tools. The 71-test suite includes a smoke test for all ten sample datasets. This interface adds no new project to the release count.
+
 ## 2026-12-14 · First batch
 
 Started at 53a4377 on public main. Preserved README introduction and MIT license. Three concurrent research and development tasks gathered 30 sources. Verified means evidence of a request, not proof of an unmet market. Nine discovered records need more screening.

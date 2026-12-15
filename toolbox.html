@@ -1,0 +1,51 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一万个难题 · 离线工具箱</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f2;color:#152f31;font:16px/1.6 "Microsoft YaHei",sans-serif}
+main{margin:4vh auto;max-width:1000px;padding:16px}header{color:#14665f;font-weight:bold;letter-spacing:2px}
+h1{margin:6px 0 20px}section{background:white;padding:24px;border-radius:16px;border:1px solid #dfebe6;min-width:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:block;margin-top:12px;font-size:14px}input,select,textarea,button,a{font:inherit;border:1px solid #b8ccc5;border-radius:8px;padding:9px;width:100%;background:white;color:inherit}
+select{font-weight:bold;margin-bottom:16px}textarea{height:145px;tab-size:6}button,a{cursor:pointer;width:auto;margin:12px 6px 0 0;text-decoration:none;display:inline-block}
+#go,a{color:white;background:#12645d}small{color:#516964}iframe{width:100%;border:0;height:430px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}h3{margin:0 0 10px}[hidden]{display:none}
+@media(max-width:720px){.grid{grid-template-columns:1fr}section{padding:16px}}
+</style><main><header>PROJECT 10,000　/　本机工具箱</header>
+<h1>今天要解决什么问题？</h1>
+<select id="choice" aria-label="选择工具"></select>
+<div class="grid"><section><h3>1　填写数据</h3><small>已填入示例，可直接运行。多个数字用空格隔开。</small>
+<div id="fields"></div><button id="go">运行工具</button><button id="reset">恢复示例</button></section>
+<section><h3>2　查看结果</h3><small id="hint"></small><pre id="out">点击「运行工具」试试看。</pre><iframe title="校对表预览" sandbox hidden></iframe><a hidden>保存结果</a></section></div>
+<p><small>仅在本机处理。请选择 UTF-8 文本文件。切换工具会清除当前输入。使用完请关闭启动窗口，服务最长运行两小时。</small></p></main>
+<script>
+const config=/*CONFIG*/;
+const names={12:'音频校对表',1:'袖子收放针',2:'拼布包边',3:'针织松量',8:'经线容量',9:'绣绷匹配',11:'章节笔记转音频标签',13:'CUE 转音频标签',21:'CSV 表头检查',25:'家谱字段检查'};
+const tips={12:'每人一段，保存后用浏览器打开即可打印。没有标签文件？先用「章节笔记转音频标签」。',1:'Row 是行号，decrease 减针，increase 加针，箭头后为剩余针数。',2:'Print 为每种布料，后面是裁剪长度（英寸）。',3:'inside 在范围内，borderline 临界，above 偏大，below 偏小。',8:'依次为可织件数、剩余经线、再织一件的缺口、目标件数下的最大长度。',9:'fits 表示合适，Smallest fit 是最小可用内径。',11:'保存 TXT 后可导入 Audacity 或本工具箱的音频校对表。',13:'支持单音频 CUE，保存结果可导入 Audacity。',21:'只检查第一行表头，默认逗号分隔。',25:'extensions 为自定义字段数量，review_name_lines 为需检查的姓名行号。'};
+const $=s=>document.querySelector(s), sel=$('select'), fields=$('#fields'), out=$('pre'), frame=$('iframe'), link=$('a');
+let version=0;
+function clearResult(){version++;out.textContent='点击「运行工具」试试看。';frame.hidden=link.hidden=true;frame.srcdoc='';if(link.href)URL.revokeObjectURL(link.href)}
+function build(){
+ clearResult();fields.replaceChildren();$('#hint').textContent=tips[sel.value];
+ const [,titles,defaults,samples,files]=config[sel.value];
+ function add(title,el){let label=document.createElement('label');label.textContent=title;label.append(el);fields.append(label)}
+ titles.forEach((title,i)=>{let el=document.createElement('input');el.type='text';el.value=defaults[i];add(title,el)});
+ files.forEach((title,i)=>{let f=document.createElement('input'),area=document.createElement('textarea');f.type='file';add(title,f);area.value=samples[i];area.setAttribute('aria-label',title);fields.append(area);
+ f.onchange=async()=>{area.value='';clearResult();let file=f.files[0];if(!file)return;
+ try{if(file.size>1500000)throw Error();area.value=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());clearResult()}catch{out.textContent='请选择 1.5 MB 以内的 UTF-8 文本文件。'}}})
+}
+for(let k of [12,1,2,3,8,9,11,13,21,25])sel.add(new Option(names[k],k));
+sel.onchange=build;$('#reset').onclick=build;fields.oninput=clearResult;build();
+$('#go').onclick=async()=>{
+ clearResult();let ticket=version,k=sel.value;
+ let values=s=>Array.from(fields.querySelectorAll(s),el=>el.value.trim());
+ out.textContent='正在本机处理…';
+ try{
+ let response=await fetch(location.href,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify([k,values('input[type=text]'),Array.from(fields.querySelectorAll('textarea'),e=>e.value)])});
+ let data=await response.json();if(ticket!==version)return;
+ if(data.error){out.textContent='请核对输入格式，或恢复示例重试。\n'+data.error;return}
+ let html=k==='12';out.textContent=html?'已生成校对表':data.result;
+ if(html){frame.srcdoc=data.result;frame.hidden=false}
+ link.href=URL.createObjectURL(new Blob([data.result],{type:html?'text/html':'text/plain'}));link.download=names[k]+(html?'.html':k==='3'?'.csv':'.txt');link.hidden=false
+ }catch{if(ticket===version)out.textContent='无法连接，请重新双击「启动工具箱.cmd」。'}
+}
+</script></html>

@@ -1,5 +1,7 @@
 # Transcript Review Sheet · 讲座转录校对表
 
+Windows 用户可按[中文启动说明](../../README.md)打开工具箱，默认就是本工具。点「运行工具」试用。替换示例时请选择 Audacity 导出的标签 TXT，或先用「章节笔记转音频标签」生成。这里不读取音频文件。
+
 ## Problem
 
 A reviewer checking a long lecture needs to find the recording position of each transcript line. Decimal seconds slow the search. Dividing the lecture among volunteers adds another spreadsheet step.
