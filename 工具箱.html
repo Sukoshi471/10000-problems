@@ -166,6 +166,7 @@ optional:['可选','Optional','任意','Optional']
 };
 const w=k=>T(...words[k]);
 const entries={
+5:['Plan a V-neck|Compare right-side and both-face decreases by row.|Compare plans','Vネックの開始段|表だけと表裏両方の減目を比較します。|比較する','V-Ausschnitt planen|Abnahmen in Hinreihen oder beidseitig vergleichen.|Pläne vergleichen','V neck knitting sweater neckline 领口 分领 減針 編み物 Stricken'],
 23:['Repeated media links|Find repeated links within a single GEDCOM entry.|Check links','家系図の重複添付|同じ項目内の重複したメディア参照を探します。|参照を確認','Doppelte Medienverweise|Mehrfache Anhänge im selben GEDCOM-Eintrag finden.|Verweise prüfen','media links genealogy duplicate 家谱 附件 照片 GEDCOM FTM OBJE'],
 11:['Audio labels|Turn chapter times and titles into an Audacity label file.|Create labels','音声の章ラベルを作る|時刻とタイトルから Audacity 用のラベルを作成します。|ラベルを作る','Kapitelmarken erstellen|Aus Zeiten und Titeln Textmarken für Audacity erstellen.|Textmarken erstellen','label clock podcast chapters 字幕 播客 章节 时间轴 音轨 音声 播客剪辑 時間軸 ポッドキャスト Kapitelliste TXT TSV CSV'],
 12:['Split transcript review|Divide a transcript into printable sections for your team.|Create sheet','文字起こしの校正を分担|文字量で分けた時刻付きの校正シートを作ります。|校正シートを作る','Transkript aufteilen|Verteile Text nach Länge auf druckbare Prüfbögen.|Prüfbogen erstellen','review sheet transcript audacity 校对 分组 文字起こし 校對 Korrektur TXT HTML'],
@@ -181,6 +182,7 @@ const entries={
 
 ;
 const cards=[
+ [5,1,'V 领从哪一行开始？','对照正反面减针和仅正面减针两种织法。','生成逐行对照','M3 3l9 16 9-16M3 9l9 13 9-13'],
  [23,2,'家谱附件重复了吗？','找出同一条引用里重复出现的媒体链接。','检查附件','M8 8h12v13H8zM4 17V3h12v2'],
  [11,0,'把章节笔记转成音频标签','粘贴时间和标题，生成 Audacity 能导入的 TXT 文件。','生成标签','M3 10v4m4-9v14m5-16v18m5-15v12m4-8v4'],
  [12,0,'给录音校对分工','按文字量把标签分给多人，生成带时间的可打印校对表。','生成校对表','M9 5H5v16h14V5h-4M9 3h6v4H9zM8 12l2 2 5-4M9 18h6'],
@@ -965,6 +967,28 @@ function installTools(){
   }
  }
  globalThis.dataTools={...globalThis.dataTools,23:{fields:[[t("家谱文件","Family tree","家系図","Stammbaum"),sample,t("选择导出的 UTF-8 .ged 文件，无需照片。","Choose an exported UTF-8 .ged file. No photos needed.","UTF-8 の .ged ファイルを選択。写真は不要です。","Exportierte UTF-8-Datei (.ged) auswählen. Fotos sind nicht nötig."),"text"]],run}}
+})();
+
+;
+(()=>{
+ const t=T;
+ const fields=[
+  [t("前片最后一行","Last panel row","前身頃の最終段","Letzte Vorderteilreihe"),"100",t("从第 1 行起算，奇数行是正面。","Count from 1. Odd rows are right side.","1段目から数え、奇数段が表です。","Ab 1 zählen. Ungerade Reihen sind Hinreihen.")],
+  [t("领深（行）","Neck depth (rows)","襟の深さ（段）","Ausschnitttiefe (Reihen)"),"30",t("从分领到最后一行，共织几行？","Include the first split row and the last row.","分けた段から最終段までを含めます。","Erste geteilte und letzte Reihe mitzählen.")],
+  [t("每侧减几针？","Stitches to remove per side","片側の減らし目数","Abnahmen je Seite"),"29",t("只填一侧，不计已留出的中心针。","One side only. Exclude any reserved center stitch.","片側のみ。休めた中央の目は除いてください。","Nur eine Seite. Stillgelegte Mittelmasche auslassen.")]
+ ];
+ function run(input){
+  const [end,depth,n]=input.map(x=>Number(x));
+  if(input.some(x=>!/^\d{1,5}$/.test(x))||depth<2||depth>end||end>10000||n<1||n>depth)
+   throw Error(t("请填整数。领深至少 2 行且不能超过前片总行数（最多 10000）。每侧减针数在 1 和领深行数之间。","Use whole numbers. Depth must be 2 to the last row (max 10000). Per-side reduction must be 1 to depth.","整数で入力。深さは2段から最終段（最大10000）まで、片側の減目は1から深さの段数までです。","Ganze Zahlen eingeben. Tiefe 2 bis zur letzten Reihe (max. 10000), Abnahmen pro Seite 1 bis zur Tiefe."));
+  const start=end-depth+1,odd=Math.ceil(end/2)-Math.floor(start/2),rows=[];
+  const delta=(i,k)=>Math.round((i+1)*n/k)-Math.round(i*n/k);
+  for(let i=0;i<depth;i++)rows.push([start+i,delta(i,depth),(start+i)%2?delta(Math.floor(i/2),odd):0]);
+  return {summary:t("开始分领的行号","First split row","分け始める段","Erste geteilte Reihe")+" · "+start+" — "+
+    t("两列方案只选一种。数字是每侧要减的针数，0 表示不减。","Choose one plan. Numbers are decreases per edge. Zero means knit without decreasing.","片方の案だけ選択。数字は片側の減目数、0 は減目なしです。","Nur einen Plan wählen. Zahlen sind Abnahmen je Seite. Bei 0 ohne Abnahme stricken."),
+    columns:[t("行号","Row","段","Reihe"),t("方案 A 正反面","A · Both faces","A · 表と裏","A · Hin und zurück"),t("方案 B 仅正面","B · Right side only","B · 表のみ","B · Nur Hinreihen")],rows}
+ }
+ globalThis.craft={...globalThis.craft,5:{fields,run}}
 })();
 
 ;
