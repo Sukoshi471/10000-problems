@@ -1,8 +1,8 @@
 # Mission Control
 
-**11 / 10,000** published · 30 candidates · 30 verified
+**12 / 10,000** published · 30 candidates · 30 verified
 
-discovered 7 · validated 12 · published 11
+discovered 7 · validated 11 · published 12
 
 | Score | ID | Problem & evidence | Stage | Tool |
 |---:|---|---|---|---|
@@ -12,8 +12,8 @@ discovered 7 · validated 12 · published 11
 | 92 | 00021 | [Header Watch](https://www.reddit.com/r/dataengineering/comments/1pojhd1/) | published | [header-watch](../tools/00021-header-watch/) |
 | 85 | 00002 | [Scrap binding join losses](https://www.reddit.com/r/quilting/comments/1wv4xit/piecing_binding_strips/) | published | [binding-mix](../tools/00002-binding-mix/) |
 | 85 | 00009 | [Hoop fit before cutting](https://www.reddit.com/r/CrossStitch/comments/1x4mggr/chat_deciding_on_hoop_size_and_fabric_size/) | published | [hoop-fit](../tools/00009-hoop-fit/) |
+| 83 | 00005 | [V-neck start depth](https://www.reddit.com/r/knittinghelp/comments/1sbxdww/need_help_calculating_decreases/) | published | [v-neck](../tools/00005-v-neck/) |
 | 81 | 00013 | [Cue folder import](https://www.reddit.com/r/audacity/comments/1wcxr75/labels_interface_in_40_is_a_serious_step_backwards/) | published | [cue-folder](../tools/00013-cue-folder/) |
-| 80 | 00005 | [V-neck start depth](https://www.reddit.com/r/knittinghelp/comments/1sbxdww/need_help_calculating_decreases/) | validated |  |
 | 80 | 00012 | [Transcript review sheet](https://forum.audacityteam.org/t/feature-request-for-label-export-to-include-hhss/132417) | published | [review-sheet](../tools/00012-review-sheet/) |
 | 80 | 00025 | [WikiTree extension inventory](https://www.reddit.com/r/gramps/comments/1isksp9/) | published | [ged-inventory](../tools/00025-ged-inventory/) |
 | 77 | 00004 | [Armhole pickup deficit](https://www.reddit.com/r/knittinghelp/comments/1yjakmj/picking_up_stitches_for_sleeve_help_needed_not/) | validated |  |

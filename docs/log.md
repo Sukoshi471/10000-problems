@@ -1,5 +1,11 @@
 # Run log
 
+## 2026-12-16 · V-neck
+
+Published [00005](https://github.com/Sukoshi471/10000-problems/commit/00ea349370b822d7a17115b4635f6ec974ad349d) after reviewing the original request and FiberCalc. Sleeve Rows handles one schedule. This comparison computes the split row and shows two independent plans, including multiple decreases on the same row. Assumes odd rows face outward.
+
+12 verified releases. 101 Node tests and 77 Python tests passed. Confirmed the live catalog, standalone page and byte-identical public ZIP. No physical knitting trial or browser interaction test this run. No paid services. Next check 00004 against existing pickup calculators before building.
+
 ## 2026-12-15 · Media Links
 
 Released [00023](https://github.com/Sukoshi471/10000-problems/commit/4a27d465d5de0136778ad1f8e6478d7dfcc2628c) after rechecking the [original report](https://www.reddit.com/r/FamilyTreeMaker/comments/1km4eeh/) and Family Historian's import checks. The same pointer twice within one citation is flagged. Sharing it across citations alone is allowed. No media access or writes. This cannot see duplication confined to a proprietary application.
