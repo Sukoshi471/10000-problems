@@ -1,8 +1,8 @@
 # Mission Control
 
-**12 / 10,000** published · 30 candidates · 30 verified
+**13 / 10,000** published · 30 candidates · 30 verified
 
-discovered 7 · validated 11 · published 12
+discovered 7 · validated 10 · published 13
 
 | Score | ID | Problem & evidence | Stage | Tool |
 |---:|---|---|---|---|
@@ -16,7 +16,7 @@ discovered 7 · validated 11 · published 12
 | 81 | 00013 | [Cue folder import](https://www.reddit.com/r/audacity/comments/1wcxr75/labels_interface_in_40_is_a_serious_step_backwards/) | published | [cue-folder](../tools/00013-cue-folder/) |
 | 80 | 00012 | [Transcript review sheet](https://forum.audacityteam.org/t/feature-request-for-label-export-to-include-hhss/132417) | published | [review-sheet](../tools/00012-review-sheet/) |
 | 80 | 00025 | [WikiTree extension inventory](https://www.reddit.com/r/gramps/comments/1isksp9/) | published | [ged-inventory](../tools/00025-ged-inventory/) |
-| 77 | 00004 | [Armhole pickup deficit](https://www.reddit.com/r/knittinghelp/comments/1yjakmj/picking_up_stitches_for_sleeve_help_needed_not/) | validated |  |
+| 77 | 00004 | [Armhole pickup deficit](https://www.reddit.com/r/knittinghelp/comments/1yjakmj/picking_up_stitches_for_sleeve_help_needed_not/) | published | [pickup-check](../tools/00004-pickup-check/) |
 | 77 | 00007 | [Backing and batting allowance](https://www.reddit.com/r/quilting/comments/1xu1tvs/help_with_measurements/) | validated |  |
 | 77 | 00008 | [Warp capacity](https://www.reddit.com/r/weaving/comments/1tabm9z/what_is_your_default_warp_length/) | published | [warp-capacity](../tools/00008-warp-capacity/) |
 | 77 | 00018 | [Race day batches](https://www.reddit.com/r/Lightroom/comments/1xlpf9j/batch_exporting/) | validated |  |

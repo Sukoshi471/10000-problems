@@ -1,5 +1,11 @@
 # Run log
 
+## 2026-12-17 · Sleeve pickup check
+
+Released [00004](https://github.com/Sukoshi471/10000-problems/commit/08ef7730f00b51bf70c3e6beecc86af0bb3850a6) after comparing the original request with Toolskia. Checks the next stitch count, including the case where skipping every decrease still leaves a deficit. Does not establish physical fit.
+
+13 Git audits, 106 Node and 81 Python tests passed. The standalone page and ZIP returned 404 during rollout, then 200 on recheck. Public ZIP matched the tested build. No interactive browser or knitting trial. No paid services. Next review 00019 for a distinct read-only photography workflow.
+
 ## 2026-12-16 · V-neck
 
 Published [00005](https://github.com/Sukoshi471/10000-problems/commit/00ea349370b822d7a17115b4635f6ec974ad349d) after reviewing the original request and FiberCalc. Sleeve Rows handles one schedule. This comparison computes the split row and shows two independent plans, including multiple decreases on the same row. Assumes odd rows face outward.
