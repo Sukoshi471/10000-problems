@@ -71,6 +71,7 @@ optional:['可选','Optional','任意','Optional']
 };
 const w=k=>T(...words[k]);
 const entries={
+4:['Check sleeve pickups|Compare the next stitch count with and without decreases.|Compare counts','袖の拾い目を確認|減らす場合と減らさない場合の目数を比較します。|目数を比較','Ärmelmaschen prüfen|Vergleiche die Maschenzahl mit und ohne Abnahmen.|Vergleichen','sleeve pickup armhole deficit knitting stitches 袖窿 挑针 編み物 Stricken'],
 5:['Plan a V-neck|Compare right-side and both-face decreases by row.|Compare plans','Vネックの開始段|表だけと表裏両方の減目を比較します。|比較する','V-Ausschnitt planen|Abnahmen in Hinreihen oder beidseitig vergleichen.|Pläne vergleichen','V neck knitting sweater neckline 领口 分领 減針 編み物 Stricken'],
 23:['Repeated media links|Find repeated links within a single GEDCOM entry.|Check links','家系図の重複添付|同じ項目内の重複したメディア参照を探します。|参照を確認','Doppelte Medienverweise|Mehrfache Anhänge im selben GEDCOM-Eintrag finden.|Verweise prüfen','media links genealogy duplicate 家谱 附件 照片 GEDCOM FTM OBJE'],
 11:['Audio labels|Turn chapter times and titles into an Audacity label file.|Create labels','音声の章ラベルを作る|時刻とタイトルから Audacity 用のラベルを作成します。|ラベルを作る','Kapitelmarken erstellen|Aus Zeiten und Titeln Textmarken für Audacity erstellen.|Textmarken erstellen','label clock podcast chapters 字幕 播客 章节 时间轴 音轨 音声 播客剪辑 時間軸 ポッドキャスト Kapitelliste TXT TSV CSV'],

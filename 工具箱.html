@@ -166,6 +166,7 @@ optional:['可选','Optional','任意','Optional']
 };
 const w=k=>T(...words[k]);
 const entries={
+4:['Check sleeve pickups|Compare the next stitch count with and without decreases.|Compare counts','袖の拾い目を確認|減らす場合と減らさない場合の目数を比較します。|目数を比較','Ärmelmaschen prüfen|Vergleiche die Maschenzahl mit und ohne Abnahmen.|Vergleichen','sleeve pickup armhole deficit knitting stitches 袖窿 挑针 編み物 Stricken'],
 5:['Plan a V-neck|Compare right-side and both-face decreases by row.|Compare plans','Vネックの開始段|表だけと表裏両方の減目を比較します。|比較する','V-Ausschnitt planen|Abnahmen in Hinreihen oder beidseitig vergleichen.|Pläne vergleichen','V neck knitting sweater neckline 领口 分领 減針 編み物 Stricken'],
 23:['Repeated media links|Find repeated links within a single GEDCOM entry.|Check links','家系図の重複添付|同じ項目内の重複したメディア参照を探します。|参照を確認','Doppelte Medienverweise|Mehrfache Anhänge im selben GEDCOM-Eintrag finden.|Verweise prüfen','media links genealogy duplicate 家谱 附件 照片 GEDCOM FTM OBJE'],
 11:['Audio labels|Turn chapter times and titles into an Audacity label file.|Create labels','音声の章ラベルを作る|時刻とタイトルから Audacity 用のラベルを作成します。|ラベルを作る','Kapitelmarken erstellen|Aus Zeiten und Titeln Textmarken für Audacity erstellen.|Textmarken erstellen','label clock podcast chapters 字幕 播客 章节 时间轴 音轨 音声 播客剪辑 時間軸 ポッドキャスト Kapitelliste TXT TSV CSV'],
@@ -182,6 +183,7 @@ const entries={
 
 ;
 const cards=[
+ [4,1,'袖子挑针少了怎么办？','比较照图解减针和跳过减针，两种做法各剩多少针。','核对针数','M3 5l18 14M3 19L21 5M5 3v4H1M19 3v4h4'],
  [5,1,'V 领从哪一行开始？','对照正反面减针和仅正面减针两种织法。','生成逐行对照','M3 3l9 16 9-16M3 9l9 13 9-13'],
  [23,2,'家谱附件重复了吗？','找出同一条引用里重复出现的媒体链接。','检查附件','M8 8h12v13H8zM4 17V3h12v2'],
  [11,0,'把章节笔记转成音频标签','粘贴时间和标题，生成 Audacity 能导入的 TXT 文件。','生成标签','M3 10v4m4-9v14m5-16v18m5-15v12m4-8v4'],
@@ -989,6 +991,32 @@ function installTools(){
     columns:[t("行号","Row","段","Reihe"),t("方案 A 正反面","A · Both faces","A · 表と裏","A · Hin und zurück"),t("方案 B 仅正面","B · Right side only","B · 表のみ","B · Nur Hinreihen")],rows}
  }
  globalThis.craft={...globalThis.craft,5:{fields,run}}
+})();
+
+;
+(()=>{
+ const t=T;
+ const fields=[
+  [t("图解要求挑几针？","Pattern pickup count","指定の拾い目数","Maschen laut Anleitung"),"75",t("看袖子开始处的说明。","Check the start of the sleeve instructions.","袖の編み始めを確認します。","Am Ärmelanfang nachsehen.")],
+  [t("实际挑了几针？","Actual pickup count","実際の拾い目数","Tatsächlich aufgefasste Maschen"),"65",t("数一圈，填针上的总数。","Count the full round on your needles.","1周分の目を数えます。","Alle Maschen der Runde zählen.")],
+  [t("减针后要剩几针？","Target after decreases","減らし目後の目標","Ziel nach den Abnahmen"),"70",t("填图解下一阶段的总针数。","Use the total at the next checkpoint.","次の段階の合計を入力します。","Gesamtzahl am nächsten Kontrollpunkt.")]
+ ];
+ function run(input){
+  const [p,a,g]=input.map(Number);
+  if(input.length!==3||input.some(x=>!/^\d{1,6}$/.test(x)||+x<1||+x>100000))
+   throw Error(t("三项都请填 1 到 100000 的整数。","Enter three whole numbers from 1 to 100000.","各欄に1から100000までの整数を入力してください。","Drei ganze Zahlen von 1 bis 100000 eingeben."));
+  if(g>p)throw Error(t("目标高于图解起针数，请选减针阶段。","Choose a decrease stage with a target no higher than the pattern pickup.","目標が指定目数以下の区間を選んでください。","Das Ziel darf die Vorgabe am Anfang nicht überschreiten."));
+  if(p-g>=a)throw Error(t("照图解减针会没有剩余针，请核对针数。","No stitches would remain. Check the three counts.","目が残りません。目数を確認してください。","Keine Maschen übrig. Bitte Angaben prüfen."));
+  const diff=g-a;
+  const msg=diff>0?t("即使不减针，仍然少","Even skipping decreases, you are short by","減らさなくても不足する目数","Auch ohne Abnahmen fehlen"):
+   diff<0?t("从实际针数到目标，需净减","Net decrease needed from actual count","実際の目数から減らす目数","Nötige Abnahmen ab Istwert"):
+   t("不减针刚好达到目标。","Skipping decreases matches the target.","減らさず目標に一致します。","Ohne Abnahmen stimmt die Zahl.");
+  return {summary:msg+(diff?' '+Math.abs(diff):'')+' · '+t("改图解前核对袖窿深度、行密和花样。","Check armhole depth, row gauge and repeats before changing the pattern.","変更前に袖ぐりの深さ、段ゲージ、模様を確認してください。","Vor Änderungen Armlochtiefe, Reihenprobe und Muster prüfen."),
+   columns:[t("做法","Plan","方法","Plan"),t("剩余针数","Stitches left","残り目数","Maschen übrig"),t("比目标多或少","Above / below target","目標との差","Abweichung")],
+   rows:[[t("按原计划减","Planned decreases","指定の減目","Geplante Abnahmen")+' '+(p-g),a-p+g,a-p],
+         [t("不减针","Skip decreases","減らさない","Keine Abnahmen"),a,a-g]]}
+ }
+ globalThis.craft={...globalThis.craft,4:{fields,run}}
 })();
 
 ;
