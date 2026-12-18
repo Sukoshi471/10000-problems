@@ -166,6 +166,7 @@ optional:['可选','Optional','任意','Optional']
 };
 const w=k=>T(...words[k]);
 const entries={
+19:['Audit photo exports|Check ExifTool reports for location, serial numbers or custom tags.|Check report','写真の書き出しを確認|ExifTool レポートで位置情報や指定タグを確認します。|確認する','Fotoexport prüfen|ExifTool-Berichte auf Standort, Seriennummern und eigene Tags prüfen.|Bericht prüfen','Lightroom photography GPS EXIF JSON metadata 元数据 相片 照片 攝影 隐私 定位'],
 4:['Check sleeve pickups|Compare the next stitch count with and without decreases.|Compare counts','袖の拾い目を確認|減らす場合と減らさない場合の目数を比較します。|目数を比較','Ärmelmaschen prüfen|Vergleiche die Maschenzahl mit und ohne Abnahmen.|Vergleichen','sleeve pickup armhole deficit knitting stitches 袖窿 挑针 編み物 Stricken'],
 5:['Plan a V-neck|Compare right-side and both-face decreases by row.|Compare plans','Vネックの開始段|表だけと表裏両方の減目を比較します。|比較する','V-Ausschnitt planen|Abnahmen in Hinreihen oder beidseitig vergleichen.|Pläne vergleichen','V neck knitting sweater neckline 领口 分领 減針 編み物 Stricken'],
 23:['Repeated media links|Find repeated links within a single GEDCOM entry.|Check links','家系図の重複添付|同じ項目内の重複したメディア参照を探します。|参照を確認','Doppelte Medienverweise|Mehrfache Anhänge im selben GEDCOM-Eintrag finden.|Verweise prüfen','media links genealogy duplicate 家谱 附件 照片 GEDCOM FTM OBJE'],
@@ -183,6 +184,7 @@ const entries={
 
 ;
 const cards=[
+ [19,2,'照片导出后还留了哪些字段？','用 ExifTool 报告检查定位、序列号或指定字段。','检查报告','M2 7h5l2-3h6l2 3h5v13H2zM16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0'],
  [4,1,'袖子挑针少了怎么办？','比较照图解减针和跳过减针，两种做法各剩多少针。','核对针数','M3 5l18 14M3 19L21 5M5 3v4H1M19 3v4h4'],
  [5,1,'V 领从哪一行开始？','对照正反面减针和仅正面减针两种织法。','生成逐行对照','M3 3l9 16 9-16M3 9l9 13 9-13'],
  [23,2,'家谱附件重复了吗？','找出同一条引用里重复出现的媒体链接。','检查附件','M8 8h12v13H8zM4 17V3h12v2'],
@@ -1020,6 +1022,40 @@ function installTools(){
 })();
 
 ;
+(()=>{
+ const t=T,defaults="GPSLatitude GPSLongitude GPSPosition GPSAltitude SerialNumber BodySerialNumber LensSerialNumber OwnerName CameraOwnerName";
+ const fields=[
+  [t("ExifTool 报告","ExifTool report","ExifTool レポート","ExifTool-Bericht"),'[{"SourceFile":"a.jpg","GPS:GPSLatitude":12},{"SourceFile":"b.jpg","Artist":"Example"}]',
+   t("选择 UTF-8 JSON 报告，无需照片。生成报告可用","Choose UTF-8 JSON, no photos. Generate with","写真ではなく UTF-8 JSON を選択。作成例","UTF-8-JSON auswählen, keine Fotos. Erstellen mit")+" exiftool -j -G1 -a ./exports","text"],
+  [t("自定义检查字段","Custom tags","確認するタグ","Eigene Tags"),defaults,
+   t("用空格分隔，留空检查以下字段","Separate with spaces. Blank uses","空白区切り。空欄時は次のタグ","Mit Leerzeichen trennen. Standard")+" · "+defaults]
+ ];
+ function run([input,list]){
+  const rules=new Set((list.trim()||defaults).toLowerCase().split(/[\s,，]+/));
+  if([...rules].some(k=>!/^[\w-]+(?::[\w-]+)*$/.test(k)))throw Error(t("字段名请用空格分隔，例如 GPSLatitude City。","Separate tags with spaces, e.g. GPSLatitude City.","タグは空白で区切ります。例 GPSLatitude City","Tags mit Leerzeichen trennen, z. B. GPSLatitude City."));
+  const bad=t("请选择 ExifTool 生成的完整 JSON 报告。","Choose a complete ExifTool JSON report.","ExifTool の完全な JSON を選択してください。","Vollständigen ExifTool-JSON-Bericht wählen.");
+  let data;
+  try{data=JSON.parse(input.replace(/^\uFEFF/,''))}catch{throw Error(bad)}
+  if(!Array.isArray(data)||!data.length)throw Error(bad);
+  let count=0;
+  const rows=data.map((r,i)=>{
+   if(typeof r?.SourceFile!=='string'||!r.SourceFile||Object.keys(r).length<2)throw Error(bad+' #'+(i+1));
+   const hits=Object.keys(r).filter(k=>{
+    const key=k.toLowerCase(),tag=key.split(':').pop();
+    if(tag==='warning'||tag==='error')throw Error(t("请先检查报告中的警告或错误","Check report warnings or errors first","先に警告やエラーを確認してください","Zuerst Warnungen und Fehler prüfen")+' #'+(i+1));
+    return rules.has(tag)||rules.has(key)
+   });
+   if(hits.length)count++;
+   return [i+1,hits.length,hits.join(', ')||'—']
+  });
+  return {summary:t("含指定字段的记录","Records with matches","該当レコード","Treffer in Datensätzen")+' · '+count+' / '+rows.length+' · '+
+   t("只查报告顶层字段。未命中不代表没有隐私信息。","Top-level keys only. No match does not guarantee privacy.","最上位のキーのみ。該当なしでも個人情報が残る場合があります。","Nur oberste Ebene. Auch ohne Treffer können private Daten enthalten sein."),
+   columns:[t("记录序号","Record","番号","Nr."),t("命中数","Count","件数","Anzahl"),t("字段名","Tag names","タグ名","Tag-Namen")],rows}
+ }
+ globalThis.dataTools={...globalThis.dataTools,19:{fields,run}}
+})();
+
+;
 }
 ;
 const $=s=>document.querySelector(s),app=$('#app'),share=$('#share'),language=$('#language');
@@ -1059,7 +1095,7 @@ function home(){
 function detail(it){
  const [id,,name,desc,action]=it,tool=tools[id],demo=tool.fields.map(f=>f[1]);
  const defaults=demo.map((v,i)=>({1:{3:'2',4:'全部'},9:{8:'英寸'},12:{1:'1'}}[id]?.[i]??''));
- const optional={1:[3,4,5],2:[2],3:[6],8:[2,3,4,5,6,7],25:[1]}[id]||[];
+ const optional={1:[3,4,5],2:[2],3:[6],8:[2,3,4,5,6,7],19:[1],25:[1]}[id]||[];
  const state=drafts[id]??={values:defaults.slice(),sample:false,dirty:true,grid:id===11};
  const url=baseURL+'?lang='+L;
  app.innerHTML='<div class="row subnav"><a class="link" href="'+(single?url:'#home')+'">'+w('back')+'</a><a id="offline" class="link" href="'+baseURL+'downloads/'+id+'.zip">'+w('offline')+'</a></div><div class="intro row">'+symbol(it)+'<div><h1>'+name+'</h1><p>'+desc+'</p></div></div><div class="work"><form class="panel"><div class="row"><h2>'+w('inputs')+'</h2></div><div id="fields"></div><button class="run primary">'+action+'</button></form><section class="panel" id="result" tabindex="-1" aria-live="polite"></section></div>';
@@ -1132,11 +1168,11 @@ function detail(it){
   if(choices)choices.forEach(([value,text])=>v.add(new Option(text,value)));
   v.id=title.htmlFor='entry'+i;help.id='hint'+i;v.setAttribute('aria-describedby',help.id);
   v.value=state.values[i];v.placeholder=example||w('optional');v.spellcheck=false;
-  if(type!=='text'&&!choices)v.inputMode='decimal';
+  if(id!==19&&type!=='text'&&!choices)v.inputMode='decimal';
   wrap.append(help);
   if(type==='text'){
    const file=el('input'),picker=btn(w('file'),()=>file.click(),'pick');
-   file.type='file';file.hidden=true;file.accept=({11:'.txt,.csv,.tsv',12:'.txt',13:'.cue',21:'.csv,.tsv,.txt',23:'.ged,.txt',25:'.ged,.txt'})[id];
+   file.type='file';file.hidden=true;file.accept=({11:'.txt,.csv,.tsv',12:'.txt',13:'.cue',19:'.json,.txt',21:'.csv,.tsv,.txt',23:'.ged,.txt',25:'.ged,.txt'})[id];
    async function read(f){
     if(!f)return;
     if(f.size>5000000)return error(w('size'));
@@ -1167,7 +1203,7 @@ function detail(it){
    return false
   }
   try{
-   const values=state.values.map((v,i)=>tool.fields[i][3]==='text'?v:v.normalize('NFKC').replace(/,/g,'.').trim());
+   const values=state.values.map((v,i)=>(id===19||tool.fields[i][3]==='text')?v:v.normalize('NFKC').replace(/,/g,'.').trim());
    const r=tool.run(values);state.dirty=false;
    if(id===11||id===13){
     const clock=value=>{

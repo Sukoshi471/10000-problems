@@ -4,7 +4,7 @@ const vm=require("node:vm");
 const fs=require("node:fs");
 const path=require("node:path");
 const base=path.join(__dirname,'../share-site/dist');
-for(const id of [0,1,2,3,4,5,8,9,11,12,13,21,23,25]){
+for(const id of [0,1,2,3,4,5,8,9,11,12,13,19,21,23,25]){
  const source=fs.readFileSync(path.join(base,id?'tools/'+id:'','index.html'),'utf8')
     .split('<script>')[1].split('</script>')[0];
  new vm.Script(source);
@@ -14,11 +14,19 @@ for(const id of [0,1,2,3,4,5,8,9,11,12,13,21,23,25]){
    const sandbox={location:{search:'?lang='+lang},URLSearchParams};
    vm.runInNewContext(logic+';installTools();globalThis.all={...globalThis.audio,...globalThis.craft,...globalThis.dataTools};globalThis.brand=w("brand");',sandbox);
    const keys=Object.keys(sandbox.all);
-   assert.equal(keys.length,id?1:13);
+   assert.equal(keys.length,id?1:14);
    if(id)assert.equal(keys[0],String(id));
    if(lang==='tw')assert.equal(sandbox.brand,'隨手工具箱');
    for(const [key,tool] of Object.entries(sandbox.all)){
     const r=tool.run(tool.fields.map(f=>f[1]));
+    if(key==="19"){
+     assert.equal(r.rows[0][2],"GPS:GPSLatitude");
+     assert.equal(r.rows[1][1],0);
+     assert.doesNotMatch(JSON.stringify(r),/a\.jpg|Example/);
+     assert.throws(()=>tool.run(["not json",""]));
+     assert.throws(()=>tool.run(['[{"SourceFile":"x","Warning":"private"}]',""]));
+     assert.equal(tool.run(['[{"SourceFile":"x","IPTC:City":"private"}]',"city"]).rows[0][1],1);
+    }
     if(key==="4"){
      assert.equal(r.rows[0][1],60);
      assert.equal(r.rows[1][2],-5);

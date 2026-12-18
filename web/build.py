@@ -8,7 +8,7 @@ dist=root/"share-site/dist"
 dist.mkdir(parents=True,exist_ok=True)
 (dist/"downloads").mkdir(exist_ok=True)
 read=lambda name:(base/name).read_text(encoding="utf8")
-modules={"craft":[1,2,3,8,9],"audio":[11,12,13],"data":[21,25],"media":[23],"neck":[5],"pickup":[4]}
+modules={"craft":[1,2,3,8,9],"audio":[11,12,13],"data":[21,25],"media":[23],"neck":[5],"pickup":[4],"export":[19]}
 # Standalone files keep shared parsers but omit the other tools' calculations.
 blocks={1:["sleeves"],2:["eighths","binding"],3:["gauge"],8:["warp"],9:["hoop"],
         11:["splitRow","chapters"],12:["clock","escape","review"],13:["cue"],

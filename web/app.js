@@ -35,7 +35,7 @@ function home(){
 function detail(it){
  const [id,,name,desc,action]=it,tool=tools[id],demo=tool.fields.map(f=>f[1]);
  const defaults=demo.map((v,i)=>({1:{3:'2',4:'全部'},9:{8:'英寸'},12:{1:'1'}}[id]?.[i]??''));
- const optional={1:[3,4,5],2:[2],3:[6],8:[2,3,4,5,6,7],25:[1]}[id]||[];
+ const optional={1:[3,4,5],2:[2],3:[6],8:[2,3,4,5,6,7],19:[1],25:[1]}[id]||[];
  const state=drafts[id]??={values:defaults.slice(),sample:false,dirty:true,grid:id===11};
  const url=baseURL+'?lang='+L;
  app.innerHTML='<div class="row subnav"><a class="link" href="'+(single?url:'#home')+'">'+w('back')+'</a><a id="offline" class="link" href="'+baseURL+'downloads/'+id+'.zip">'+w('offline')+'</a></div><div class="intro row">'+symbol(it)+'<div><h1>'+name+'</h1><p>'+desc+'</p></div></div><div class="work"><form class="panel"><div class="row"><h2>'+w('inputs')+'</h2></div><div id="fields"></div><button class="run primary">'+action+'</button></form><section class="panel" id="result" tabindex="-1" aria-live="polite"></section></div>';
@@ -108,11 +108,11 @@ function detail(it){
   if(choices)choices.forEach(([value,text])=>v.add(new Option(text,value)));
   v.id=title.htmlFor='entry'+i;help.id='hint'+i;v.setAttribute('aria-describedby',help.id);
   v.value=state.values[i];v.placeholder=example||w('optional');v.spellcheck=false;
-  if(type!=='text'&&!choices)v.inputMode='decimal';
+  if(id!==19&&type!=='text'&&!choices)v.inputMode='decimal';
   wrap.append(help);
   if(type==='text'){
    const file=el('input'),picker=btn(w('file'),()=>file.click(),'pick');
-   file.type='file';file.hidden=true;file.accept=({11:'.txt,.csv,.tsv',12:'.txt',13:'.cue',21:'.csv,.tsv,.txt',23:'.ged,.txt',25:'.ged,.txt'})[id];
+   file.type='file';file.hidden=true;file.accept=({11:'.txt,.csv,.tsv',12:'.txt',13:'.cue',19:'.json,.txt',21:'.csv,.tsv,.txt',23:'.ged,.txt',25:'.ged,.txt'})[id];
    async function read(f){
     if(!f)return;
     if(f.size>5000000)return error(w('size'));
@@ -143,7 +143,7 @@ function detail(it){
    return false
   }
   try{
-   const values=state.values.map((v,i)=>tool.fields[i][3]==='text'?v:v.normalize('NFKC').replace(/,/g,'.').trim());
+   const values=state.values.map((v,i)=>(id===19||tool.fields[i][3]==='text')?v:v.normalize('NFKC').replace(/,/g,'.').trim());
    const r=tool.run(values);state.dirty=false;
    if(id===11||id===13){
     const clock=value=>{
