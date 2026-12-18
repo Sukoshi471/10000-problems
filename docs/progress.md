@@ -1,8 +1,8 @@
 # Mission Control
 
-**13 / 10,000** published · 30 candidates · 30 verified
+**14 / 10,000** published · 30 candidates · 30 verified
 
-discovered 7 · validated 10 · published 13
+discovered 7 · validated 9 · published 14
 
 | Score | ID | Problem & evidence | Stage | Tool |
 |---:|---|---|---|---|
@@ -21,7 +21,7 @@ discovered 7 · validated 10 · published 13
 | 77 | 00008 | [Warp capacity](https://www.reddit.com/r/weaving/comments/1tabm9z/what_is_your_default_warp_length/) | published | [warp-capacity](../tools/00008-warp-capacity/) |
 | 77 | 00018 | [Race day batches](https://www.reddit.com/r/Lightroom/comments/1xlpf9j/batch_exporting/) | validated |  |
 | 75 | 00003 | [Gauge drift](https://www.reddit.com/r/knittinghelp/comments/1yijjtb/gauge_always_way_off/) | published | [gauge-drift](../tools/00003-gauge-drift/) |
-| 75 | 00019 | [Export metadata audit](https://www.reddit.com/r/Lightroom/comments/1xveb1z/lightroom_classic_desktop_export_presets_exif/) | validated |  |
+| 75 | 00019 | [Export metadata audit](https://www.reddit.com/r/Lightroom/comments/1xveb1z/lightroom_classic_desktop_export_presets_exif/) | published | [export-audit](../tools/00019-export-audit/) |
 | 75 | 00028 | [Repeated surname prefix](https://www.reddit.com/r/gramps/comments/1h56ij5/) | discovered |  |
 | 74 | 00024 | [Repeated family events](https://www.reddit.com/r/gramps/comments/101rpyz/) | discovered |  |
 | 73 | 00015 | [Surround track splitter](https://www.reddit.com/r/audacity/comments/1v6np5g/help_splitting_51_flac_file_by_song_not_by_channel/) | validated |  |

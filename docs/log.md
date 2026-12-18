@@ -1,5 +1,11 @@
 # Run log
 
+## 2026-12-18 · Export Audit
+
+Released [00019](https://github.com/Sukoshi471/10000-problems/commit/41d608e6a5983ed7b2550a3c462b9fdef190a475). Rechecked the Lightroom request and ExifTool documentation. This checks selected top-level keys in a local report and omits values and paths from results. It cannot establish that an image is safe to share or change export settings.
+
+14 Git audits, 111 Node and 86 Python tests passed. Public catalog and standalone page returned 200. Download matched the tested ZIP. Synthetic reports only. No Lightroom, ExifTool or interactive browser run. No paid services. Next check 00020 for ambiguity when multiple RAW files match a JPEG.
+
 ## 2026-12-17 · Sleeve pickup check
 
 Released [00004](https://github.com/Sukoshi471/10000-problems/commit/08ef7730f00b51bf70c3e6beecc86af0bb3850a6) after comparing the original request with Toolskia. Checks the next stitch count, including the case where skipping every decrease still leaves a deficit. Does not establish physical fit.

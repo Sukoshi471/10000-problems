@@ -89,5 +89,12 @@
     "path": "tools/00003-gauge-drift",
     "status": "published",
     "release": "7c0cdf53159d521ea0474cd00a9cbb184befe690"
+  },
+  {
+    "id": "00019",
+    "title": "Export metadata audit",
+    "path": "tools/00019-export-audit",
+    "status": "published",
+    "release": "41d608e6a5983ed7b2550a3c462b9fdef190a475"
   }
 ]
