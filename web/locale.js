@@ -71,6 +71,7 @@ optional:['可选','Optional','任意','Optional']
 };
 const w=k=>T(...words[k]);
 const entries={
+20:['Pair JPEG picks with RAWs|Find missing files, duplicate names and rating differences.|Check pairs','JPEG と RAW の照合|対応漏れ、同名ファイル、評価の違いを確認します。|照合する','JPEG-Auswahl mit RAWs abgleichen|Fehlende Dateien, doppelte Namen und Bewertungsunterschiede finden.|Abgleichen','Lightroom photography JPG JPEG RAW ARW NEF CR3 DNG culling 选片 配对 评分 攝影 写真 Fotos'],
 19:['Audit photo exports|Check ExifTool reports for location, serial numbers or custom tags.|Check report','写真の書き出しを確認|ExifTool レポートで位置情報や指定タグを確認します。|確認する','Fotoexport prüfen|ExifTool-Berichte auf Standort, Seriennummern und eigene Tags prüfen.|Bericht prüfen','Lightroom photography GPS EXIF JSON metadata 元数据 相片 照片 攝影 隐私 定位'],
 4:['Check sleeve pickups|Compare the next stitch count with and without decreases.|Compare counts','袖の拾い目を確認|減らす場合と減らさない場合の目数を比較します。|目数を比較','Ärmelmaschen prüfen|Vergleiche die Maschenzahl mit und ohne Abnahmen.|Vergleichen','sleeve pickup armhole deficit knitting stitches 袖窿 挑针 編み物 Stricken'],
 5:['Plan a V-neck|Compare right-side and both-face decreases by row.|Compare plans','Vネックの開始段|表だけと表裏両方の減目を比較します。|比較する','V-Ausschnitt planen|Abnahmen in Hinreihen oder beidseitig vergleichen.|Pläne vergleichen','V neck knitting sweater neckline 领口 分领 減針 編み物 Stricken'],

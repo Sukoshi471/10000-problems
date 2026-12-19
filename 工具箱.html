@@ -166,6 +166,7 @@ optional:['可选','Optional','任意','Optional']
 };
 const w=k=>T(...words[k]);
 const entries={
+20:['Pair JPEG picks with RAWs|Find missing files, duplicate names and rating differences.|Check pairs','JPEG と RAW の照合|対応漏れ、同名ファイル、評価の違いを確認します。|照合する','JPEG-Auswahl mit RAWs abgleichen|Fehlende Dateien, doppelte Namen und Bewertungsunterschiede finden.|Abgleichen','Lightroom photography JPG JPEG RAW ARW NEF CR3 DNG culling 选片 配对 评分 攝影 写真 Fotos'],
 19:['Audit photo exports|Check ExifTool reports for location, serial numbers or custom tags.|Check report','写真の書き出しを確認|ExifTool レポートで位置情報や指定タグを確認します。|確認する','Fotoexport prüfen|ExifTool-Berichte auf Standort, Seriennummern und eigene Tags prüfen.|Bericht prüfen','Lightroom photography GPS EXIF JSON metadata 元数据 相片 照片 攝影 隐私 定位'],
 4:['Check sleeve pickups|Compare the next stitch count with and without decreases.|Compare counts','袖の拾い目を確認|減らす場合と減らさない場合の目数を比較します。|目数を比較','Ärmelmaschen prüfen|Vergleiche die Maschenzahl mit und ohne Abnahmen.|Vergleichen','sleeve pickup armhole deficit knitting stitches 袖窿 挑针 編み物 Stricken'],
 5:['Plan a V-neck|Compare right-side and both-face decreases by row.|Compare plans','Vネックの開始段|表だけと表裏両方の減目を比較します。|比較する','V-Ausschnitt planen|Abnahmen in Hinreihen oder beidseitig vergleichen.|Pläne vergleichen','V neck knitting sweater neckline 领口 分领 減針 編み物 Stricken'],
@@ -184,6 +185,7 @@ const entries={
 
 ;
 const cards=[
+ [20,2,'选中的 JPEG 对应哪些 RAW？','匹配文件名，查找漏配、重名和评分差异。','核对选片','M3 4h13v12H3zM8 20h13V8M3 14l5-5 5 5'],
  [19,2,'照片导出后还留了哪些字段？','用 ExifTool 报告检查定位、序列号或指定字段。','检查报告','M2 7h5l2-3h6l2 3h5v13H2zM16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0'],
  [4,1,'袖子挑针少了怎么办？','比较照图解减针和跳过减针，两种做法各剩多少针。','核对针数','M3 5l18 14M3 19L21 5M5 3v4H1M19 3v4h4'],
  [5,1,'V 领从哪一行开始？','对照正反面减针和仅正面减针两种织法。','生成逐行对照','M3 3l9 16 9-16M3 9l9 13 9-13'],
@@ -1056,6 +1058,50 @@ function installTools(){
 })();
 
 ;
+(()=>{
+ const t=T;
+ const raw="arw cr2 cr3 crw dng nef nrw orf pef raf rw2 srw raw rwl 3fr iiq".split(" ");
+ const fields=[
+  [t("选中的 JPEG","Selected JPEGs","選んだ JPEG","Ausgewählte JPEGs"),"A.JPG\t4\nB.JPG\nC.JPG",
+   t("可多选。仅读取文件名，请每次处理一个拍摄目录。","Select multiple files. Names only, one shoot at a time.","複数選択可。名前だけを使用し、撮影フォルダーごとに処理します。","Mehrfachauswahl möglich. Nur Namen, je ein Aufnahmeordner."),"text"],
+  [t("同一批的全部 RAW","All RAWs from that shoot","同じ撮影の全 RAW","Alle RAWs dieser Aufnahme"),"A.NEF\t3\nB.NEF\nB.DNG",
+   t("也可两栏各粘贴一份清单，每行一个文件名。评分可用 Tab 键隔开，填 0 至 5。","Or paste one name per line in both boxes. Add a tab and 0–5 for optional ratings.","両欄に1行1ファイル名で貼り付け可。評価はタブの後に0～5で入力。","Oder je ein Name pro Zeile in beide Felder. Optional Tab und Bewertung 0–5 ergänzen."),"text"]
+ ];
+ function parse(input,ext){
+  const map=new Map(),items=[];
+  input.replace(/^\uFEFF/,'').split(/\r\n?|\n/).forEach((line,i)=>{
+   if(!line.trim())return;
+   const parts=line.split('\t'),name=parts[0].replace(/\\/g,'/'),dot=name.lastIndexOf('.');
+   if(dot<=name.lastIndexOf('/')+1||!ext.includes(name.slice(dot+1).toLowerCase())||parts.length>2||parts.length===2&&!/^[0-5]$/.test(parts[1]))
+    throw Error((ext===raw?'RAW':'JPEG')+' #'+(i+1)+' · '+t("检查扩展名和评分。","Check extension and rating.","拡張子と評価を確認してください。","Endung und Bewertung prüfen."));
+   const key=name.slice(0,dot),item={name,key,stars:parts[1]??''};
+   if(!map.has(key))map.set(key,[]);
+   map.get(key).push(item);items.push(item)
+  });
+  if(!items.length)throw Error(t("请填写两份清单。","Fill both lists.","両方の一覧を入力してください。","Beide Listen ausfüllen."));
+  return {map,items}
+ }
+ function run([a,b]){
+  const picks=parse(a,['jpg','jpeg']),all=parse(b,raw);
+  let count=0;
+  const rows=picks.items.map(({name,key,stars})=>{
+   const hits=all.map.get(key)||[];
+   let status,match;
+   if(hits.length>1||picks.map.get(key).length>1)status=t("重名，需核对","Ambiguous","重複あり","Mehrdeutig");
+   else if(!hits.length)status=t("没有找到","Missing","見つかりません","Fehlt");
+   else{
+    count++;match=hits[0];
+    status=stars&&match.stars?(stars===match.stars?t("评分相同","Same rating","評価一致","Gleiche Bewertung"):t("评分不同","Different rating","評価不一致","Andere Bewertung")):t("已配对","Paired","対応あり","Zugeordnet")
+   }
+   return [name,stars||'—',match?.name||'—',match?.stars||'—',status]
+  });
+  return {summary:t("唯一配对","Unique pairs","一意のペア","Eindeutige Paare")+' · '+count+' / '+rows.length+' · '+t("只核对清单，不会同步 Lightroom。","List check only. No Lightroom sync.","一覧の確認のみ。Lightroom との同期はありません。","Nur Listenprüfung. Keine Lightroom-Synchronisierung."),
+   columns:['JPEG','JPEG ★','RAW','RAW ★',t("结果","Result","結果","Ergebnis")],rows}
+ }
+ globalThis.dataTools={...globalThis.dataTools,20:{fields,run,accept:['.jpg,.jpeg',raw.map(e=>'.'+e).join(',')]}}
+})();
+
+;
 }
 ;
 const $=s=>document.querySelector(s),app=$('#app'),share=$('#share'),language=$('#language');
@@ -1173,6 +1219,14 @@ function detail(it){
   if(type==='text'){
    const file=el('input'),picker=btn(w('file'),()=>file.click(),'pick');
    file.type='file';file.hidden=true;file.accept=({11:'.txt,.csv,.tsv',12:'.txt',13:'.cue',19:'.json,.txt',21:'.csv,.tsv,.txt',23:'.ged,.txt',25:'.ged,.txt'})[id];
+   if(tool.accept){file.multiple=true;file.accept=tool.accept[i]}
+   function receive(files){
+    if(!files.length)return;
+    if(!tool.accept)return read(files[0]);
+    const names=Array.from(files,f=>f.name);
+    if(names.some(s=>/[\r\n\t]/.test(s)))return error(T('文件名含换行或制表符。','Name contains a tab or newline.','名前にタブか改行があります。','Name enthält Tab oder Zeilenumbruch.'));
+    v.value=names.join('\n');v.dispatchEvent(new Event('input'))
+   }
    async function read(f){
     if(!f)return;
     if(f.size>5000000)return error(w('size'));
@@ -1182,8 +1236,8 @@ function detail(it){
      v.value=raw;v.dispatchEvent(new Event('input'));picker.textContent=f.name+' · '+w('change')
     }catch{error(w('encoding'))}
    }
-   file.onchange=()=>{read(file.files[0]);file.value=''};
-   wrap.ondragover=e=>e.preventDefault();wrap.ondrop=e=>{e.preventDefault();read(e.dataTransfer.files[0])};
+   file.onchange=()=>{receive(file.files);file.value=''};
+   wrap.ondragover=e=>e.preventDefault();wrap.ondrop=e=>{e.preventDefault();receive(e.dataTransfer.files)};
    wrap.append(picker,file);
    v.onfocus=()=>{if(state.sample)v.select()};
    v.addEventListener('input',()=>{picker.textContent=w('file');

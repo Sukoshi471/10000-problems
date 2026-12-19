@@ -113,6 +113,14 @@ function detail(it){
   if(type==='text'){
    const file=el('input'),picker=btn(w('file'),()=>file.click(),'pick');
    file.type='file';file.hidden=true;file.accept=({11:'.txt,.csv,.tsv',12:'.txt',13:'.cue',19:'.json,.txt',21:'.csv,.tsv,.txt',23:'.ged,.txt',25:'.ged,.txt'})[id];
+   if(tool.accept){file.multiple=true;file.accept=tool.accept[i]}
+   function receive(files){
+    if(!files.length)return;
+    if(!tool.accept)return read(files[0]);
+    const names=Array.from(files,f=>f.name);
+    if(names.some(s=>/[\r\n\t]/.test(s)))return error(T('文件名含换行或制表符。','Name contains a tab or newline.','名前にタブか改行があります。','Name enthält Tab oder Zeilenumbruch.'));
+    v.value=names.join('\n');v.dispatchEvent(new Event('input'))
+   }
    async function read(f){
     if(!f)return;
     if(f.size>5000000)return error(w('size'));
@@ -122,8 +130,8 @@ function detail(it){
      v.value=raw;v.dispatchEvent(new Event('input'));picker.textContent=f.name+' · '+w('change')
     }catch{error(w('encoding'))}
    }
-   file.onchange=()=>{read(file.files[0]);file.value=''};
-   wrap.ondragover=e=>e.preventDefault();wrap.ondrop=e=>{e.preventDefault();read(e.dataTransfer.files[0])};
+   file.onchange=()=>{receive(file.files);file.value=''};
+   wrap.ondragover=e=>e.preventDefault();wrap.ondrop=e=>{e.preventDefault();receive(e.dataTransfer.files)};
    wrap.append(picker,file);
    v.onfocus=()=>{if(state.sample)v.select()};
    v.addEventListener('input',()=>{picker.textContent=w('file');
