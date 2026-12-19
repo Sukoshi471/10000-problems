@@ -96,5 +96,12 @@
     "path": "tools/00019-export-audit",
     "status": "published",
     "release": "41d608e6a5983ed7b2550a3c462b9fdef190a475"
+  },
+  {
+    "id": "00020",
+    "title": "RAW pairs and rating differences",
+    "path": "tools/00020-raw-pairs",
+    "status": "published",
+    "release": "da5081f20c8f9197dd6a1e60ed70e4d1279169a6"
   }
 ]

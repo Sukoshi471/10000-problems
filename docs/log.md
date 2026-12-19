@@ -1,5 +1,11 @@
 # Run log
 
+## 2026-12-19 · RAW Pairs
+
+Released [00020](https://github.com/Sukoshi471/10000-problems/commit/da5081f20c8f9197dd6a1e60ed70e4d1279169a6). Checked the Lightroom question and Photo Culler. The browser uses names only. Optional supplied ratings are compared for unique matches. No cloud sync or image modification.
+
+15 Git audits, 116 Node and 90 Python tests passed. Verified the public catalog, standalone page and ZIP bytes. Synthetic filename lists only. No interactive picker or Lightroom trial. No paid services. Next assess recent requests outside the existing categories.
+
 ## 2026-12-18 · Export Audit
 
 Released [00019](https://github.com/Sukoshi471/10000-problems/commit/41d608e6a5983ed7b2550a3c462b9fdef190a475). Rechecked the Lightroom request and ExifTool documentation. This checks selected top-level keys in a local report and omits values and paths from results. It cannot establish that an image is safe to share or change export settings.

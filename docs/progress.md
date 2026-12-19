@@ -1,8 +1,8 @@
 # Mission Control
 
-**14 / 10,000** published · 30 candidates · 30 verified
+**15 / 10,000** published · 30 candidates · 30 verified
 
-discovered 7 · validated 9 · published 14
+discovered 7 · validated 8 · published 15
 
 | Score | ID | Problem & evidence | Stage | Tool |
 |---:|---|---|---|---|
@@ -28,7 +28,7 @@ discovered 7 · validated 9 · published 14
 | 70 | 00010 | [Conditional repeat tracker](https://www.reddit.com/r/knittinghelp/comments/1ykr7pv/pattern_has_ambiguous_instruction_about_how_many/) | validated |  |
 | 69 | 00006 | [Space decreases within a row](https://www.reddit.com/r/knittinghelp/comments/1ifbhkr) | validated |  |
 | 69 | 00017 | [Soundtrack cut review](https://www.reddit.com/r/audio/comments/1y6qy8z/looking_for_a_free_tool_to_automatically_extract/) | validated |  |
-| 69 | 00020 | [RAW flag parity](https://www.reddit.com/r/Lightroom/comments/1wg6a7g/lightroom_noob_doesnt_understand_how_to_sort/) | validated |  |
+| 69 | 00020 | [RAW pairs and rating differences](https://www.reddit.com/r/Lightroom/comments/1wg6a7g/lightroom_noob_doesnt_understand_how_to_sort/) | published | [raw-pairs](../tools/00020-raw-pairs/) |
 | 69 | 00029 | [Place sharing across trees](https://www.reddit.com/r/gramps/comments/1az0gth/) | discovered |  |
 | 67 | 00026 | [Unassigned media inventory](https://www.reddit.com/r/gramps/comments/1p4f8k8/) | discovered |  |
 | 64 | 00014 | [Audiobook chapter recovery](https://www.reddit.com/r/audiobookshelf/comments/1y9m3re/editing_large_file_that_has_no_mp3_tags_or/) | validated |  |
