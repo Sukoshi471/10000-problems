@@ -4,7 +4,7 @@ const vm=require("node:vm");
 const fs=require("node:fs");
 const path=require("node:path");
 const base=path.join(__dirname,'../share-site/dist');
-for(const id of [0,1,2,3,4,5,8,9,11,12,13,19,20,21,23,25]){
+for(const id of [0,1,2,3,4,5,7,8,9,11,12,13,19,20,21,23,25]){
  const source=fs.readFileSync(path.join(base,id?'tools/'+id:'','index.html'),'utf8')
     .split('<script>')[1].split('</script>')[0];
  new vm.Script(source);
@@ -14,11 +14,16 @@ for(const id of [0,1,2,3,4,5,8,9,11,12,13,19,20,21,23,25]){
    const sandbox={location:{search:'?lang='+lang},URLSearchParams};
    vm.runInNewContext(logic+';installTools();globalThis.all={...globalThis.audio,...globalThis.craft,...globalThis.dataTools};globalThis.brand=w("brand");',sandbox);
    const keys=Object.keys(sandbox.all);
-   assert.equal(keys.length,id?1:15);
+   assert.equal(keys.length,id?1:16);
    if(id)assert.equal(keys[0],String(id));
    if(lang==='tw')assert.equal(sandbox.brand,'隨手工具箱');
    for(const [key,tool] of Object.entries(sandbox.all)){
     const r=tool.run(tool.fields.map(f=>f[1]));
+    if(key==="7"){
+     assert.equal(r.rows.map(row=>row.slice(1).join("x")).join("/"),"140x170/130x160");
+     assert.equal(tool.run(["1,5","2","0","0.25"]).rows[0][1],lang==="de"?"1,5":"1.5");
+     for(const x of ["","-2","0","NaN"])assert.throws(()=>tool.run([x,"2","0","1"]));
+    }
     if(key==="20"){
      assert.equal(r.rows[0][2],"A.NEF");
      assert.equal(r.rows[1][2],"—");

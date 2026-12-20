@@ -97,7 +97,7 @@ const locales={zh:'简体中文',tw:'繁體中文',en:'English',ja:'日本語',d
 const baseURL='https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/';
 const localeCodes={zh:'zh-CN',tw:'zh-TW',en:'en',ja:'ja',de:'de'};
 const tradMap={"与":"與","专":"專","两":"兩","个":"個","临":"臨","为":"為","义":"義","仅":"僅","从":"從","价":"價","众":"眾","会":"會","传":"傳","体":"體","侧":"側","内":"內","写":"寫","决":"決","减":"減","几":"幾","击":"擊","删":"刪","别":"別","务":"務","动":"動","区":"區","单":"單","压":"壓","双":"雙","发":"發","变":"變","叠":"疊","号":"號","吗":"嗎","听":"聽","围":"圍","图":"圖","场":"場","块":"塊","声":"聲","处":"處","备":"備","够":"夠","头":"頭","夹":"夾","实":"實","宽":"寬","宾":"賓","对":"對","导":"導","层":"層","带":"帶","帧":"幀","应":"應","开":"開","异":"異","张":"張","当":"當","录":"錄","径":"徑","总":"總","担":"擔","择":"擇","损":"損","换":"換","据":"據","数":"數","断":"斷","无":"無","时":"時","显":"顯","机":"機","条":"條","来":"來","标":"標","样":"樣","检":"檢","横":"橫","欢":"歡","残":"殘","没":"沒","测":"測","浏":"瀏","满":"滿","点":"點","独":"獨","现":"現","着":"著","码":"碼","确":"確","离":"離","种":"種","称":"稱","竖":"豎","笔":"筆","签":"簽","简":"簡","紧":"緊","级":"級","纵":"縱","纸":"紙","纹":"紋","纺":"紡","线":"線","组":"組","织":"織","绍":"紹","经":"經","结":"結","给":"給","统":"統","绣":"繡","继":"繼","续":"續","绷":"繃","编":"編","缘":"緣","缩":"縮","网":"網","罗":"羅","节":"節","芸":"蕓","苏":"蘇","获":"獲","装":"裝","视":"視","览":"覽","计":"計","订":"訂","认":"認","议":"議","记":"記","设":"設","证":"證","识":"識","试":"試","语":"語","误":"誤","说":"說","请":"請","调":"調","谱":"譜","负":"負","贴":"貼","资":"資","轨":"軌","转":"轉","软":"軟","轴":"軸","载":"載","较":"較","辑":"輯","输":"輸","边":"邊","迁":"遷","过":"過","还":"還","这":"這","远":"遠","连":"連","适":"適","选":"選","递":"遞","遗":"遺","邻":"鄰","针":"針","链":"鏈","错":"錯","长":"長","闭":"閉","问":"問","间":"間","际":"際","陈":"陳","随":"隨","页":"頁","项":"項","顺":"順","须":"須","预":"預","频":"頻","题":"題","额":"額","后":"後","余":"餘","复":"複","制":"製","准":"準","松":"鬆"};
-globalThis.trad=s=>s.replace(/文件夹/g,'資料夾').replace(/文件/g,'檔案').replace(/信息/g,'資訊').replace(/软件/g,'軟體').replace(/数据/g,'資料').replace(/视频/g,'影片').replace(/音频/g,'音訊').replace(/打印/g,'列印').replace(/默认/g,'預設').replace(/链接/g,'連結').replace(/下载/g,'下載').replace(/保存/g,'儲存').replace(/粘贴/g,'貼上').replace(/复制/g,'複製').replace(/搜索/g,'搜尋').replace(/厘米/g,'公分').replace(/英寸/g,'英吋').replace(/重复/g,'重複').replace(/标题/g,'標題').replace(/处理/g,'處理').replace(/标签/g,'標籤').replace(/输入/g,'輸入').replace(/后/g,'後').replace(/里/g,'裡').replace(/[一-鿿]/g,c=>tradMap[c]||c);
+globalThis.trad=s=>s.replace(/铺/g,"鋪").replace(/压/g,"壓").replace(/宽/g,"寬").replace(/文件夹/g,'資料夾').replace(/文件/g,'檔案').replace(/信息/g,'資訊').replace(/软件/g,'軟體').replace(/数据/g,'資料').replace(/视频/g,'影片').replace(/音频/g,'音訊').replace(/打印/g,'列印').replace(/默认/g,'預設').replace(/链接/g,'連結').replace(/下载/g,'下載').replace(/保存/g,'儲存').replace(/粘贴/g,'貼上').replace(/复制/g,'複製').replace(/搜索/g,'搜尋').replace(/厘米/g,'公分').replace(/英寸/g,'英吋').replace(/重复/g,'重複').replace(/标题/g,'標題').replace(/处理/g,'處理').replace(/标签/g,'標籤').replace(/输入/g,'輸入').replace(/后/g,'後').replace(/里/g,'裡').replace(/[一-鿿]/g,c=>tradMap[c]||c);
 function initialLanguage(){
  const requested=new URLSearchParams(location.search).get('lang');
  if(Object.hasOwn(locales,requested))return requested;
@@ -166,6 +166,7 @@ optional:['可选','Optional','任意','Optional']
 };
 const w=k=>T(...words[k]);
 const entries={
+7:['Quilt backing and batting sizes|Enter the top size and extra per edge for each layer.|Calculate cuts','裏布とキルト芯の裁ち寸法|トップの寸法と各辺の余白から2枚のサイズを計算します。|寸法を計算','Zuschnitt für Quiltrückseite und Vlies|Maße des Tops und Zugabe je Seite für beide Lagen eingeben.|Zuschnitt berechnen','quilting wadding longarm patchwork 背布 裏布 鋪棉 拼布 被子 パッチワーク Steppdecke'],
 20:['Pair JPEG picks with RAWs|Find missing files, duplicate names and rating differences.|Check pairs','JPEG と RAW の照合|対応漏れ、同名ファイル、評価の違いを確認します。|照合する','JPEG-Auswahl mit RAWs abgleichen|Fehlende Dateien, doppelte Namen und Bewertungsunterschiede finden.|Abgleichen','Lightroom photography JPG JPEG RAW ARW NEF CR3 DNG culling 选片 配对 评分 攝影 写真 Fotos'],
 19:['Audit photo exports|Check ExifTool reports for location, serial numbers or custom tags.|Check report','写真の書き出しを確認|ExifTool レポートで位置情報や指定タグを確認します。|確認する','Fotoexport prüfen|ExifTool-Berichte auf Standort, Seriennummern und eigene Tags prüfen.|Bericht prüfen','Lightroom photography GPS EXIF JSON metadata 元数据 相片 照片 攝影 隐私 定位'],
 4:['Check sleeve pickups|Compare the next stitch count with and without decreases.|Compare counts','袖の拾い目を確認|減らす場合と減らさない場合の目数を比較します。|目数を比較','Ärmelmaschen prüfen|Vergleiche die Maschenzahl mit und ohne Abnahmen.|Vergleichen','sleeve pickup armhole deficit knitting stitches 袖窿 挑针 編み物 Stricken'],
@@ -185,6 +186,7 @@ const entries={
 
 ;
 const cards=[
+ [7,1,'拼布被的底布和铺棉要裁多大？','填被面尺寸和每边留量，分别算出两片的宽和长。','计算裁剪尺寸','M3 3h18v18H3zM7 7h10v10H7zM7 7l10 10M17 7L7 17'],
  [20,2,'选中的 JPEG 对应哪些 RAW？','匹配文件名，查找漏配、重名和评分差异。','核对选片','M3 4h13v12H3zM8 20h13V8M3 14l5-5 5 5'],
  [19,2,'照片导出后还留了哪些字段？','用 ExifTool 报告检查定位、序列号或指定字段。','检查报告','M2 7h5l2-3h6l2 3h5v13H2zM16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0'],
  [4,1,'袖子挑针少了怎么办？','比较照图解减针和跳过减针，两种做法各剩多少针。','核对针数','M3 5l18 14M3 19L21 5M5 3v4H1M19 3v4h4'],
@@ -1099,6 +1101,34 @@ function installTools(){
    columns:['JPEG','JPEG ★','RAW','RAW ★',t("结果","Result","結果","Ergebnis")],rows}
  }
  globalThis.dataTools={...globalThis.dataTools,20:{fields,run,accept:['.jpg,.jpeg',raw.map(e=>'.'+e).join(',')]}}
+})();
+
+;
+(()=>{
+ const t=T;
+ const backing=t("底布","Backing","裏布","Rückseitenstoff");
+ const batting=t("铺棉","Batting","キルト芯","Volumenvlies");
+ const edge=t("每边多留多少？","Extra per side","各辺の余白","Zugabe je Seite");
+ const fields=[
+  [t("被面有多宽？","Quilt top width","キルトトップの幅","Breite des Quilttops"),"120",t("量左右两边的距离。","Measure left to right.","左右の長さを測ります。","Von links nach rechts messen.")],
+  [t("被面有多长？","Quilt top length","キルトトップの長さ","Länge des Quilttops"),"150",t("从上量到下，所有数字用同一单位。","Measure top to bottom. Use one unit throughout.","上下を測り、単位はすべて統一します。","Von oben nach unten messen. Überall dieselbe Einheit verwenden.")],
+  [backing+" · "+edge,"10",t("左右各留 10 就填 10。先向压线店确认。","For 10 on each side enter 10. Check with your quilter.","左右に各10なら10と入力。加工店に確認してください。","Bei 10 je Seite nur 10 eingeben. Beim Quiltservice nachfragen.")],
+  [batting+" · "+edge,"5",t("四边各留 5 就填 5。","For 5 on all four sides enter 5.","四辺に各5なら5と入力。","Bei 5 an jeder Kante nur 5 eingeben.")]
+ ];
+ function run(input){
+  const [w,h,b,v]=fields.map(([label],i)=>{
+   const x=String(input[i]).trim().replace(",",".");
+   if(!/^\d{1,6}(\.\d{1,3})?$/.test(x)||(i<2&&+x===0))
+    throw Error(label+" · "+t("请填数字，最多六位整数和三位小数。被面尺寸要大于零。","Use up to six digits and three decimals. Top dimensions must exceed zero.","整数6桁、小数3桁以内で入力。トップの寸法は0より大きくしてください。","Bis zu sechs Vor- und drei Nachkommastellen. Maße des Tops müssen positiv sein."));
+   return Math.round(+x*1000);
+  });
+  const fmt=n=>(n/1000).toLocaleString(t("zh-CN","en","ja","de"),{useGrouping:false});
+  const cut=(name,x)=>[name,fmt(w+2*x),fmt(h+2*x)];
+  return {summary:t("按下表各裁一整片。单位和输入相同，已包含四边留量。","Cut one piece of each in your input unit. All four margins are included.","入力と同じ単位で各1枚裁ちます。四辺の余白込みです。","Je ein Stück in der eingegebenen Einheit zuschneiden. Alle vier Zugaben sind enthalten."),
+   columns:[t("材料","Material","素材","Material"),t("裁多宽","Cut width","裁ち幅","Zuschnittbreite"),t("裁多长","Cut length","裁ち丈","Zuschnittlänge")],
+   rows:[cut(backing,b),cut(batting,v)]};
+ }
+ globalThis.craft={...globalThis.craft,7:{fields,run}};
 })();
 
 ;

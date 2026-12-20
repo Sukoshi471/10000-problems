@@ -13,6 +13,7 @@ Search by name, task, format or ID. Each tool runs in your browser. For offline 
 
 | ID | 在线使用 · Open | 单独下载 · Offline | 项目页 · GitHub |
 |---|---|---|---|
+| 00007 | [拼布裁剪 · Quilt Cuts](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/tools/7/) | [ZIP](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/downloads/7.zip) | [quilt-cuts](tools/00007-quilt-cuts/) |
 | 00020 | [选片配对 · RAW Pairs](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/tools/20/) | [ZIP](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/downloads/20.zip) | [raw-pairs](tools/00020-raw-pairs/) |
 | 00019 | [照片导出检查 · Export Audit](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/tools/19/) | [ZIP](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/downloads/19.zip) | [export-audit](tools/00019-export-audit/) |
 | 00004 | [袖窿挑针 · Pickup Check](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/tools/4/) | [ZIP](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/downloads/4.zip) | [pickup-check](tools/00004-pickup-check/) |
