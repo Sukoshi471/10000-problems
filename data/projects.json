@@ -77,6 +77,13 @@
     "release": "08ef7730f00b51bf70c3e6beecc86af0bb3850a6"
   },
   {
+    "id": "00007",
+    "title": "Backing and batting allowance",
+    "path": "tools/00007-quilt-cuts",
+    "status": "published",
+    "release": "8a4353335a68d723dde0c21ec4e97c53345d9828"
+  },
+  {
     "id": "00008",
     "title": "Warp capacity",
     "path": "tools/00008-warp-capacity",
