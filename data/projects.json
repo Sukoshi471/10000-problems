@@ -105,6 +105,13 @@
     "release": "41d608e6a5983ed7b2550a3c462b9fdef190a475"
   },
   {
+    "id": "00010",
+    "title": "Conditional repeat tracker",
+    "path": "tools/00010-repeat-check",
+    "status": "published",
+    "release": "40e6641cb250b26f884ab0734b5b75926758583e"
+  },
+  {
     "id": "00020",
     "title": "RAW pairs and rating differences",
     "path": "tools/00020-raw-pairs",
