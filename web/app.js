@@ -51,6 +51,7 @@ function detail(it){
  $('form .row').append(reset);
  function error(s){result.replaceChildren(el('h2',w('error')),el('p',s,'answer error'))}
  function change(i,value){
+  if(tool.controls){state.step=0;state.stopped=false}
   state.values[i]=value;state.sample=false;state.dirty=true;reset.textContent=w('example');
   clearTimeout(auto);result.replaceChildren(el('h2',w('result')),el('p',w('wait')));
   auto=setTimeout(()=>{if(form.isConnected)render(false)},350)
@@ -152,7 +153,7 @@ function detail(it){
   }
   try{
    const values=state.values.map((v,i)=>(id===19||tool.fields[i][3]==='text')?v:v.normalize('NFKC').replace(/,/g,'.').trim());
-   const r=tool.run(values);state.dirty=false;
+   const r=tool.controls?tool.run(values,state.step,state.stopped):tool.run(values);state.dirty=false;
    if(id===11||id===13){
     const clock=value=>{
      const [s,frac]=value.split('.');
@@ -170,6 +171,7 @@ function detail(it){
     r.summary=decimal(r.summary);r.rows=r.rows.map(row=>row.map(decimal))
    }
    result.replaceChildren(el('h2',state.sample?w('preview'):w('your')),el('p',r.summary,'answer'));
+   tool.controls?.(result,state,render,r);
    const box=el('div','','preview'),table=el('table'),head=table.createTHead().insertRow();
    r.columns.forEach(c=>head.append(el('th',c)));
    const body=table.createTBody();

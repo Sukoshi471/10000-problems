@@ -4,7 +4,7 @@ const vm=require("node:vm");
 const fs=require("node:fs");
 const path=require("node:path");
 const base=path.join(__dirname,'../share-site/dist');
-for(const id of [0,1,2,3,4,5,7,8,9,11,12,13,19,20,21,23,25]){
+for(const id of [0,1,2,3,4,5,7,8,9,10,11,12,13,19,20,21,23,25]){
  const source=fs.readFileSync(path.join(base,id?'tools/'+id:'','index.html'),'utf8')
     .split('<script>')[1].split('</script>')[0];
  new vm.Script(source);
@@ -14,11 +14,29 @@ for(const id of [0,1,2,3,4,5,7,8,9,11,12,13,19,20,21,23,25]){
    const sandbox={location:{search:'?lang='+lang},URLSearchParams};
    vm.runInNewContext(logic+';installTools();globalThis.all={...globalThis.audio,...globalThis.craft,...globalThis.dataTools};globalThis.brand=w("brand");',sandbox);
    const keys=Object.keys(sandbox.all);
-   assert.equal(keys.length,id?1:16);
+   assert.equal(keys.length,id?1:17);
    if(id)assert.equal(keys[0],String(id));
    if(lang==='tw')assert.equal(sandbox.brand,'隨手工具箱');
    for(const [key,tool] of Object.entries(sandbox.all)){
     const r=tool.run(tool.fields.map(f=>f[1]));
+    if(key==="10"){
+     const args=["3","10","5"];
+     assert.equal(tool.run(args,2).check,true);
+     assert.equal(tool.run(args,10).check,true);
+     assert.equal(String(tool.run(args,8).rows[0]),"2,3,5");
+     assert.equal(tool.run(["2","2","2"],3).check,true);
+     assert.throws(()=>tool.run(["3","10","2"]));
+     assert.throws(()=>tool.run(["5","2","3"]));
+     sandbox.el=()=>({items:[],append(...items){this.items.push(...items)}});
+     sandbox.btn=(label,click)=>click;
+     const state={},result={append(bar){this.bar=bar},focus(){}};
+     const draw=()=>tool.controls(result,state,draw,tool.run(args,state.step,state.stopped));
+     draw();result.bar.items[0]();result.bar.items[0]();result.bar.items[0]();
+     assert.equal(state.stopped,true);
+     result.bar.items[0]();result.bar.items[1]();
+     assert.equal(state.step,3);
+     result.bar.items[1]();assert.equal(state.step,2);
+    }
     if(key==="7"){
      assert.equal(r.rows.map(row=>row.slice(1).join("x")).join("/"),"140x170/130x160");
      assert.equal(tool.run(["1,5","2","0","0.25"]).rows[0][1],lang==="de"?"1,5":"1.5");
