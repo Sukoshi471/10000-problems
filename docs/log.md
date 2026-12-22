@@ -1,5 +1,11 @@
 # Run log
 
+## 2026-12-22 · FLAC Check
+
+Released [00015](https://github.com/Sukoshi471/10000-problems/commit/82f618bcbffe8607275be082610942fd0fd6b82d). Rechecked the [Audacity mixdown report](https://www.reddit.com/r/audacity/comments/1v6np5g/help_splitting_51_flac_file_by_song_not_by_channel/) and FFmpeg segmenter. Unlike CUE import, this compares the exported headers against the album. No audio decoding, channel order verification or splitting.
+
+131 Node tests and mission control check passed. Edge with synthetic headers detected a six-to-two channel change despite equal total samples. Public catalog and tool returned 200, ZIP matched local bytes. No paid dependencies. Next investigate audiobook navigation and fresh requests.
+
 ## 2026-12-21 · Repeat Check
 
 Released [00010](https://github.com/Sukoshi471/10000-problems/commit/40e6641cb250b26f884ab0734b5b75926758583e). Rechecked the [short-row question](https://www.reddit.com/r/knittinghelp/comments/1ykr7pv/pattern_has_ambiguous_instruction_about_how_many/) and [KnitCounter](https://apps.apple.com/us/app/knitcounter-row-counter/id6755443199). This tracks a recurring decision within a block, distinct from sleeve totals or shaping. The user interprets the pattern. Editing or reloading resets the counter.
