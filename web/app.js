@@ -115,8 +115,24 @@ function detail(it){
    const file=el('input'),picker=btn(w('file'),()=>file.click(),'pick');
    file.type='file';file.hidden=true;file.accept=({11:'.txt,.csv,.tsv',12:'.txt',13:'.cue',19:'.json,.txt',21:'.csv,.tsv,.txt',23:'.ged,.txt',25:'.ged,.txt'})[id];
    if(tool.accept){file.multiple=true;file.accept=tool.accept[i]}
-   function receive(files){
+   let pending=0;
+   const namesOnly=data=>data.split('\n').map(line=>line.split('\t')[0]).join('\n');
+   if(tool.readFiles){file.accept='.flac';file.multiple=i>0;v.readOnly=true;v.placeholder=label;v.value=namesOnly(v.value)}
+   async function receive(files){
     if(!files.length)return;
+    if(tool.readFiles){
+     const token=++pending;
+     if(state.sample)tool.fields.forEach((_,j)=>{state.values[j]='';controls[j].value=''});
+     v.value='';change(i,'');clearTimeout(auto);
+     try{
+      const data=await tool.readFiles(files,i);
+      if(token!==pending||!wrap.isConnected)return;
+      v.value=namesOnly(data);change(i,data);
+     }catch(e){
+      if(token===pending&&wrap.isConnected)error(e instanceof DOMException?w('file')+' · FLAC':e.message);
+     }
+     return
+    }
     if(!tool.accept)return read(files[0]);
     const names=Array.from(files,f=>f.name);
     if(names.some(s=>/[\r\n\t]/.test(s)))return error(T('文件名含换行或制表符。','Name contains a tab or newline.','名前にタブか改行があります。','Name enthält Tab oder Zeilenumbruch.'));

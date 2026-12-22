@@ -97,7 +97,7 @@ const locales={zh:'简体中文',tw:'繁體中文',en:'English',ja:'日本語',d
 const baseURL='https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/';
 const localeCodes={zh:'zh-CN',tw:'zh-TW',en:'en',ja:'ja',de:'de'};
 const tradMap={"与":"與","专":"專","两":"兩","个":"個","临":"臨","为":"為","义":"義","仅":"僅","从":"從","价":"價","众":"眾","会":"會","传":"傳","体":"體","侧":"側","内":"內","写":"寫","决":"決","减":"減","几":"幾","击":"擊","删":"刪","别":"別","务":"務","动":"動","区":"區","单":"單","压":"壓","双":"雙","发":"發","变":"變","叠":"疊","号":"號","吗":"嗎","听":"聽","围":"圍","图":"圖","场":"場","块":"塊","声":"聲","处":"處","备":"備","够":"夠","头":"頭","夹":"夾","实":"實","宽":"寬","宾":"賓","对":"對","导":"導","层":"層","带":"帶","帧":"幀","应":"應","开":"開","异":"異","张":"張","当":"當","录":"錄","径":"徑","总":"總","担":"擔","择":"擇","损":"損","换":"換","据":"據","数":"數","断":"斷","无":"無","时":"時","显":"顯","机":"機","条":"條","来":"來","标":"標","样":"樣","检":"檢","横":"橫","欢":"歡","残":"殘","没":"沒","测":"測","浏":"瀏","满":"滿","点":"點","独":"獨","现":"現","着":"著","码":"碼","确":"確","离":"離","种":"種","称":"稱","竖":"豎","笔":"筆","签":"簽","简":"簡","紧":"緊","级":"級","纵":"縱","纸":"紙","纹":"紋","纺":"紡","线":"線","组":"組","织":"織","绍":"紹","经":"經","结":"結","给":"給","统":"統","绣":"繡","继":"繼","续":"續","绷":"繃","编":"編","缘":"緣","缩":"縮","网":"網","罗":"羅","节":"節","芸":"蕓","苏":"蘇","获":"獲","装":"裝","视":"視","览":"覽","计":"計","订":"訂","认":"認","议":"議","记":"記","设":"設","证":"證","识":"識","试":"試","语":"語","误":"誤","说":"說","请":"請","调":"調","谱":"譜","负":"負","贴":"貼","资":"資","轨":"軌","转":"轉","软":"軟","轴":"軸","载":"載","较":"較","辑":"輯","输":"輸","边":"邊","迁":"遷","过":"過","还":"還","这":"這","远":"遠","连":"連","适":"適","选":"選","递":"遞","遗":"遺","邻":"鄰","针":"針","链":"鏈","错":"錯","长":"長","闭":"閉","问":"問","间":"間","际":"際","陈":"陳","随":"隨","页":"頁","项":"項","顺":"順","须":"須","预":"預","频":"頻","题":"題","额":"額","后":"後","余":"餘","复":"複","制":"製","准":"準","松":"鬆"};
-globalThis.trad=s=>s.replace(/织/g,"織").replace(/检/g,"檢").replace(/满/g,"滿").replace(/条/g,"條").replace(/销/g,"銷").replace(/这/g,"這").replace(/终/g,"終").replace(/内/g,"內").replace(/会/g,"會").replace(/来/g,"來").replace(/号/g,"號").replace(/个/g,"個").replace(/点/g,"點").replace(/当/g,"當").replace(/于/g,"於").replace(/铺/g,"鋪").replace(/压/g,"壓").replace(/宽/g,"寬").replace(/文件夹/g,'資料夾').replace(/文件/g,'檔案').replace(/信息/g,'資訊').replace(/软件/g,'軟體').replace(/数据/g,'資料').replace(/视频/g,'影片').replace(/音频/g,'音訊').replace(/打印/g,'列印').replace(/默认/g,'預設').replace(/链接/g,'連結').replace(/下载/g,'下載').replace(/保存/g,'儲存').replace(/粘贴/g,'貼上').replace(/复制/g,'複製').replace(/搜索/g,'搜尋').replace(/厘米/g,'公分').replace(/英寸/g,'英吋').replace(/重复/g,'重複').replace(/标题/g,'標題').replace(/处理/g,'處理').replace(/标签/g,'標籤').replace(/输入/g,'輸入').replace(/后/g,'後').replace(/里/g,'裡').replace(/[一-鿿]/g,c=>tradMap[c]||c);
+globalThis.trad=s=>s.replace(/声/g,"聲").replace(/采样/g,"取樣").replace(/专辑/g,"專輯").replace(/张/g,"張").replace(/读/g,"讀").replace(/头/g,"頭").replace(/标/g,"標").replace(/变/g,"變").replace(/轨/g,"軌").replace(/顺/g,"順").replace(/验/g,"驗").replace(/证/g,"證").replace(/仅/g,"僅").replace(/较/g,"較").replace(/无/g,"無").replace(/织/g,"織").replace(/检/g,"檢").replace(/满/g,"滿").replace(/条/g,"條").replace(/销/g,"銷").replace(/这/g,"這").replace(/终/g,"終").replace(/内/g,"內").replace(/会/g,"會").replace(/来/g,"來").replace(/号/g,"號").replace(/个/g,"個").replace(/点/g,"點").replace(/当/g,"當").replace(/于/g,"於").replace(/铺/g,"鋪").replace(/压/g,"壓").replace(/宽/g,"寬").replace(/文件夹/g,'資料夾').replace(/文件/g,'檔案').replace(/信息/g,'資訊').replace(/软件/g,'軟體').replace(/数据/g,'資料').replace(/视频/g,'影片').replace(/音频/g,'音訊').replace(/打印/g,'列印').replace(/默认/g,'預設').replace(/链接/g,'連結').replace(/下载/g,'下載').replace(/保存/g,'儲存').replace(/粘贴/g,'貼上').replace(/复制/g,'複製').replace(/搜索/g,'搜尋').replace(/厘米/g,'公分').replace(/英寸/g,'英吋').replace(/重复/g,'重複').replace(/标题/g,'標題').replace(/处理/g,'處理').replace(/标签/g,'標籤').replace(/输入/g,'輸入').replace(/后/g,'後').replace(/里/g,'裡').replace(/[一-鿿]/g,c=>tradMap[c]||c);
 function initialLanguage(){
  const requested=new URLSearchParams(location.search).get('lang');
  if(Object.hasOwn(locales,requested))return requested;
@@ -166,6 +166,7 @@ optional:['可选','Optional','任意','Optional']
 };
 const w=k=>T(...words[k]);
 const entries={
+15:['FLAC channel check|Compare tracks with the original album for changes in channels, sample rate or bit depth.|Check tracks','FLAC分割後の確認|元のアルバムと各曲のチャンネル数、周波数、ビット深度を比較。|曲を確認','FLAC-Kanäle prüfen|Kanalzahl, Abtastrate und Bittiefe mit dem Originalalbum vergleichen.|Titel prüfen','5.1 surround stereo Audacity downmix 分轨 混音 環繞聲 多声道 サラウンド Mehrkanal'],
 10:['Knitting repeat counter|Tap after each row and pause at your chosen checkpoint.|Show current row','編み物の段数カウンター|1段ごとにタップし、指定の段で条件を確認します。|現在の段を表示','Reihenzähler für Strickrapporte|Nach jeder Reihe tippen und an der gewählten Reihe die Anleitung prüfen.|Aktuelle Reihe anzeigen','German short rows knitting repeat checkpoint 引返 德式 短行 計數 棒针 棒針 引き返し編み verkürzte Reihen'],
 7:['Quilt backing and batting sizes|Enter the top size and extra per edge for each layer.|Calculate cuts','裏布とキルト芯の裁ち寸法|トップの寸法と各辺の余白から2枚のサイズを計算します。|寸法を計算','Zuschnitt für Quiltrückseite und Vlies|Maße des Tops und Zugabe je Seite für beide Lagen eingeben.|Zuschnitt berechnen','quilting wadding longarm patchwork 背布 裏布 鋪棉 拼布 被子 パッチワーク Steppdecke'],
 20:['Pair JPEG picks with RAWs|Find missing files, duplicate names and rating differences.|Check pairs','JPEG と RAW の照合|対応漏れ、同名ファイル、評価の違いを確認します。|照合する','JPEG-Auswahl mit RAWs abgleichen|Fehlende Dateien, doppelte Namen und Bewertungsunterschiede finden.|Abgleichen','Lightroom photography JPG JPEG RAW ARW NEF CR3 DNG culling 选片 配对 评分 攝影 写真 Fotos'],
@@ -187,6 +188,7 @@ const entries={
 
 ;
 const cards=[
+ [15,0,'FLAC 分轨后还是六声道吗？','选原专辑和分轨文件，找出声道、采样率或位深变化。','检查分轨','M3 9v6M7 5v14M11 8v8M15 3v18M19 7v10M22 10v4'],
  [10,1,'重复编织时，哪一行要停下来检查？','每织完一行点一次，到指定行提醒你核对图解。','查看当前行','M4 7h15l-4-4m4 4-4 4M20 17H5l4 4m-4-4 4-4'],
  [7,1,'拼布被的底布和铺棉要裁多大？','填被面尺寸和每边留量，分别算出两片的宽和长。','计算裁剪尺寸','M3 3h18v18H3zM7 7h10v10H7zM7 7l10 10M17 7L7 17'],
  [20,2,'选中的 JPEG 对应哪些 RAW？','匹配文件名，查找漏配、重名和评分差异。','核对选片','M3 4h13v12H3zM8 20h13V8M3 14l5-5 5 5'],
@@ -1170,6 +1172,40 @@ function installTools(){
 })();
 
 ;
+(()=>{
+ const t=T;
+ const fields=[
+  [t("原始整张专辑","Original album","元のアルバム","Originalalbum"),"Album.flac\t6\t48000\t24\t960000",t("选一个 FLAC 文件。只读取前 42 字节。","Choose one FLAC. Only the first 42 bytes are read.","FLACを1つ選択。先頭42バイトのみ読みます。","Eine FLAC-Datei wählen. Nur die ersten 42 Bytes werden gelesen."),"text"],
+  [t("分轨后的全部歌曲","All exported tracks","分割後の全曲","Alle exportierten Titel"),"01.flac\t6\t48000\t24\t480000\n02.flac\t2\t48000\t24\t480000",t("一次选中全部 FLAC 歌曲，不要选原文件。","Select all FLAC tracks together. Exclude the original.","元ファイルを除き、分割したFLACをまとめて選択。","Alle FLAC-Titel zusammen auswählen, ohne Original."),"text"]
+ ];
+ const invalid=t("请选择带有标准文件头的 FLAC。","Choose a native FLAC with a standard header.","標準ヘッダーのFLACを選んでください。","FLAC mit Standardheader wählen.");
+ function parse(bytes,name){
+  if(bytes.length!==42||bytes.slice(0,4).join()!=="102,76,97,67"||(bytes[4]&127)||bytes[5]||bytes[6]||bytes[7]!==34||/[\r\n\t]/.test(name))throw Error(name+" · "+invalid);
+  const rate=bytes[18]*4096+bytes[19]*16+(bytes[20]>>4);
+  const ch=((bytes[20]>>1)&7)+1,bits=((bytes[20]&1)*16+(bytes[21]>>4))+1;
+  const count=bytes.slice(22,26).reduce((n,b)=>n*256+b,bytes[21]&15);
+  if(!rate||bits<4)throw Error(name+" · "+invalid);
+  return [name,ch,rate,bits,count].join("\t");
+ }
+ async function readFiles(files,i){
+  if((!i&&files.length!==1)||files.length>500)throw Error(t("原文件选一个，歌曲最多选 500 首。","Choose one original and up to 500 tracks.","元ファイル1つと最大500曲を選択。","Ein Original und bis zu 500 Titel wählen."));
+  return (await Promise.all(Array.from(files,async f=>parse(new Uint8Array(await f.slice(0,42).arrayBuffer()),f.name)))).join("\n");
+ }
+ function run([original,tracks]){
+  const decode=s=>{const [name,...v]=s.split("\t");if(!name||v.length!==4||v.some(x=>!/^\d+$/.test(x)))throw Error(invalid);return [name,...v.map(Number)]};
+  const [,ch,hz,bits,total]=decode(original);
+  const list=tracks.split("\n").map(decode);
+  const diff=list.reduce((sum,r)=>sum+r[4],0)-total;
+  const mismatch=t("不同","Changed","相違","Abweichung"),same=t("一致","Match","一致","Gleich");
+  const rows=list.map(([name,c,h,b,n])=>[name,c,h,b,n||"?",c===ch&&h===hz&&b===bits?same:mismatch]);
+  const delta=!total||list.some(r=>!r[4]||r[2]!==hz)?"?":diff;
+  return {summary:t("原声道数","Original channels","元のチャンネル数","Originalkanäle")+" "+ch+" · "+t("总采样数差值","Sample count difference","総サンプル数の差","Differenz der Sampleanzahl")+" "+delta+" · "+t("仅比声道数、采样率和位深。? 表示无法比较。不验证声道顺序或内容。","Match covers channels, rate and depth. ? means unavailable. Order and audio are unverified.","判定はチャンネル数、周波数、ビット深度のみ。? は比較不可。順序と音声は未確認。","Vergleich nur für Kanalzahl, Rate und Bittiefe. ? bedeutet unbekannt. Reihenfolge und Inhalt ungeprüft."),
+   columns:[t("歌曲","Track","曲","Titel"),t("声道","Channels","チャンネル","Kanäle"),"Hz","bit",t("采样数","Samples","サンプル数","Samples"),t("格式","Format","形式","Format")],rows};
+ }
+ globalThis.audio={...globalThis.audio,15:{fields,run,readFiles,parse}};
+})();
+
+;
 }
 ;
 const $=s=>document.querySelector(s),app=$('#app'),share=$('#share'),language=$('#language');
@@ -1289,8 +1325,24 @@ function detail(it){
    const file=el('input'),picker=btn(w('file'),()=>file.click(),'pick');
    file.type='file';file.hidden=true;file.accept=({11:'.txt,.csv,.tsv',12:'.txt',13:'.cue',19:'.json,.txt',21:'.csv,.tsv,.txt',23:'.ged,.txt',25:'.ged,.txt'})[id];
    if(tool.accept){file.multiple=true;file.accept=tool.accept[i]}
-   function receive(files){
+   let pending=0;
+   const namesOnly=data=>data.split('\n').map(line=>line.split('\t')[0]).join('\n');
+   if(tool.readFiles){file.accept='.flac';file.multiple=i>0;v.readOnly=true;v.placeholder=label;v.value=namesOnly(v.value)}
+   async function receive(files){
     if(!files.length)return;
+    if(tool.readFiles){
+     const token=++pending;
+     if(state.sample)tool.fields.forEach((_,j)=>{state.values[j]='';controls[j].value=''});
+     v.value='';change(i,'');clearTimeout(auto);
+     try{
+      const data=await tool.readFiles(files,i);
+      if(token!==pending||!wrap.isConnected)return;
+      v.value=namesOnly(data);change(i,data);
+     }catch(e){
+      if(token===pending&&wrap.isConnected)error(e instanceof DOMException?w('file')+' · FLAC':e.message);
+     }
+     return
+    }
     if(!tool.accept)return read(files[0]);
     const names=Array.from(files,f=>f.name);
     if(names.some(s=>/[\r\n\t]/.test(s)))return error(T('文件名含换行或制表符。','Name contains a tab or newline.','名前にタブか改行があります。','Name enthält Tab oder Zeilenumbruch.'));
