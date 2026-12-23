@@ -1,8 +1,8 @@
 # Mission Control
 
-**18 / 10,000** published · 30 candidates · 30 verified
+**19 / 10,000** published · 30 candidates · 30 verified
 
-discovered 7 · validated 5 · published 18
+discovered 6 · validated 5 · published 19
 
 | Score | ID | Problem & evidence | Stage | Tool |
 |---:|---|---|---|---|
@@ -23,7 +23,7 @@ discovered 7 · validated 5 · published 18
 | 75 | 00003 | [Gauge drift](https://www.reddit.com/r/knittinghelp/comments/1yijjtb/gauge_always_way_off/) | published | [gauge-drift](../tools/00003-gauge-drift/) |
 | 75 | 00019 | [Export metadata audit](https://www.reddit.com/r/Lightroom/comments/1xveb1z/lightroom_classic_desktop_export_presets_exif/) | published | [export-audit](../tools/00019-export-audit/) |
 | 75 | 00028 | [Repeated surname prefix](https://www.reddit.com/r/gramps/comments/1h56ij5/) | discovered |  |
-| 74 | 00024 | [Repeated family events](https://www.reddit.com/r/gramps/comments/101rpyz/) | discovered |  |
+| 74 | 00024 | [Repeated family events](https://www.reddit.com/r/gramps/comments/101rpyz/) | published | [event-check](../tools/00024-event-check/) |
 | 73 | 00015 | [Surround track splitter](https://www.reddit.com/r/audacity/comments/1v6np5g/help_splitting_51_flac_file_by_song_not_by_channel/) | published | [flac-check](../tools/00015-flac-check/) |
 | 70 | 00010 | [Conditional repeat tracker](https://www.reddit.com/r/knittinghelp/comments/1ykr7pv/pattern_has_ambiguous_instruction_about_how_many/) | published | [repeat-check](../tools/00010-repeat-check/) |
 | 69 | 00006 | [Space decreases within a row](https://www.reddit.com/r/knittinghelp/comments/1ifbhkr) | validated |  |

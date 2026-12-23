@@ -1,5 +1,11 @@
 # Run log
 
+## 2026-12-23 · Event Check
+
+Released [00024](https://github.com/Sukoshi471/10000-problems/commit/855bab34ec8c1a8ab3f74cfd7fa7d862d0e73cf0). Rechecked [import duplicates](https://www.reddit.com/r/gramps/comments/101rpyz/) and Gramps event merging. This finds same-person event candidates across an export, distinct from duplicate media links. No automatic merges. The short search surfaced older requests.
+
+137 Node tests and mission control check passed. Verified the browser example, five-language hosted Header Watch view and both public ZIP files after deployment propagation. Offline bundles exclude the optional hosted feature. No paid dependencies. Next review audiobook navigation and recent requests.
+
 ## 2026-12-22 · FLAC Check
 
 Released [00015](https://github.com/Sukoshi471/10000-problems/commit/82f618bcbffe8607275be082610942fd0fd6b82d). Rechecked the [Audacity mixdown report](https://www.reddit.com/r/audacity/comments/1v6np5g/help_splitting_51_flac_file_by_song_not_by_channel/) and FFmpeg segmenter. Unlike CUE import, this compares the exported headers against the album. No audio decoding, channel order verification or splitting.

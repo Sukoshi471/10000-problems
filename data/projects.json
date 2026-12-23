@@ -105,6 +105,13 @@
     "release": "41d608e6a5983ed7b2550a3c462b9fdef190a475"
   },
   {
+    "id": "00024",
+    "title": "Repeated family events",
+    "path": "tools/00024-event-check",
+    "status": "published",
+    "release": "855bab34ec8c1a8ab3f74cfd7fa7d862d0e73cf0"
+  },
+  {
     "id": "00015",
     "title": "Surround track splitter",
     "path": "tools/00015-flac-check",
