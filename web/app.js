@@ -113,7 +113,7 @@ function detail(it){
   wrap.append(help);
   if(type==='text'){
    const file=el('input'),picker=btn(w('file'),()=>file.click(),'pick');
-   file.type='file';file.hidden=true;file.accept=({11:'.txt,.csv,.tsv',12:'.txt',13:'.cue',19:'.json,.txt',21:'.csv,.tsv,.txt',23:'.ged,.txt',25:'.ged,.txt'})[id];
+   file.type='file';file.hidden=true;file.accept=({11:'.txt,.csv,.tsv',12:'.txt',13:'.cue',19:'.json,.txt',21:'.csv,.tsv,.txt',23:'.ged,.txt',24:'.ged,.txt',25:'.ged,.txt'})[id];
    if(tool.accept){file.multiple=true;file.accept=tool.accept[i]}
    let pending=0;
    const namesOnly=data=>data.split('\n').map(line=>line.split('\t')[0]).join('\n');
