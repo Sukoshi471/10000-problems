@@ -97,7 +97,7 @@ const locales={zh:'简体中文',tw:'繁體中文',en:'English',ja:'日本語',d
 const baseURL='https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/';
 const localeCodes={zh:'zh-CN',tw:'zh-TW',en:'en',ja:'ja',de:'de'};
 const tradMap={"与":"與","专":"專","两":"兩","个":"個","临":"臨","为":"為","义":"義","仅":"僅","从":"從","价":"價","众":"眾","会":"會","传":"傳","体":"體","侧":"側","内":"內","写":"寫","决":"決","减":"減","几":"幾","击":"擊","删":"刪","别":"別","务":"務","动":"動","区":"區","单":"單","压":"壓","双":"雙","发":"發","变":"變","叠":"疊","号":"號","吗":"嗎","听":"聽","围":"圍","图":"圖","场":"場","块":"塊","声":"聲","处":"處","备":"備","够":"夠","头":"頭","夹":"夾","实":"實","宽":"寬","宾":"賓","对":"對","导":"導","层":"層","带":"帶","帧":"幀","应":"應","开":"開","异":"異","张":"張","当":"當","录":"錄","径":"徑","总":"總","担":"擔","择":"擇","损":"損","换":"換","据":"據","数":"數","断":"斷","无":"無","时":"時","显":"顯","机":"機","条":"條","来":"來","标":"標","样":"樣","检":"檢","横":"橫","欢":"歡","残":"殘","没":"沒","测":"測","浏":"瀏","满":"滿","点":"點","独":"獨","现":"現","着":"著","码":"碼","确":"確","离":"離","种":"種","称":"稱","竖":"豎","笔":"筆","签":"簽","简":"簡","紧":"緊","级":"級","纵":"縱","纸":"紙","纹":"紋","纺":"紡","线":"線","组":"組","织":"織","绍":"紹","经":"經","结":"結","给":"給","统":"統","绣":"繡","继":"繼","续":"續","绷":"繃","编":"編","缘":"緣","缩":"縮","网":"網","罗":"羅","节":"節","芸":"蕓","苏":"蘇","获":"獲","装":"裝","视":"視","览":"覽","计":"計","订":"訂","认":"認","议":"議","记":"記","设":"設","证":"證","识":"識","试":"試","语":"語","误":"誤","说":"說","请":"請","调":"調","谱":"譜","负":"負","贴":"貼","资":"資","轨":"軌","转":"轉","软":"軟","轴":"軸","载":"載","较":"較","辑":"輯","输":"輸","边":"邊","迁":"遷","过":"過","还":"還","这":"這","远":"遠","连":"連","适":"適","选":"選","递":"遞","遗":"遺","邻":"鄰","针":"針","链":"鏈","错":"錯","长":"長","闭":"閉","问":"問","间":"間","际":"際","陈":"陳","随":"隨","页":"頁","项":"項","顺":"順","须":"須","预":"預","频":"頻","题":"題","额":"額","后":"後","余":"餘","复":"複","制":"製","准":"準","松":"鬆"};
-globalThis.trad=s=>s.replace(/组/g,"組").replace(/类/g,"類").replace(/资/g,"資").replace(/码/g,"碼").replace(/录/g,"錄").replace(/记/g,"記").replace(/声/g,"聲").replace(/采样/g,"取樣").replace(/专辑/g,"專輯").replace(/张/g,"張").replace(/读/g,"讀").replace(/头/g,"頭").replace(/标/g,"標").replace(/变/g,"變").replace(/轨/g,"軌").replace(/顺/g,"順").replace(/验/g,"驗").replace(/证/g,"證").replace(/仅/g,"僅").replace(/较/g,"較").replace(/无/g,"無").replace(/织/g,"織").replace(/检/g,"檢").replace(/满/g,"滿").replace(/条/g,"條").replace(/销/g,"銷").replace(/这/g,"這").replace(/终/g,"終").replace(/内/g,"內").replace(/会/g,"會").replace(/来/g,"來").replace(/号/g,"號").replace(/个/g,"個").replace(/点/g,"點").replace(/当/g,"當").replace(/于/g,"於").replace(/铺/g,"鋪").replace(/压/g,"壓").replace(/宽/g,"寬").replace(/文件夹/g,'資料夾').replace(/文件/g,'檔案').replace(/信息/g,'資訊').replace(/软件/g,'軟體').replace(/数据/g,'資料').replace(/视频/g,'影片').replace(/音频/g,'音訊').replace(/打印/g,'列印').replace(/默认/g,'預設').replace(/链接/g,'連結').replace(/下载/g,'下載').replace(/保存/g,'儲存').replace(/粘贴/g,'貼上').replace(/复制/g,'複製').replace(/搜索/g,'搜尋').replace(/厘米/g,'公分').replace(/英寸/g,'英吋').replace(/重复/g,'重複').replace(/标题/g,'標題').replace(/处理/g,'處理').replace(/标签/g,'標籤').replace(/输入/g,'輸入').replace(/后/g,'後').replace(/里/g,'裡').replace(/[一-鿿]/g,c=>tradMap[c]||c);
+globalThis.trad=s=>s.replace(/书/g,"書").replace(/签/g,"籤").replace(/听/g,"聽").replace(/标/g,"標").replace(/关/g,"關").replace(/闭/g,"閉").replace(/单/g,"單").replace(/机/g,"機").replace(/没/g,"沒").replace(/转/g,"轉").replace(/试/g,"試").replace(/组/g,"組").replace(/类/g,"類").replace(/资/g,"資").replace(/码/g,"碼").replace(/录/g,"錄").replace(/记/g,"記").replace(/声/g,"聲").replace(/采样/g,"取樣").replace(/专辑/g,"專輯").replace(/张/g,"張").replace(/读/g,"讀").replace(/头/g,"頭").replace(/标/g,"標").replace(/变/g,"變").replace(/轨/g,"軌").replace(/顺/g,"順").replace(/验/g,"驗").replace(/证/g,"證").replace(/仅/g,"僅").replace(/较/g,"較").replace(/无/g,"無").replace(/织/g,"織").replace(/检/g,"檢").replace(/满/g,"滿").replace(/条/g,"條").replace(/销/g,"銷").replace(/这/g,"這").replace(/终/g,"終").replace(/内/g,"內").replace(/会/g,"會").replace(/来/g,"來").replace(/号/g,"號").replace(/个/g,"個").replace(/点/g,"點").replace(/当/g,"當").replace(/于/g,"於").replace(/铺/g,"鋪").replace(/压/g,"壓").replace(/宽/g,"寬").replace(/文件夹/g,'資料夾').replace(/文件/g,'檔案').replace(/信息/g,'資訊').replace(/软件/g,'軟體').replace(/数据/g,'資料').replace(/视频/g,'影片').replace(/音频/g,'音訊').replace(/打印/g,'列印').replace(/默认/g,'預設').replace(/链接/g,'連結').replace(/下载/g,'下載').replace(/保存/g,'儲存').replace(/粘贴/g,'貼上').replace(/复制/g,'複製').replace(/搜索/g,'搜尋').replace(/厘米/g,'公分').replace(/英寸/g,'英吋').replace(/重复/g,'重複').replace(/标题/g,'標題').replace(/处理/g,'處理').replace(/标签/g,'標籤').replace(/输入/g,'輸入').replace(/后/g,'後').replace(/里/g,'裡').replace(/[一-鿿]/g,c=>tradMap[c]||c);
 function initialLanguage(){
  const requested=new URLSearchParams(location.search).get('lang');
  if(Object.hasOwn(locales,requested))return requested;
@@ -166,6 +166,7 @@ optional:['可选','Optional','任意','Optional']
 };
 const w=k=>T(...words[k]);
 const entries={
+14:['Audiobook bookmarks|Mark stories as you listen and jump back by time.|Sort bookmarks','オーディオブックのしおり|音声を聴きながら印を付け、時刻で戻れます。|しおりを整理','Hörbuch-Lesezeichen|Beim Hören Geschichten markieren und per Zeitangabe zurückspringen.|Lesezeichen sortieren','MP3 chapters stories bookmark 书签 有聲書 章节 章節 朗読 Kapitel Hörspiel'],
 24:['Repeated family tree events|Find matching dates and places within one person’s records.|Check events','家系図の重複イベント|同じ人物の記録で日付と場所が一致する出来事を探します。|重複を確認','Doppelte Ereignisse im Stammbaum|Pro Person Einträge mit gleichem Datum und Ort finden.|Ereignisse prüfen','GEDCOM Gramps genealogy duplicate birth death family tree 家谱 族譜 家系図 Geburt Tod'],
 15:['FLAC channel check|Compare tracks with the original album for changes in channels, sample rate or bit depth.|Check tracks','FLAC分割後の確認|元のアルバムと各曲のチャンネル数、周波数、ビット深度を比較。|曲を確認','FLAC-Kanäle prüfen|Kanalzahl, Abtastrate und Bittiefe mit dem Originalalbum vergleichen.|Titel prüfen','5.1 surround stereo Audacity downmix 分轨 混音 環繞聲 多声道 サラウンド Mehrkanal'],
 10:['Knitting repeat counter|Tap after each row and pause at your chosen checkpoint.|Show current row','編み物の段数カウンター|1段ごとにタップし、指定の段で条件を確認します。|現在の段を表示','Reihenzähler für Strickrapporte|Nach jeder Reihe tippen und an der gewählten Reihe die Anleitung prüfen.|Aktuelle Reihe anzeigen','German short rows knitting repeat checkpoint 引返 德式 短行 計數 棒针 棒針 引き返し編み verkürzte Reihen'],
@@ -189,6 +190,7 @@ const entries={
 
 ;
 const cards=[
+ [14,0,'有声书没分章？给故事加书签','选本机音频，边听边标记，下次点时间就能跳回去。','整理书签','M6 3h12v18l-6-4-6 4zM10 7l4 3-4 3z'],
  [24,2,'家谱里有重复的出生或去世记录吗？','选择家谱文件，找出同一个人名下日期和地点相同的事件。','检查重复事件','M4 3h12v14H4zM8 21h12V7M7 8h6M7 12h6'],
  [15,0,'FLAC 分轨后还是六声道吗？','选原专辑和分轨文件，找出声道、采样率或位深变化。','检查分轨','M3 9v6M7 5v14M11 8v8M15 3v18M19 7v10M22 10v4'],
  [10,1,'重复编织时，哪一行要停下来检查？','每织完一行点一次，到指定行提醒你核对图解。','查看当前行','M4 7h15l-4-4m4 4-4 4M20 17H5l4 4m-4-4 4-4'],
@@ -1242,6 +1244,69 @@ function installTools(){
 })();
 
 ;
+(()=>{
+ const t=T;
+ const chapter=t("故事","Story","お話","Geschichte");
+ const fields=[[t("书签清单","Bookmarks","しおり一覧","Lesezeichen"),"00:00:00 "+chapter+" 1\n00:12:08 "+chapter+" 2",
+ t("用上方按钮添加，或打开之前保存的 TXT。每行一个时间和标题。","Use the button above or open a saved TXT. One time and title per line.","上のボタンで追加するか、保存済みのTXTを開きます。1行に時刻とタイトルを入力。","Oben hinzufügen oder gespeicherte TXT öffnen. Pro Zeile eine Zeit und ein Titel."),"text"]];
+ const stamp=n=>[Math.floor(n/3600),Math.floor(n/60)%60,n%60].map(x=>String(x).padStart(2,"0")).join(":");
+ const seconds=s=>s.split(":").reduce((n,x)=>n*60+Number(x),0);
+ function run([text]){
+  const rows=[],seen=new Set();
+  text.split(/\r\n?|\n/).forEach((line,i)=>{
+   if(!line.trim())return;
+   const m=/^((?:\d{1,4}:)?[0-5]?\d:[0-5]\d)\s+(.+)$/.exec(line.trim());
+   if(!m)throw Error(t("请按 00:12:08 故事名 填写，行号 ","Use 00:12:08 Title on line ","時刻と題名を 00:12:08 題名 の形式で入力。行 ","Format 00:12:08 Titel verwenden in Zeile ")+(i+1));
+   const n=seconds(m[1]);
+   if(seen.has(n))throw Error(t("时间重复，请修改行号 ","Duplicate time. Edit line ","時刻が重複しています。行 ","Doppelte Zeit in Zeile ")+(i+1));
+   seen.add(n);rows.push([stamp(n),m[2]]);
+  });
+  if(!rows.length)throw Error(t("请先添加书签。","Add a bookmark first.","しおりを追加してください。","Zuerst ein Lesezeichen setzen."));
+  rows.sort((a,b)=>seconds(a[0])-seconds(b[0]));
+  return {rows,columns:[t("跳转时间","Jump to","移動先","Springen zu"),t("标题","Title","タイトル","Titel")],
+   summary:t("点时间跳转。关闭前保存清单，下次打开同一音频和清单。","Tap a time to jump. Save before closing. Reopen the same audio and list next time.","時刻で移動。閉じる前に保存し、次回は同じ音声と一覧を開きます。","Zeit zum Springen antippen. Vor dem Schließen speichern. Später dieselbe Audiodatei und Liste öffnen."),
+   plain:rows.map(r=>r.join(" ")).join("\n"),filename:"bookmarks.txt"};
+ }
+ function mount(fields,area,state){
+  const panel=el("div","","field"),audio=el("audio"),file=el("input");
+  audio.controls=true;audio.style.width="100%";file.type="file";file.accept="audio/*";file.hidden=true;
+  const choose=t("选择本机有声书","Choose local audiobook","音声ファイルを選ぶ","Lokales Hörbuch wählen");
+  const pick=btn(choose,()=>file.click(),"pick");
+  const mark=btn(t("在这里加书签","Bookmark here","ここにしおりを追加","Hier markieren"),()=>{
+   if(!audio.readyState)return notify(choose);
+   const time=stamp(Math.floor(audio.currentTime));
+   const old=state.sample?"":area.value.trim();
+   if(old&&runSafe(old,time))return;
+   area.value=(old?old+"\n":"")+time+" "+chapter+" "+(old?old.split("\n").length+1:1);
+   area.dispatchEvent(new Event("input"));
+  },"share primary");
+  function runSafe(old,time){
+   try{if(!run([old]).rows.some(r=>r[0]===time))return false}
+   catch(e){notify(e.message);return true}
+   notify(t("这里已有书签。","Already bookmarked.","登録済みです。","Bereits markiert."));return true;
+  }
+  function clear(){
+   audio.pause();
+   if(audio.src)URL.revokeObjectURL(audio.src);
+   audio.removeAttribute("src");audio.load();
+  }
+  file.onchange=()=>{
+   const f=file.files[0];if(!f)return;
+   clear();pick.textContent=f.name;audio.src=URL.createObjectURL(f);file.value="";
+  };
+  audio.onerror=()=>{if(audio.isConnected&&audio.src)notify(t("无法播放，请试用 MP3。","Cannot play. Try MP3.","再生できません。MP3をお試しください。","Wiedergabe nicht möglich. MP3 versuchen."))};
+  panel.append(pick,file,audio,mark);fields.prepend(panel);
+  return {clear,jump(time){
+   if(!audio.readyState)return notify(choose);
+   const n=seconds(time);
+   if(n>=audio.duration)return notify(t("超出时长，请核对音频。","Past the end. Check the audio file.","音声の長さを超えています。","Zeit liegt hinter dem Dateiende."));
+   audio.currentTime=n;audio.play().catch(()=>notify(choose));
+  }};
+ }
+ globalThis.audio={...globalThis.audio,14:{fields,run,mount}};
+})();
+
+;
 }
 ;
 const $=s=>document.querySelector(s),app=$('#app'),share=$('#share'),language=$('#language');
@@ -1255,6 +1320,7 @@ function notify(s){let t=$('#toast');clearTimeout(timer);t.textContent=s;t.hidde
 async function copy(s){try{await navigator.clipboard.writeText(s);notify(w('copied'))}catch{prompt(w('copyAsk'),s)}}
 function normalize(s){return s.normalize('NFKD').toLowerCase().replace(/\p{Mark}/gu,'').replace(/[-_]/g,' ')}
 function home(){
+ player?.clear();player=null;
  app.innerHTML='<div class="hero"><div><h1>'+w('heading')+'</h1><p>'+w('lead')+'</p></div><div class="search">'+icon('M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0m-2 6 6 6',22)+'<input type="search"></div></div><div id="tabs" class="actions"></div><div class="cards"></div>';
  const input=$('input');input.value=query;input.placeholder=w('search');input.setAttribute('aria-label',w('search'));
  function show(){
@@ -1278,7 +1344,9 @@ function home(){
  });
  show()
 }
+let player;
 function detail(it){
+ player?.clear();player=null;
  const [id,,name,desc,action]=it,tool=tools[id],demo=tool.fields.map(f=>f[1]);
  const defaults=demo.map((v,i)=>({1:{3:'2',4:'全部'},9:{8:'英寸'},12:{1:'1'}}[id]?.[i]??''));
  const optional={1:[3,4,5],2:[2],3:[6],8:[2,3,4,5,6,7],19:[1],25:[1]}[id]||[];
@@ -1359,7 +1427,7 @@ function detail(it){
   wrap.append(help);
   if(type==='text'){
    const file=el('input'),picker=btn(w('file'),()=>file.click(),'pick');
-   file.type='file';file.hidden=true;file.accept=({11:'.txt,.csv,.tsv',12:'.txt',13:'.cue',19:'.json,.txt',21:'.csv,.tsv,.txt',23:'.ged,.txt',24:'.ged,.txt',25:'.ged,.txt'})[id];
+   file.type='file';file.hidden=true;file.accept=({11:'.txt,.csv,.tsv',12:'.txt',13:'.cue',14:'.txt',19:'.json,.txt',21:'.csv,.tsv,.txt',23:'.ged,.txt',24:'.ged,.txt',25:'.ged,.txt'})[id];
    if(tool.accept){file.multiple=true;file.accept=tool.accept[i]}
    let pending=0;
    const namesOnly=data=>data.split('\n').map(line=>line.split('\t')[0]).join('\n');
@@ -1404,6 +1472,7 @@ function detail(it){
   v.oninput=()=>change(i,v.value);wrap.append(v)
  }
  if(optional.length){more.open=state.sample||optional.some(i=>state.values[i]!==defaults[i]);fields.append(more)}
+ player=tool.mount?.(fields,controls[0],state);
  function render(explicit){
   if(objectURL)URL.revokeObjectURL(objectURL);
   const missing=order.find(i=>!optional.includes(i)&&(!state.values[i].trim()||state.rows?.[i]?.some(r=>r.some(x=>!x.trim()))));
@@ -1438,10 +1507,10 @@ function detail(it){
    r.columns.forEach(c=>head.append(el('th',c)));
    const body=table.createTBody();
    if(r.columns.length>2)table.className='stack';
-   for(const row of r.rows.slice(0,300)){let tr=body.insertRow();row.forEach((c,i)=>{const td=el('td',String(c));td.dataset.label=r.columns[i];tr.append(td)})}
+   for(const row of r.rows.slice(0,300)){let tr=body.insertRow();row.forEach((c,i)=>{const td=el('td',String(c));if(player&&i===0)td.replaceChildren(btn(c,()=>player.jump(c)));td.dataset.label=r.columns[i];tr.append(td)})}
    box.append(table);if(r.rows.length)result.append(box);
    if(r.rows.length>300)result.append(el('p',w('limit')));
-   const plain=[r.summary,r.columns.join('  '),...r.rows.map(row=>row.join('  '))].join('\n');
+   const plain=r.plain??[r.summary,r.columns.join('  '),...r.rows.map(row=>row.join('  '))].join('\n');
    const a=el('a',w(id===12?'sheet':r.download?'labels':'save'),'share primary');
    objectURL=URL.createObjectURL(new Blob([r.download??plain],{type:id===12?'text/html;charset=utf-8':'text/plain;charset=utf-8'}));
    a.download=r.filename??name.replace(/[?？]/g,'')+'.txt';a.href=objectURL;

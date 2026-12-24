@@ -9,6 +9,7 @@ function notify(s){let t=$('#toast');clearTimeout(timer);t.textContent=s;t.hidde
 async function copy(s){try{await navigator.clipboard.writeText(s);notify(w('copied'))}catch{prompt(w('copyAsk'),s)}}
 function normalize(s){return s.normalize('NFKD').toLowerCase().replace(/\p{Mark}/gu,'').replace(/[-_]/g,' ')}
 function home(){
+ player?.clear();player=null;
  app.innerHTML='<div class="hero"><div><h1>'+w('heading')+'</h1><p>'+w('lead')+'</p></div><div class="search">'+icon('M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0m-2 6 6 6',22)+'<input type="search"></div></div><div id="tabs" class="actions"></div><div class="cards"></div>';
  const input=$('input');input.value=query;input.placeholder=w('search');input.setAttribute('aria-label',w('search'));
  function show(){
@@ -32,7 +33,9 @@ function home(){
  });
  show()
 }
+let player;
 function detail(it){
+ player?.clear();player=null;
  const [id,,name,desc,action]=it,tool=tools[id],demo=tool.fields.map(f=>f[1]);
  const defaults=demo.map((v,i)=>({1:{3:'2',4:'全部'},9:{8:'英寸'},12:{1:'1'}}[id]?.[i]??''));
  const optional={1:[3,4,5],2:[2],3:[6],8:[2,3,4,5,6,7],19:[1],25:[1]}[id]||[];
@@ -113,7 +116,7 @@ function detail(it){
   wrap.append(help);
   if(type==='text'){
    const file=el('input'),picker=btn(w('file'),()=>file.click(),'pick');
-   file.type='file';file.hidden=true;file.accept=({11:'.txt,.csv,.tsv',12:'.txt',13:'.cue',19:'.json,.txt',21:'.csv,.tsv,.txt',23:'.ged,.txt',24:'.ged,.txt',25:'.ged,.txt'})[id];
+   file.type='file';file.hidden=true;file.accept=({11:'.txt,.csv,.tsv',12:'.txt',13:'.cue',14:'.txt',19:'.json,.txt',21:'.csv,.tsv,.txt',23:'.ged,.txt',24:'.ged,.txt',25:'.ged,.txt'})[id];
    if(tool.accept){file.multiple=true;file.accept=tool.accept[i]}
    let pending=0;
    const namesOnly=data=>data.split('\n').map(line=>line.split('\t')[0]).join('\n');
@@ -158,6 +161,7 @@ function detail(it){
   v.oninput=()=>change(i,v.value);wrap.append(v)
  }
  if(optional.length){more.open=state.sample||optional.some(i=>state.values[i]!==defaults[i]);fields.append(more)}
+ player=tool.mount?.(fields,controls[0],state);
  function render(explicit){
   if(objectURL)URL.revokeObjectURL(objectURL);
   const missing=order.find(i=>!optional.includes(i)&&(!state.values[i].trim()||state.rows?.[i]?.some(r=>r.some(x=>!x.trim()))));
@@ -192,10 +196,10 @@ function detail(it){
    r.columns.forEach(c=>head.append(el('th',c)));
    const body=table.createTBody();
    if(r.columns.length>2)table.className='stack';
-   for(const row of r.rows.slice(0,300)){let tr=body.insertRow();row.forEach((c,i)=>{const td=el('td',String(c));td.dataset.label=r.columns[i];tr.append(td)})}
+   for(const row of r.rows.slice(0,300)){let tr=body.insertRow();row.forEach((c,i)=>{const td=el('td',String(c));if(player&&i===0)td.replaceChildren(btn(c,()=>player.jump(c)));td.dataset.label=r.columns[i];tr.append(td)})}
    box.append(table);if(r.rows.length)result.append(box);
    if(r.rows.length>300)result.append(el('p',w('limit')));
-   const plain=[r.summary,r.columns.join('  '),...r.rows.map(row=>row.join('  '))].join('\n');
+   const plain=r.plain??[r.summary,r.columns.join('  '),...r.rows.map(row=>row.join('  '))].join('\n');
    const a=el('a',w(id===12?'sheet':r.download?'labels':'save'),'share primary');
    objectURL=URL.createObjectURL(new Blob([r.download??plain],{type:id===12?'text/html;charset=utf-8':'text/plain;charset=utf-8'}));
    a.download=r.filename??name.replace(/[?？]/g,'')+'.txt';a.href=objectURL;
