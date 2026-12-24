@@ -131,5 +131,12 @@
     "path": "tools/00020-raw-pairs",
     "status": "published",
     "release": "da5081f20c8f9197dd6a1e60ed70e4d1279169a6"
+  },
+  {
+    "id": "00014",
+    "title": "Audiobook chapter recovery",
+    "path": "tools/00014-story-marks",
+    "status": "published",
+    "release": "a698296dce3fbbf975936aa251e71a507d3e7e25"
   }
 ]

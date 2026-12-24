@@ -1,8 +1,8 @@
 # Mission Control
 
-**19 / 10,000** published · 30 candidates · 30 verified
+**20 / 10,000** published · 30 candidates · 30 verified
 
-discovered 6 · validated 5 · published 19
+discovered 6 · validated 4 · published 20
 
 | Score | ID | Problem & evidence | Stage | Tool |
 |---:|---|---|---|---|
@@ -31,7 +31,7 @@ discovered 6 · validated 5 · published 19
 | 69 | 00020 | [RAW pairs and rating differences](https://www.reddit.com/r/Lightroom/comments/1wg6a7g/lightroom_noob_doesnt_understand_how_to_sort/) | published | [raw-pairs](../tools/00020-raw-pairs/) |
 | 69 | 00029 | [Place sharing across trees](https://www.reddit.com/r/gramps/comments/1az0gth/) | discovered |  |
 | 67 | 00026 | [Unassigned media inventory](https://www.reddit.com/r/gramps/comments/1p4f8k8/) | discovered |  |
-| 64 | 00014 | [Audiobook chapter recovery](https://www.reddit.com/r/audiobookshelf/comments/1y9m3re/editing_large_file_that_has_no_mp3_tags_or/) | validated |  |
+| 64 | 00014 | [Audiobook chapter recovery](https://www.reddit.com/r/audiobookshelf/comments/1y9m3re/editing_large_file_that_has_no_mp3_tags_or/) | published | [story-marks](../tools/00014-story-marks/) |
 | 63 | 00030 | [Ancestor location export](https://www.reddit.com/r/Genealogy/comments/sedvbu/) | discovered |  |
 | 62 | 00027 | [Relocated photo links](https://www.reddit.com/r/gramps/comments/1i5yc60/) | discovered |  |
 | 61 | 00022 | [Family link round trip](https://www.reddit.com/r/gramps/comments/1y7vwwc/) | discovered |  |

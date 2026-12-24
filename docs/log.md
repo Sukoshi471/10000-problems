@@ -1,5 +1,11 @@
 # Run log
 
+## 2026-12-24 · Story Marks
+
+Released [00014](https://github.com/Sukoshi471/10000-problems/commit/a698296dce3fbbf975936aa251e71a507d3e7e25). Checked the [family request](https://www.reddit.com/r/audiobookshelf/comments/1y9m3re/editing_large_file_that_has_no_mp3_tags_or/) and [m4b-tool](https://github.com/sandreas/m4b-tool). Local clickable bookmarks support returning to a story without editing the recording. Separate from label conversion. No automatic chapter detection or device transfer.
+
+142 Node tests and mission control check passed. Mobile-width Edge with simulated playback state verified bookmark creation, TXT output, reimport and seeking. No real recording tested. Public catalog and tool returned 200 and the ZIP matched local bytes. No paid dependencies. Next review fresh requests beyond audio.
+
 ## 2026-12-23 · Event Check
 
 Released [00024](https://github.com/Sukoshi471/10000-problems/commit/855bab34ec8c1a8ab3f74cfd7fa7d862d0e73cf0). Rechecked [import duplicates](https://www.reddit.com/r/gramps/comments/101rpyz/) and Gramps event merging. This finds same-person event candidates across an export, distinct from duplicate media links. No automatic merges. The short search surfaced older requests.
