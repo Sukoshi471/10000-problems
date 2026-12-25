@@ -13,6 +13,7 @@ Search by name, task, format or ID. Each tool runs in your browser. For offline 
 
 | ID | 在线使用 · Open | 单独下载 · Offline | 项目页 · GitHub |
 |---|---|---|---|
+| 00006 | [均匀减针 · Even Decreases](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/tools/6/) | [ZIP](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/downloads/6.zip) | [even-decreases](tools/00006-even-decreases/) |
 | 00014 | [有声书书签 · Story Marks](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/tools/14/) | [ZIP](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/downloads/14.zip) | [story-marks](tools/00014-story-marks/) |
 | 00024 | [家谱重复事件 · Event Check](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/tools/24/) | [ZIP](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/downloads/24.zip) | [event-check](tools/00024-event-check/) |
 | 00015 | [分轨检查 · FLAC Check](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/tools/15/) | [ZIP](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/downloads/15.zip) | [flac-check](tools/00015-flac-check/) |

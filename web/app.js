@@ -38,7 +38,7 @@ function detail(it){
  player?.clear();player=null;
  const [id,,name,desc,action]=it,tool=tools[id],demo=tool.fields.map(f=>f[1]);
  const defaults=demo.map((v,i)=>({1:{3:'2',4:'全部'},9:{8:'英寸'},12:{1:'1'}}[id]?.[i]??''));
- const optional={1:[3,4,5],2:[2],3:[6],8:[2,3,4,5,6,7],19:[1],25:[1]}[id]||[];
+ const optional={1:[3,4,5],2:[2],3:[6],6:[2],8:[2,3,4,5,6,7],19:[1],25:[1]}[id]||[];
  const state=drafts[id]??={values:defaults.slice(),sample:false,dirty:true,grid:id===11};
  const url=baseURL+'?lang='+L;
  app.innerHTML='<div class="row subnav"><a class="link" href="'+(single?url:'#home')+'">'+w('back')+'</a><a id="offline" class="link" href="'+baseURL+'downloads/'+id+'.zip">'+w('offline')+'</a></div><div class="intro row">'+symbol(it)+'<div><h1>'+name+'</h1><p>'+desc+'</p></div></div><div class="work"><form class="panel"><div class="row"><h2>'+w('inputs')+'</h2></div><div id="fields"></div><button class="run primary">'+action+'</button></form><section class="panel" id="result" tabindex="-1" aria-live="polite"></section></div>';
