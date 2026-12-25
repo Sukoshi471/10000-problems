@@ -1,5 +1,11 @@
 # Run log
 
+## 2026-12-25 · Even Decreases
+
+Released [00006](https://github.com/Sukoshi471/10000-problems/commit/7774b589cddc4ebd40b2a040a1fc273c5487d270). Rechecked the [beginner question](https://www.reddit.com/r/knittinghelp/comments/1ifbhkr) and MoneyDeck. This shows original stitch positions and remaining counts within one flat row. Existing sleeve and neckline tools address different tasks. Equal edge allowances only.
+
+147 Node tests and mission control check passed. Mobile-width Edge verified 9 stitches with 3 decreases using only two inputs. Public catalog and page returned 200 and ZIP matched local bytes. No paid dependencies. Could not recheck the 00028 original post, so left it pending. Next review fresh requests and additional evidence.
+
 ## 2026-12-24 · Story Marks
 
 Released [00014](https://github.com/Sukoshi471/10000-problems/commit/a698296dce3fbbf975936aa251e71a507d3e7e25). Checked the [family request](https://www.reddit.com/r/audiobookshelf/comments/1y9m3re/editing_large_file_that_has_no_mp3_tags_or/) and [m4b-tool](https://github.com/sandreas/m4b-tool). Local clickable bookmarks support returning to a story without editing the recording. Separate from label conversion. No automatic chapter detection or device transfer.

@@ -126,6 +126,13 @@
     "release": "40e6641cb250b26f884ab0734b5b75926758583e"
   },
   {
+    "id": "00006",
+    "title": "Space decreases within a row",
+    "path": "tools/00006-even-decreases",
+    "status": "published",
+    "release": "7774b589cddc4ebd40b2a040a1fc273c5487d270"
+  },
+  {
     "id": "00020",
     "title": "RAW pairs and rating differences",
     "path": "tools/00020-raw-pairs",
