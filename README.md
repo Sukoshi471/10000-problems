@@ -13,6 +13,7 @@ Search by name, task, format or ID. Each tool runs in your browser. For offline 
 
 | ID | 在线使用 · Open | 单独下载 · Offline | 项目页 · GitHub |
 |---|---|---|---|
+| 00027 | [家谱附件路径 · Media Paths](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/tools/27/) | [ZIP](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/downloads/27.zip) | [media-paths](tools/00027-media-paths/) |
 | 00006 | [均匀减针 · Even Decreases](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/tools/6/) | [ZIP](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/downloads/6.zip) | [even-decreases](tools/00006-even-decreases/) |
 | 00014 | [有声书书签 · Story Marks](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/tools/14/) | [ZIP](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/downloads/14.zip) | [story-marks](tools/00014-story-marks/) |
 | 00024 | [家谱重复事件 · Event Check](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/tools/24/) | [ZIP](https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/downloads/24.zip) | [event-check](tools/00024-event-check/) |

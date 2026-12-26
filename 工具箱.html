@@ -97,7 +97,7 @@ const locales={zh:'简体中文',tw:'繁體中文',en:'English',ja:'日本語',d
 const baseURL='https://sukoshi-10000-tools.grownbuddy128.chatgpt.site/';
 const localeCodes={zh:'zh-CN',tw:'zh-TW',en:'en',ja:'ja',de:'de'};
 const tradMap={"与":"與","专":"專","两":"兩","个":"個","临":"臨","为":"為","义":"義","仅":"僅","从":"從","价":"價","众":"眾","会":"會","传":"傳","体":"體","侧":"側","内":"內","写":"寫","决":"決","减":"減","几":"幾","击":"擊","删":"刪","别":"別","务":"務","动":"動","区":"區","单":"單","压":"壓","双":"雙","发":"發","变":"變","叠":"疊","号":"號","吗":"嗎","听":"聽","围":"圍","图":"圖","场":"場","块":"塊","声":"聲","处":"處","备":"備","够":"夠","头":"頭","夹":"夾","实":"實","宽":"寬","宾":"賓","对":"對","导":"導","层":"層","带":"帶","帧":"幀","应":"應","开":"開","异":"異","张":"張","当":"當","录":"錄","径":"徑","总":"總","担":"擔","择":"擇","损":"損","换":"換","据":"據","数":"數","断":"斷","无":"無","时":"時","显":"顯","机":"機","条":"條","来":"來","标":"標","样":"樣","检":"檢","横":"橫","欢":"歡","残":"殘","没":"沒","测":"測","浏":"瀏","满":"滿","点":"點","独":"獨","现":"現","着":"著","码":"碼","确":"確","离":"離","种":"種","称":"稱","竖":"豎","笔":"筆","签":"簽","简":"簡","紧":"緊","级":"級","纵":"縱","纸":"紙","纹":"紋","纺":"紡","线":"線","组":"組","织":"織","绍":"紹","经":"經","结":"結","给":"給","统":"統","绣":"繡","继":"繼","续":"續","绷":"繃","编":"編","缘":"緣","缩":"縮","网":"網","罗":"羅","节":"節","芸":"蕓","苏":"蘇","获":"獲","装":"裝","视":"視","览":"覽","计":"計","订":"訂","认":"認","议":"議","记":"記","设":"設","证":"證","识":"識","试":"試","语":"語","误":"誤","说":"說","请":"請","调":"調","谱":"譜","负":"負","贴":"貼","资":"資","轨":"軌","转":"轉","软":"軟","轴":"軸","载":"載","较":"較","辑":"輯","输":"輸","边":"邊","迁":"遷","过":"過","还":"還","这":"這","远":"遠","连":"連","适":"適","选":"選","递":"遞","遗":"遺","邻":"鄰","针":"針","链":"鏈","错":"錯","长":"長","闭":"閉","问":"問","间":"間","际":"際","陈":"陳","随":"隨","页":"頁","项":"項","顺":"順","须":"須","预":"預","频":"頻","题":"題","额":"額","后":"後","余":"餘","复":"複","制":"製","准":"準","松":"鬆"};
-globalThis.trad=s=>s.replace(/并针/g,"併針").replace(/并成/g,"併成").replace(/要并/g,"要併").replace(/匀/g,"勻").replace(/侧/g,"側").replace(/两/g,"兩").replace(/骤/g,"驟").replace(/进/g,"進").replace(/总/g,"總").replace(/从/g,"從").replace(/样/g,"樣").replace(/书/g,"書").replace(/签/g,"籤").replace(/听/g,"聽").replace(/标/g,"標").replace(/关/g,"關").replace(/闭/g,"閉").replace(/单/g,"單").replace(/机/g,"機").replace(/没/g,"沒").replace(/转/g,"轉").replace(/试/g,"試").replace(/组/g,"組").replace(/类/g,"類").replace(/资/g,"資").replace(/码/g,"碼").replace(/录/g,"錄").replace(/记/g,"記").replace(/声/g,"聲").replace(/采样/g,"取樣").replace(/专辑/g,"專輯").replace(/张/g,"張").replace(/读/g,"讀").replace(/头/g,"頭").replace(/标/g,"標").replace(/变/g,"變").replace(/轨/g,"軌").replace(/顺/g,"順").replace(/验/g,"驗").replace(/证/g,"證").replace(/仅/g,"僅").replace(/较/g,"較").replace(/无/g,"無").replace(/织/g,"織").replace(/检/g,"檢").replace(/满/g,"滿").replace(/条/g,"條").replace(/销/g,"銷").replace(/这/g,"這").replace(/终/g,"終").replace(/内/g,"內").replace(/会/g,"會").replace(/来/g,"來").replace(/号/g,"號").replace(/个/g,"個").replace(/点/g,"點").replace(/当/g,"當").replace(/于/g,"於").replace(/铺/g,"鋪").replace(/压/g,"壓").replace(/宽/g,"寬").replace(/文件夹/g,'資料夾').replace(/文件/g,'檔案').replace(/信息/g,'資訊').replace(/软件/g,'軟體').replace(/数据/g,'資料').replace(/视频/g,'影片').replace(/音频/g,'音訊').replace(/打印/g,'列印').replace(/默认/g,'預設').replace(/链接/g,'連結').replace(/下载/g,'下載').replace(/保存/g,'儲存').replace(/粘贴/g,'貼上').replace(/复制/g,'複製').replace(/搜索/g,'搜尋').replace(/厘米/g,'公分').replace(/英寸/g,'英吋').replace(/重复/g,'重複').replace(/标题/g,'標題').replace(/处理/g,'處理').replace(/标签/g,'標籤').replace(/输入/g,'輸入').replace(/后/g,'後').replace(/里/g,'裡').replace(/[一-鿿]/g,c=>tradMap[c]||c);
+globalThis.trad=s=>s.replace(/现/g,"現").replace(/夹/g,"夾").replace(/径/g,"徑").replace(/候选/g,"候選").replace(/报/g,"報").replace(/写/g,"寫").replace(/区/g,"區").replace(/导/g,"導").replace(/录/g,"錄").replace(/并针/g,"併針").replace(/并成/g,"併成").replace(/要并/g,"要併").replace(/匀/g,"勻").replace(/侧/g,"側").replace(/两/g,"兩").replace(/骤/g,"驟").replace(/进/g,"進").replace(/总/g,"總").replace(/从/g,"從").replace(/样/g,"樣").replace(/书/g,"書").replace(/签/g,"籤").replace(/听/g,"聽").replace(/标/g,"標").replace(/关/g,"關").replace(/闭/g,"閉").replace(/单/g,"單").replace(/机/g,"機").replace(/没/g,"沒").replace(/转/g,"轉").replace(/试/g,"試").replace(/组/g,"組").replace(/类/g,"類").replace(/资/g,"資").replace(/码/g,"碼").replace(/录/g,"錄").replace(/记/g,"記").replace(/声/g,"聲").replace(/采样/g,"取樣").replace(/专辑/g,"專輯").replace(/张/g,"張").replace(/读/g,"讀").replace(/头/g,"頭").replace(/标/g,"標").replace(/变/g,"變").replace(/轨/g,"軌").replace(/顺/g,"順").replace(/验/g,"驗").replace(/证/g,"證").replace(/仅/g,"僅").replace(/较/g,"較").replace(/无/g,"無").replace(/织/g,"織").replace(/检/g,"檢").replace(/满/g,"滿").replace(/条/g,"條").replace(/销/g,"銷").replace(/这/g,"這").replace(/终/g,"終").replace(/内/g,"內").replace(/会/g,"會").replace(/来/g,"來").replace(/号/g,"號").replace(/个/g,"個").replace(/点/g,"點").replace(/当/g,"當").replace(/于/g,"於").replace(/铺/g,"鋪").replace(/压/g,"壓").replace(/宽/g,"寬").replace(/文件夹/g,'資料夾').replace(/文件/g,'檔案').replace(/信息/g,'資訊').replace(/软件/g,'軟體').replace(/数据/g,'資料').replace(/视频/g,'影片').replace(/音频/g,'音訊').replace(/打印/g,'列印').replace(/默认/g,'預設').replace(/链接/g,'連結').replace(/下载/g,'下載').replace(/保存/g,'儲存').replace(/粘贴/g,'貼上').replace(/复制/g,'複製').replace(/搜索/g,'搜尋').replace(/厘米/g,'公分').replace(/英寸/g,'英吋').replace(/重复/g,'重複').replace(/标题/g,'標題').replace(/处理/g,'處理').replace(/标签/g,'標籤').replace(/输入/g,'輸入').replace(/后/g,'後').replace(/里/g,'裡').replace(/[一-鿿]/g,c=>tradMap[c]||c);
 function initialLanguage(){
  const requested=new URLSearchParams(location.search).get('lang');
  if(Object.hasOwn(locales,requested))return requested;
@@ -166,6 +166,7 @@ optional:['可选','Optional','任意','Optional']
 };
 const w=k=>T(...words[k]);
 const entries={
+27:['Check relocated family photos|Compare a tree with selected files by old folder and spot missing or ambiguous names.|Check attachments','家系図の写真の移動先を確認|元のフォルダーごとに選択漏れや同名のファイルを確認します。|添付ファイルを確認','Verschobene Familienfotos prüfen|Fehlende und mehrdeutige Dateinamen nach ursprünglichem Ordner finden.|Anhänge prüfen','GEDCOM Gramps media missing paths genealogy NAS lost links 家谱 照片 丢失 路径 附件 遺失 家系図 Stammbaum Bilder'],
 6:['Decrease evenly across a row|Enter the starting count and how many stitches to remove for step-by-step instructions.|Show decreases','一段で均等に減らし目するには？|元の目数と減らす目数から、まとめる位置を順に表示します。|手順を見る','Maschen gleichmäßig abnehmen|Ausgangszahl und Anzahl der Abnahmen eingeben und der Reihe Schritt für Schritt folgen.|Schritte anzeigen','knitting k2tog ssk space decreases edge stitches 减针 并针 減針 併針 棒针 編み物 減目 Stricken Randmaschen'],
 14:['Audiobook bookmarks|Mark stories as you listen and jump back by time.|Sort bookmarks','オーディオブックのしおり|音声を聴きながら印を付け、時刻で戻れます。|しおりを整理','Hörbuch-Lesezeichen|Beim Hören Geschichten markieren und per Zeitangabe zurückspringen.|Lesezeichen sortieren','MP3 chapters stories bookmark 书签 有聲書 章节 章節 朗読 Kapitel Hörspiel'],
 24:['Repeated family tree events|Find matching dates and places within one person’s records.|Check events','家系図の重複イベント|同じ人物の記録で日付と場所が一致する出来事を探します。|重複を確認','Doppelte Ereignisse im Stammbaum|Pro Person Einträge mit gleichem Datum und Ort finden.|Ereignisse prüfen','GEDCOM Gramps genealogy duplicate birth death family tree 家谱 族譜 家系図 Geburt Tod'],
@@ -191,6 +192,7 @@ const entries={
 
 ;
 const cards=[
+ [27,2,'家谱搬家后，哪些照片找不到了？','选家谱和现有附件，按原目录找出漏选和重名文件。','核对附件','M3 5h7l2 2h9v13H3zM7 15l3-3 3 3 2-2 3 3'],
  [6,1,'均匀减针时，哪两针要并在一起？','填总针数和要减的针数，按步骤织完这一行。','查看减针步骤','M3 4l5 8 5-8M8 12v8M13 4l5 8 4-8M18 12v8'],
  [14,0,'有声书没分章？给故事加书签','选本机音频，边听边标记，下次点时间就能跳回去。','整理书签','M6 3h12v18l-6-4-6 4zM10 7l4 3-4 3z'],
  [24,2,'家谱里有重复的出生或去世记录吗？','选择家谱文件，找出同一个人名下日期和地点相同的事件。','检查重复事件','M4 3h12v14H4zM8 21h12V7M7 8h6M7 12h6'],
@@ -1336,6 +1338,44 @@ function installTools(){
 })();
 
 ;
+(()=>{
+ const t=T;
+ const fields=[
+  [t("家谱文件","Family tree","家系図","Stammbaum"),"0 HEAD\n0 @M1@ OBJE\n1 FILE D:\\Æ\\A.jpg\n0 @M2@ OBJE\n1 FILE D:\\Æ\\B.jpg\n0 @M3@ OBJE\n1 FILE old/C.png\n0 TRLR",t("选择家谱软件导出的 UTF-8 .ged 文件。","Select a UTF-8 .ged export.","UTF-8 の .ged を選択してください。","UTF-8-Export (.ged) auswählen."),"text"],
+  [t("现在的照片和附件","Current photos and attachments","現在の写真と添付ファイル","Aktuelle Fotos und Anhänge"),"A.jpg\nC.png\nC.png",t("一次选中全部附件，只取文件名。也可以每行粘贴一个文件名。","Select all attachments together. Only names are used. Or paste one filename per line.","まとめて選択。名前のみ使用します。1行1ファイル名で貼り付けも可能です。","Alle zusammen auswählen. Nur Namen werden verwendet. Alternativ je Zeile einen Dateinamen einfügen."),"text"]
+ ];
+ function run([ged,names]){
+  const counts=new Map(),items=[];
+  const parts=s=>s.split(/[\\/]/).pop();
+  for(const line of names.split(/\r\n?|\n/)){
+   const name=parts(line);
+   if(name.trim())counts.set(name,(counts.get(name)||0)+1);
+  }
+  if(!counts.size)throw Error(t("请选择附件或填写文件名。","Choose attachments or enter filenames.","添付ファイルを選ぶか名前を入力してください。","Anhänge auswählen oder Dateinamen eingeben."));
+  const statuses=[t("未选到","Not selected","選択なし","Nicht ausgewählt"),t("同名候选","One candidate","候補1件","Ein Kandidat"),t("多个同名","Ambiguous","同名が複数","Mehrdeutig")];
+  let depth=-1,media=-1;
+  ged.replace(/^\uFEFF/,"").split(/\r\n?|\n/).forEach((line,i)=>{
+   if(!line.trim())return;
+   const m=/^(\d{1,2}) +(?:@[^@\s]+@ +)?([A-Za-z0-9_]+)(?: +(.*))?$/.exec(line);
+   if(!m||+m[1]>depth+1)throw Error(t("检查 GEDCOM 行号 ","Check GEDCOM line ","GEDCOMの行を確認：","GEDCOM prüfen in Zeile ")+(i+1));
+   depth=+m[1];
+   if(depth<=media)media=-1;
+   if(m[2]==="OBJE")media=depth;
+   if(media<0||depth!==media+1||m[2]!=="FILE")return;
+   const path=(m[3]||"").trim(),name=parts(path);
+   if(!name||/^[a-z][a-z0-9+.-]+:/i.test(path))return;
+   const n=counts.get(name)||0;
+   items.push([path.slice(0,-name.length)||".",name,i+1,n,statuses[Math.min(n,2)]]);
+  });
+  if(!items.length)throw Error(t("找不到本机附件路径。请导出含 OBJE 和 FILE 的家谱。","No local paths. Export a tree with OBJE and FILE.","ローカルパスなし。OBJE と FILE を含めて出力してください。","Keine lokalen Pfade. Mit OBJE und FILE exportieren."));
+  items.sort((a,b)=>a[0].localeCompare(b[0])||a[2]-b[2]);
+  return {summary:statuses[0]+" "+items.filter(x=>!x[3]).length+" · "+statuses[2]+" "+items.filter(x=>x[3]>1).length+" · "+t("只比本机文件名，区分大小写。同名不代表同一文件。报告含原路径。","Local names only, case-sensitive. A name match does not prove identity. Report includes old paths.","ローカル名を大文字小文字も区別して比較。同名でも別の可能性があります。元のパスを含みます。","Nur lokale Namen, Großschreibung beachten. Gleiche Namen beweisen keine Identität. Bericht enthält alte Pfade."),
+   columns:[t("原目录","Old folder","元のフォルダー","Alter Ordner"),t("文件名","Filename","ファイル名","Dateiname"),t("行号","Line","行","Zeile"),t("同名数量","Matches","件数","Treffer"),t("结果","Result","結果","Ergebnis")],rows:items};
+ }
+ globalThis.dataTools={...globalThis.dataTools,27:{fields,run,accept:[null,"*/*"]}};
+})();
+
+;
 }
 ;
 const $=s=>document.querySelector(s),app=$('#app'),share=$('#share'),language=$('#language');
@@ -1456,8 +1496,8 @@ function detail(it){
   wrap.append(help);
   if(type==='text'){
    const file=el('input'),picker=btn(w('file'),()=>file.click(),'pick');
-   file.type='file';file.hidden=true;file.accept=({11:'.txt,.csv,.tsv',12:'.txt',13:'.cue',14:'.txt',19:'.json,.txt',21:'.csv,.tsv,.txt',23:'.ged,.txt',24:'.ged,.txt',25:'.ged,.txt'})[id];
-   if(tool.accept){file.multiple=true;file.accept=tool.accept[i]}
+   file.type='file';file.hidden=true;file.accept=({11:'.txt,.csv,.tsv',12:'.txt',13:'.cue',14:'.txt',19:'.json,.txt',21:'.csv,.tsv,.txt',23:'.ged,.txt',24:'.ged,.txt',25:'.ged,.txt',27:'.ged,.txt'})[id];
+   if(tool.accept?.[i]){file.multiple=true;file.accept=tool.accept[i]}
    let pending=0;
    const namesOnly=data=>data.split('\n').map(line=>line.split('\t')[0]).join('\n');
    if(tool.readFiles){file.accept='.flac';file.multiple=i>0;v.readOnly=true;v.placeholder=label;v.value=namesOnly(v.value)}
@@ -1476,7 +1516,7 @@ function detail(it){
      }
      return
     }
-    if(!tool.accept)return read(files[0]);
+    if(!tool.accept?.[i])return read(files[0]);
     const names=Array.from(files,f=>f.name);
     if(names.some(s=>/[\r\n\t]/.test(s)))return error(T('文件名含换行或制表符。','Name contains a tab or newline.','名前にタブか改行があります。','Name enthält Tab oder Zeilenumbruch.'));
     v.value=names.join('\n');v.dispatchEvent(new Event('input'))

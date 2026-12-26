@@ -4,7 +4,7 @@ const vm=require("node:vm");
 const fs=require("node:fs");
 const path=require("node:path");
 const base=path.join(__dirname,'../share-site/dist');
-for(const id of [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,19,20,21,23,24,25]){
+for(const id of [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,19,20,21,23,24,25,27]){
  const source=fs.readFileSync(path.join(base,id?'tools/'+id:'','index.html'),'utf8')
     .split('<script>')[1].split('</script>')[0];
  new vm.Script(source);
@@ -14,11 +14,18 @@ for(const id of [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,19,20,21,23,24,25]){
    const sandbox={location:{search:'?lang='+lang},URLSearchParams};
    vm.runInNewContext(logic+';installTools();globalThis.all={...globalThis.audio,...globalThis.craft,...globalThis.dataTools};globalThis.brand=w("brand");',sandbox);
    const keys=Object.keys(sandbox.all);
-   assert.equal(keys.length,id?1:21);
+   assert.equal(keys.length,id?1:22);
    if(id)assert.equal(keys[0],String(id));
    if(lang==='tw')assert.equal(sandbox.brand,'隨手工具箱');
    for(const [key,tool] of Object.entries(sandbox.all)){
     const r=tool.run(tool.fields.map(f=>f[1]));
+    if(key==="27"){
+     assert.equal(String(r.rows.map(row=>row[3])),"1,0,2");
+     const s="0 HEAD\n1 FILE tree.ged\n0 @I@ INDI\n1 OBJE\n2 FILE Å/猫.jpg\n2 FILE https://test/x";
+     assert.equal(JSON.stringify(tool.run([s,"猫.JPG"]).rows.map(row=>row.slice(0,4))),'[["Å/","猫.jpg",5,0]]');
+     assert.throws(()=>tool.run(["0 HEAD\n1 FILE a","a"]));
+     assert.throws(()=>tool.run([s,""]));
+    }
     if(key==="6"){
      assert.equal(JSON.stringify(r.rows),'[[1,2,"3 + 4",7],[2,1,"6 + 7",4],[3,1,"9 + 10",1]]');
      assert.equal(tool.run(["9","3",""]).rows[2][2],"8 + 9");
