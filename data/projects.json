@@ -145,5 +145,12 @@
     "path": "tools/00014-story-marks",
     "status": "published",
     "release": "a698296dce3fbbf975936aa251e71a507d3e7e25"
+  },
+  {
+    "id": "00027",
+    "title": "Relocated photo links",
+    "path": "tools/00027-media-paths",
+    "status": "published",
+    "release": "fc7664d7384dfcccf850b197c3e8c184d927ff3b"
   }
 ]

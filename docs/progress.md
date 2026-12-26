@@ -1,8 +1,8 @@
 # Mission Control
 
-**21 / 10,000** published · 30 candidates · 30 verified
+**22 / 10,000** published · 30 candidates · 30 verified
 
-discovered 6 · validated 3 · published 21
+discovered 5 · validated 3 · published 22
 
 | Score | ID | Problem & evidence | Stage | Tool |
 |---:|---|---|---|---|
@@ -33,6 +33,6 @@ discovered 6 · validated 3 · published 21
 | 67 | 00026 | [Unassigned media inventory](https://www.reddit.com/r/gramps/comments/1p4f8k8/) | discovered |  |
 | 64 | 00014 | [Audiobook chapter recovery](https://www.reddit.com/r/audiobookshelf/comments/1y9m3re/editing_large_file_that_has_no_mp3_tags_or/) | published | [story-marks](../tools/00014-story-marks/) |
 | 63 | 00030 | [Ancestor location export](https://www.reddit.com/r/Genealogy/comments/sedvbu/) | discovered |  |
-| 62 | 00027 | [Relocated photo links](https://www.reddit.com/r/gramps/comments/1i5yc60/) | discovered |  |
+| 62 | 00027 | [Relocated photo links](https://www.reddit.com/r/gramps/comments/1i5yc60/) | published | [media-paths](../tools/00027-media-paths/) |
 | 61 | 00022 | [Family link round trip](https://www.reddit.com/r/gramps/comments/1y7vwwc/) | discovered |  |
 | 48 | 00016 | [Clip edge labels](https://www.reddit.com/r/audacity/comments/1ql0tuy/how_do_you_snap_labels_onto_audio_clips_i_cannot/) | validated |  |

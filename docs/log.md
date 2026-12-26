@@ -1,5 +1,11 @@
 # Run log
 
+## 2026-12-26 · Media Paths
+
+Released [00027](https://github.com/Sukoshi471/10000-problems/commit/fc7664d7384dfcccf850b197c3e8c184d927ff3b). Rechecked the [Gramps report](https://www.reddit.com/r/gramps/comments/1i5yc60) and Media Verify. This compares local attachment names by previous folder, distinct from finding repeated references or unused files. No automatic relinking.
+
+152 Node tests and mission control check passed. Mobile-width Edge confirmed missing and ambiguous filenames using synthetic inputs. Catalog, single page and ZIP returned 200 after propagation. ZIP matched local bytes. No paid dependencies. Could not recheck the 00022 and 00026 posts. Leave pending and look for fresh requests outside genealogy.
+
 ## 2026-12-25 · Even Decreases
 
 Released [00006](https://github.com/Sukoshi471/10000-problems/commit/7774b589cddc4ebd40b2a040a1fc273c5487d270). Rechecked the [beginner question](https://www.reddit.com/r/knittinghelp/comments/1ifbhkr) and MoneyDeck. This shows original stitch positions and remaining counts within one flat row. Existing sleeve and neckline tools address different tasks. Equal edge allowances only.
